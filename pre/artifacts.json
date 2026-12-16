@@ -1,0 +1,152 @@
+{
+ "0d2d3dc1-c271-492b-9312-ec8dbfd96c67": {
+  "title": "Work Board",
+  "slug": "0d2d3dc1-c271-492b-9312-ec8dbfd96c67",
+  "url": "https://claude.ai/artifact/2dNdFP3mFW77armVvU3vNJ",
+  "read": "owner"
+ },
+ "2dNdFP3mFW77armVvU3vNJ": {
+  "title": "Work Board",
+  "slug": "0d2d3dc1-c271-492b-9312-ec8dbfd96c67",
+  "url": "https://claude.ai/artifact/2dNdFP3mFW77armVvU3vNJ",
+  "read": "owner"
+ },
+ "581eda0b-5150-4f4a-bcf5-c82728a2d019": {
+  "title": "Freight RFP Workflow",
+  "slug": "581eda0b-5150-4f4a-bcf5-c82728a2d019",
+  "url": "https://claude.ai/artifact/Bt8McEVbdoJPGRgwyPYLdE",
+  "read": "owner"
+ },
+ "Bt8McEVbdoJPGRgwyPYLdE": {
+  "title": "Freight RFP Workflow",
+  "slug": "581eda0b-5150-4f4a-bcf5-c82728a2d019",
+  "url": "https://claude.ai/artifact/Bt8McEVbdoJPGRgwyPYLdE",
+  "read": "owner"
+ },
+ "2fb2ffbf-923f-4e84-a1e0-76fa13b153be": {
+  "title": "Idaho Milk Workflow",
+  "slug": "2fb2ffbf-923f-4e84-a1e0-76fa13b153be",
+  "url": "https://claude.ai/artifact/6tdJfMqUpPmspSmh8dRm6D",
+  "read": "owner"
+ },
+ "6tdJfMqUpPmspSmh8dRm6D": {
+  "title": "Idaho Milk Workflow",
+  "slug": "2fb2ffbf-923f-4e84-a1e0-76fa13b153be",
+  "url": "https://claude.ai/artifact/6tdJfMqUpPmspSmh8dRm6D",
+  "read": "owner"
+ },
+ "88ee973b-7862-42d2-93be-5ed85efdd802": {
+  "title": "Inventory Movement Dashboard · Shipments preview",
+  "slug": "88ee973b-7862-42d2-93be-5ed85efdd802",
+  "url": "https://claude.ai/artifact/HuihNmmTF7gZJmrMQDuqRK",
+  "read": "owner"
+ },
+ "HuihNmmTF7gZJmrMQDuqRK": {
+  "title": "Inventory Movement Dashboard · Shipments preview",
+  "slug": "88ee973b-7862-42d2-93be-5ed85efdd802",
+  "url": "https://claude.ai/artifact/HuihNmmTF7gZJmrMQDuqRK",
+  "read": "owner"
+ },
+ "54a6e8ec-ac9e-474f-8393-5625537fb384": {
+  "title": "Inventory Movement Dashboard (live)",
+  "slug": "54a6e8ec-ac9e-474f-8393-5625537fb384",
+  "url": "https://claude.ai/artifact/BTHXaTha2T4wqWrq4ZaaLB",
+  "read": "org"
+ },
+ "BTHXaTha2T4wqWrq4ZaaLB": {
+  "title": "Inventory Movement Dashboard (live)",
+  "slug": "54a6e8ec-ac9e-474f-8393-5625537fb384",
+  "url": "https://claude.ai/artifact/BTHXaTha2T4wqWrq4ZaaLB",
+  "read": "org"
+ },
+ "66dda2e6-3a66-4bbc-ad52-e5194eedd601": {
+  "title": "Inventory Movement Dashboard · v2",
+  "slug": "66dda2e6-3a66-4bbc-ad52-e5194eedd601",
+  "url": "https://claude.ai/artifact/DhjYq2rhSZ5ixdwoAsj8rU",
+  "read": "owner"
+ },
+ "DhjYq2rhSZ5ixdwoAsj8rU": {
+  "title": "Inventory Movement Dashboard · v2",
+  "slug": "66dda2e6-3a66-4bbc-ad52-e5194eedd601",
+  "url": "https://claude.ai/artifact/DhjYq2rhSZ5ixdwoAsj8rU",
+  "read": "owner"
+ },
+ "8a4e1e9e-d112-4e84-be6a-5a353a7beadd": {
+  "title": "UNIS Month View",
+  "slug": "8a4e1e9e-d112-4e84-be6a-5a353a7beadd",
+  "url": "https://claude.ai/artifact/J5Z7GbsRy94mWoPFC5vA8U",
+  "read": "users"
+ },
+ "J5Z7GbsRy94mWoPFC5vA8U": {
+  "title": "UNIS Month View",
+  "slug": "8a4e1e9e-d112-4e84-be6a-5a353a7beadd",
+  "url": "https://claude.ai/artifact/J5Z7GbsRy94mWoPFC5vA8U",
+  "read": "users"
+ },
+ "bc5a6909-c1a4-4314-9853-d052ffe3ceca": {
+  "title": "UNIS This Week",
+  "slug": "bc5a6909-c1a4-4314-9853-d052ffe3ceca",
+  "url": "https://claude.ai/artifact/QG175VbZxBKmrgvgkrX7vH",
+  "read": "owner"
+ },
+ "QG175VbZxBKmrgvgkrX7vH": {
+  "title": "UNIS This Week",
+  "slug": "bc5a6909-c1a4-4314-9853-d052ffe3ceca",
+  "url": "https://claude.ai/artifact/QG175VbZxBKmrgvgkrX7vH",
+  "read": "owner"
+ },
+ "a5b14569-f222-400c-afed-bbf236a89375": {
+  "title": "UNIS inbound forecast miss, week of Dec 7",
+  "slug": "a5b14569-f222-400c-afed-bbf236a89375",
+  "url": "https://claude.ai/artifact/MThpujCCouwm2oRVQ81Xic",
+  "read": "owner"
+ },
+ "MThpujCCouwm2oRVQ81Xic": {
+  "title": "UNIS inbound forecast miss, week of Dec 7",
+  "slug": "a5b14569-f222-400c-afed-bbf236a89375",
+  "url": "https://claude.ai/artifact/MThpujCCouwm2oRVQ81Xic",
+  "read": "owner"
+ },
+ "8d0c6bf6-031a-4cdd-9c5f-bea022e31829": {
+  "title": "TO Close-Out Tracker",
+  "slug": "8d0c6bf6-031a-4cdd-9c5f-bea022e31829",
+  "url": "https://claude.ai/artifact/JRChwgLCDPT9gByvusRX6p",
+  "read": "org"
+ },
+ "JRChwgLCDPT9gByvusRX6p": {
+  "title": "TO Close-Out Tracker",
+  "slug": "8d0c6bf6-031a-4cdd-9c5f-bea022e31829",
+  "url": "https://claude.ai/artifact/JRChwgLCDPT9gByvusRX6p",
+  "read": "org"
+ },
+ "eb43e9bf-1f8e-4bd6-a2e6-d6eebde862ce": {
+  "title": "Q1 2027 Bid Desk",
+  "slug": "eb43e9bf-1f8e-4bd6-a2e6-d6eebde862ce",
+  "url": "https://claude.ai/artifact/W3zT4U2YjPBVR3S6TExen1",
+  "read": "owner"
+ },
+ "W3zT4U2YjPBVR3S6TExen1": {
+  "title": "Q1 2027 Bid Desk",
+  "slug": "eb43e9bf-1f8e-4bd6-a2e6-d6eebde862ce",
+  "url": "https://claude.ai/artifact/W3zT4U2YjPBVR3S6TExen1",
+  "read": "owner"
+ },
+ "6e62b4ae-5b61-49b2-a490-8d2aff0e3eb7": {
+  "title": "TO Paperwork Board (Super Highway)",
+  "slug": "6e62b4ae-5b61-49b2-a490-8d2aff0e3eb7",
+  "url": "https://claude.ai/artifact/EdbHQ7qRAdzcRkshiEeb8a",
+  "read": "org"
+ },
+ "EdbHQ7qRAdzcRkshiEeb8a": {
+  "title": "TO Paperwork Board (Super Highway)",
+  "slug": "6e62b4ae-5b61-49b2-a490-8d2aff0e3eb7",
+  "url": "https://claude.ai/artifact/EdbHQ7qRAdzcRkshiEeb8a",
+  "read": "org"
+ },
+ "c7296920-7eee-4d8e-9fd1-4f4419fd9a4c": {
+  "not_artifact": "Vasari master plan id (bars)"
+ },
+ "d93aa4c8-ec91-4622-a6d6-9a6a85fbc578": {
+  "not_artifact": "id named in the idaho-workflow skill; not an artifact (checked 12/15)"
+ }
+}

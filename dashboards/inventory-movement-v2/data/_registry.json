@@ -1,0 +1,78 @@
+{
+ "about": "Inventory Movement Dashboard feed list (Derek 12/9). The only list of data feeds. Every data value lives in data/<NAME>.json, never in index.html. Add a feed: add it here (required or optional), then split. Remove a feed: take it out of the page code, set status to retired, publish with remove data/<NAME>.json. Statuses: required = must be in the page; optional = may be absent; retired = must not be in the page and must have no file.",
+ "feeds": {
+  "UNISFC": {
+   "status": "required",
+   "source": "UNIS warehouse forecast"
+  },
+  "NS": {
+   "status": "required",
+   "source": "NetSuite TO headers and lines (refresh_dashboard.py)"
+  },
+  "NSASOF": {
+   "status": "required",
+   "source": "NetSuite as-of date (refresh_dashboard.py)"
+  },
+  "DOCK": {
+   "status": "required",
+   "source": "Warehouse dock plan (dock_refresh.py)"
+  },
+  "EXT": {
+   "status": "required",
+   "source": "UNIS DN/OSR, extra trucks, shared TOs, SLA notes (hand-maintained)"
+  },
+  "RMLAG": {
+   "status": "required",
+   "source": "NetSuite raw-material IF/IR lag"
+  },
+  "LAGX": {
+   "status": "optional",
+   "source": "NetSuite FG, manufacturing and retail IF/IR lag (Shipments)"
+  },
+  "DOCX": {
+   "status": "optional",
+   "source": "Superhighway freight docs index (docs_from_index.py)"
+  },
+  "NSX": {
+   "status": "optional",
+   "source": "NetSuite TO lines and IF/IR for every load (Shipments)"
+  },
+  "TRK": {
+   "status": "required",
+   "source": "TO Close-Out Tracker saved searches (trk_refresh.py)"
+  },
+  "OWNERS_TBL": {
+   "status": "optional",
+   "source": "Open TOs by owner (trk_refresh.py)"
+  },
+  "OWLAPI": {
+   "status": "required",
+   "source": "Owlery API loads and brokers"
+  },
+  "GENEVA": {
+   "status": "optional",
+   "source": "Geneva Transport status emails"
+  },
+  "NSD": {
+   "status": "required",
+   "source": "NetSuite IF/IR documents (refresh_dashboard.py)"
+  },
+  "BASE": {
+   "status": "required",
+   "source": "Run plan requirements (refresh_dashboard.py --plan)"
+  },
+  "SNAP": {
+   "status": "required",
+   "source": "Owlery all-loads CSV + Epogee CSV (refresh_dashboard.py, snap_add_epogee.py)"
+  },
+  "MAILEV": {
+   "status": "required",
+   "source": "Email events"
+  },
+  "CAL": {
+   "status": "optional",
+   "source": "Site holiday closures: Big Sheet of Important Things, Logistics Holiday Closures tab (Drive 1zMbv9LruCcCoMAbF4rPI9Ud_U5bZDz7J)"
+  }
+ },
+ "code": {}
+}

@@ -1,0 +1,39 @@
+# Inventory Movement Dashboard: data split (Derek 12/9) and how it merges to main
+
+## What changed on the Shipments preview (12/9)
+- `index.html` is page code plus a small loader (292 KB, was 987 KB). The 15 data blocks live in `data/<BLOCK>.json`:
+  UNISFC, NS, NSASOF, DOCK, EXT, RMLAG, LAGX, DOCX, NSX, TRK, OWLAPI, NSD, BASE, SNAP, MAILEV. `data/_manifest.json` holds each file's sha256.
+- RULES stays in the page code (it is JS with comments, not JSON).
+- The loader fetches the data files, then runs the page scripts in their original order. If a data file is missing the page says so in red; if files come from different refreshes it says so in amber.
+- Tested 12/9: 78 views (5 Shipments categories x every tab x Live/Archived) plus 6 run views render text-identical to the single-file page, no page errors.
+
+## Feed list (Derek 12/9 23:30)
+- `data/_registry.json` is the ONLY list of data feeds (17: the 15 above plus GENEVA and OWNERS_TBL, which were still inside the page code and moved out 12/9). Each feed is required, optional or retired.
+- Add a feed ("add feed X from [source]"): write it into the page as `const X = <plain JSON>`, add X to the registry, split. Split refuses any data value in the page that is not on the list.
+- Remove a feed ("remove feed X"): take X out of the page code, set X to retired, split, guard with `--remove data/X.json`, publish_files with `remove: ["data/X.json"]`. The guard refuses a leftover data file, a required feed that is missing, and a retired feed still in the page.
+- Every publish reply carries the guard's last line: `Feed check: passed · N feeds, 0 unregistered, 0 leftover`.
+- Tested 12/9: 71 views text-identical before and after moving GENEVA and OWNERS_TBL, no page errors; 9 add/remove/sneak-in cases blocked or passed as expected.
+
+## Tools (build/ on this artifact)
+- `imd_split.py full.html outdir --registry <read folder>/data/_registry.json` : single-file page -> outdir/index.html + outdir/data/*.json + the registry. Refuses to write unless the feed check passes and join(split(x)) == x byte for byte.
+- `imd_join.py dir full.html` : the inverse. Every existing script (refresh_dashboard.py, trk_refresh.py, owlery_api_apply.py, broker_patch.py, snap_add_epogee.py, run_updater.py, fli_kpi.py, ship_patch.py) keeps working on the joined file, unchanged.
+- `dashboard_guard.py index.html --files files.txt` : on a split page it joins first, runs every Derek-approved check, then checks the split (all data files present and matching the manifest, page code under 450 KB). Works on a single-file page as before. Keep imd_join.py beside it.
+
+## The two rules after the split
+1. READ = list_files, read_file paths ["index.html", "data/_manifest.json", "data/_registry.json", every "data/*.json"], save them as a folder, `python3 imd_join.py <folder> dashboard.html`. Never build on index.html alone: it has no data in it.
+2. PUBLISH = `python3 imd_split.py dashboard.html out/ --registry <read folder>/data/_registry.json`, guard on out/index.html with --files (plus --remove for a retired feed), then publish_files mode "patch" with data/*.json + data/_manifest.json, and out/index.html only if it differs from the live index.html (a data refresh never touches page code). Never publish_version on this artifact: it would replace index.html alone. Never cut a "fragment" from the joined file.
+
+## Merging the Shipments preview into main (main = 54a6e8ec-ac9e-474f-8393-5625537fb384, shared with the org)
+1. Fresh read of both. Main is still a single file on its first merge: save it as main_full.html. Preview: READ as above -> preview_full.html.
+2. Code check: run MAIN's own build/dashboard_guard.py.txt on preview_full.html. The one expected failure is "Logistics shown to Editors only" (Derek 12/9 18:15 moved Logistics inside Production runs). Any other failure means main got an engine change after the preview was made: stop, re-apply that change to the preview (or rerun ship_patch.py on fresh main, the original Shipments path) and ask Derek before going on.
+3. Data: take every block main has from main_full.html (it is the one refreshed every morning). LAGX, NSX and DOCX exist only on the preview: refresh them (LAGX with RMLAG, NSX with NS, DOCX with docs_from_index.py) or carry the preview's and name them stale. Build: split preview_full.html and main_full.html into two folders (both with the preview's --registry; main may lack the optional feeds), copy main's data files over the preview's (except LAGX, NSX, DOCX), join, split again (this rewrites the manifest).
+4. Guard (this artifact's guard) with --files from main's list_files plus the new data/ paths; Playwright every tab and view; no NaN/undefined; no overflow at 400px.
+5. Publish to main with publish_files mode "patch", shared_live "org": index.html, data/*.json, data/_manifest.json, build/imd_split.py.txt, build/imd_join.py.txt, build/dashboard_guard.py.txt, build/ship_patch.py.txt, build/ship_block.js.txt, build/docs_from_index.py.txt. x/ and lg/ stay as they are.
+6. Same session, with Derek's OK: switch every reader of main to READ/PUBLISH above, or they break the next morning:
+   - PRE Dashboard | Daily refresh (steps 2 and 6; the folder copy Production_Readiness_Dashboard_v4.html stays a single joined file)
+   - Owlery daily loads status check-in (steps 2 and 5)
+   - PRE Dashboard | Not-updated flag (as-of now sits in data/NSASOF.json and data/SNAP.json)
+   - FLI KPIs | Weekly post (step 2: dashboard.html = joined file)
+   - PRE project docs claude/dashboard_daily_refresh.md and claude/dashboard_guard.py (replace with this guard + imd_join.py)
+7. Change log reply in #david-logistics (thread 1796406489.989659): "Dashboard now loads its data from separate files; same views."
+8. Rollback: publish main_full.html as index.html (mode patch) and remove data/ ; the 12/9 restore point artifact is 0850a054-f729-4431-9329-b6b618ab2480.
