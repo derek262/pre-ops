@@ -23,8 +23,7 @@ Runs, warehouses, lanes and people are rollups of TO records, never separate cop
   4. Trucks by day.
   5. Network lanes heat matrix.
   6. Pallets by warehouse.
-  7. Open TOs by owner.
-  8. Needs action.
+  7. Needs action.
 
   Every mark is clickable and lands on the same TO, run or lane. Every chart has hover detail and a "Show as table" view. Status colors are used only for state.
 - **Tab order and contents follow Inventory Movement v2** (Summary, Raw materials, Trucks, Warehouses, Scorecard, Logistics, Rules). Paperwork comes after Warehouses. Final order:
@@ -38,6 +37,7 @@ Runs, warehouses, lanes and people are rollups of TO records, never separate cop
   - Rules & data
 - **Inside each tab:** it leads with "Needs action here", then what v2 put first in that tab, then the module sections.
 - **Record pages** (run, TO, site, person) group every module's sections into sub-tabs by area. A record is the same page wherever you click it.
+- **Header (Derek 12/20):** one line only: name, as-of, search and one Filters button (site and module filters in a drop-down). No by-person views: no owner filter, no owner chart, no people in search.
 - **No side queue rail.** The queue lives on Home and on each tab's "Needs action here". Tab badges count urgent items.
 - **A new feature** goes into a tab or Home as a chart or section, never a new artifact.
 

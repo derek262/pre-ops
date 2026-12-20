@@ -23,9 +23,12 @@ a{color:var(--royal)}
 .top h1{font-size:22px;color:#fff;cursor:pointer}
 .top .fresh{font-size:13px;color:#c9d6ea;display:flex;flex-wrap:wrap;gap:4px 12px}
 .top .fresh b{color:#fff;font-weight:600}.top .fresh .old b{color:#ffc56b}
-.tools{display:flex;gap:8px;flex:1 1 560px;flex-wrap:wrap}
-.tools input,.tools select{height:44px;border-radius:8px;border:0;padding:0 12px;font-size:16px;background:#fff;color:#0a1c2b}
-.tools input{flex:1 1 220px}.tools select{flex:0 1 150px;min-width:0;font-size:15px}.top .fr{color:#c9d6ea;font-size:13px}
+.tools{display:flex;gap:8px;flex:1 1 360px;max-width:640px;margin-left:auto;position:relative}
+.tools input{flex:1;min-width:0;height:42px;border-radius:8px;border:0;padding:0 14px;font-size:16px;background:#ffffff1f;color:#fff}.tools input::placeholder{color:#c9d6ea}.tools input:focus{background:#fff;color:#0a1c2b;outline:none}
+.fbtn{height:42px;border-radius:8px;border:1px solid #6d86bd;background:transparent;color:#fff;padding:0 14px;cursor:pointer;font-weight:600;white-space:nowrap}.fbtn.on{background:#fff;color:#0d2c71;border-color:#fff}
+.fpanel{position:absolute;right:0;top:50px;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--bg);color:var(--ink);border:1px solid var(--rule);border-radius:12px;box-shadow:0 10px 30px #0003;padding:14px;display:flex;flex-direction:column;gap:10px}
+.fpanel[hidden]{display:none}.fpanel label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute);font-weight:600}#fmods{display:flex;flex-direction:column;gap:10px}
+.fpanel select{height:40px;border:1px solid var(--rule);border-radius:8px;padding:0 10px;font-size:15px;background:var(--bg);color:var(--ink)}.top .fr{color:#c9d6ea;font-size:13px}
 .btn{min-height:40px;border-radius:8px;border:1px solid var(--royal);background:var(--royal);color:var(--bg);padding:6px 14px;cursor:pointer;font-weight:600}.btn.ghost{background:transparent;color:var(--royal)}
 input[type=text],input[type=number],input[type=date],textarea,.c select{font-size:16px;min-height:40px;border:1px solid var(--rule);border-radius:8px;padding:6px 10px;background:var(--bg)}
 .app{display:grid;grid-template-columns:minmax(0,1fr);flex:1;min-height:0}
@@ -130,9 +133,13 @@ table.heat td button{width:56px;height:36px;border:0;border-radius:4px;cursor:po
   <h1 id="home" title="Network overview">PRE Ops</h1>
   <div class="fresh" id="fresh">Loading today's data…</div>
   <div class="tools" id="tools">
-    <input id="search" type="search" placeholder="Find a TO, run, site, person or material" aria-label="Search" autocomplete="off">
-    <select id="fOwner" aria-label="Owner"><option value="">Everyone</option></select>
-    <select id="fSite" aria-label="Site"><option value="">All sites</option></select>
+    <input id="search" type="search" placeholder="Find a TO, run, site or material" aria-label="Search" autocomplete="off">
+    <button id="fbtn" class="fbtn" type="button" aria-expanded="false" aria-controls="fpanel">Filters</button>
+    <div id="fpanel" class="fpanel" hidden>
+      <label>Site<select id="fSite"><option value="">All sites</option></select></label>
+      <div id="fmods"></div>
+      <button id="fclear" class="btn ghost" type="button">Clear filters</button>
+    </div>
   </div>
 </header>
 <nav class="tabs" id="tabs" aria-label="Areas"></nav>
@@ -285,12 +292,6 @@ function vLanes() {
   <p class="lbl" style="margin-top:8px">${sel ? `${esc(sel.replace('|', ' → '))}: ${cell[sel].map(x => toLink(x.id) + ' ' + stTag(x.s)).join(' · ')}` : 'Darker = more open TOs on the lane. Click a cell for its TOs.'}</p>`;
 }
 
-// 6. Open TOs by owner
-function vOwners() {
-  const ps = D.people.filter(p => !st.owner || p.p === st.owner).sort((a, b) => b.open - a.open), mx = Math.max(1, ...ps.map(p => p.open));
-  return `<div class="legend"><span><i class="w"></i>Pending fulfillment</span><span><i class="s"></i>Pending receipt</span></div><div class="mrows">${ps.map(p => `<button class="mrow" data-go="person-${esc(slug(p.p))}" data-tip="${esc(`${p.p}\n${p.pf} pending fulfillment · ${p.pr} pending receipt\nOldest ${p.oldest} days`)}"><span class="ml">${esc(p.p)}</span><span class="hb" style="width:${p.open / mx * 100}%;flex:none;max-width:calc(100% - 230px)">${p.pf ? `<i style="flex:${p.pf};background:var(--watch)"></i>` : ''}${p.pr ? `<i style="flex:${p.pr};background:var(--sky)"></i>` : ''}</span><span class="mv">${p.open}</span></button>`).join('')}</div>`;
-}
-
 // hover tooltip shared by every chart
 (() => { const tip = document.createElement('div'); tip.id = 'tip'; tip.setAttribute('role', 'tooltip'); document.body.appendChild(tip);
   const on = (el, ev) => { tip.textContent = el.dataset.tip; tip.style.display = 'block'; const r = tip.getBoundingClientRect(); let lx = ev.clientX + 14, ly = ev.clientY + 14;
@@ -357,7 +358,6 @@ function home() {
   <div class="grid2">${sec('NetSuite: IFs and IRs to post', vAging())}${sec('Trucks by day', vDays())}</div>
   ${sec('Network lanes, open TOs', vLanes())}
   ${sec('Pallets moving by warehouse, next 14 days', siteGrid())}
-  ${sec('Open TOs by owner', vOwners())}
   ${sec(`Needs action (${q.length})`, `<div class="grid2" id="acts">${qCards(q.slice(0, 10))}</div>${q.length > 10 ? `<p class="note">${q.length - 10} more under the tabs; tab badges count the urgent ones.</p>` : ''}`)}
   <p class="note">Sources as of: ${Object.entries(D.sources).map(([k, v]) => esc(k) + ' ' + esc(v || 'not pulled')).join(' · ')}. Shipped and received count only when NetSuite shows it.</p>`;
 }
@@ -565,12 +565,11 @@ function searchView(s) {
   const k = s.toLowerCase(); const hit = v => String(v || '').toLowerCase().includes(k);
   const runs = D.runs.filter(r => hit(r.id) || hit(r.coman));
   const sites = Object.keys(D.sites).filter(x => hit(x) || hit(SITE[x]));
-  const people = [...new Set(Object.values(D.tos).map(x => x.owner).filter(Boolean))].filter(hit);
   const tos = Object.keys(D.tos).filter(t => hit(t) || hit(D.tos[t].memo) || hit(D.tos[t].from) || hit(D.tos[t].to) || (D.tos[t].lines || []).some(l => hit(l[0])) || hit((D.tos[t].load || {}).no)).filter(inScope)
     .sort((a, b) => (D.tos[b].created || '').localeCompare(D.tos[a].created || '')).slice(0, 80);
-  $('main').innerHTML = `<div class="crumb"><button data-go="">← Network</button><span>Search</span></div><h2>“${esc(s)}”</h2>
-   <p class="lede">${runs.length} runs · ${sites.length} sites · ${people.length} people · ${tos.length}${tos.length === 80 ? '+' : ''} TOs</p>
-   ${runs.length + sites.length + people.length ? `<section><h3>Runs, sites and people</h3><p>${[...runs.map(r => runLink(r.id)), ...sites.map(siteLink), ...people.map(personLink)].join(' · ')}</p></section>` : ''}
+  $('main').innerHTML = `<div class="crumb"><button data-go="">← Home</button><span>Search</span></div><h2>“${esc(s)}”</h2>
+   <p class="lede">${runs.length} runs · ${sites.length} sites · ${tos.length}${tos.length === 80 ? '+' : ''} TOs</p>
+   ${runs.length + sites.length ? `<section><h3>Runs and sites</h3><p>${[...runs.map(r => runLink(r.id)), ...sites.map(siteLink)].join(' · ')}</p></section>` : ''}
    ${tos.length ? `<section><h3>Transfer orders</h3><div class="scroll"><table class="stack">${TOHEAD}<tbody>${tos.map(toRow).join('')}</tbody></table></div></section>` : ''}`;
 }
 
@@ -584,8 +583,12 @@ document.addEventListener('click', e => {
 });
 $('home').addEventListener('click', () => { $('search').value = ''; show(null); });
 let tmr; $('search').addEventListener('input', e => { clearTimeout(tmr); tmr = setTimeout(() => { const v = e.target.value.trim(); if (!v) return show(CUR); const exact = idx['to-' + slug(v)]; exact ? show('to-' + slug(v)) : searchView(v); }, 160); });
-for (const [id, key] of [['fOwner', 'owner'], ['fSite', 'site']]) $(id).addEventListener('change', e => { st[key] = e.target.value; save(); show(CUR, false); });
-document.addEventListener('change', e => { const f = e.target.closest('[data-filter]'); if (f) { st[f.dataset.filter] = f.value; save(); show(CUR, false); return; }
+$('fSite').addEventListener('change', e => { st.site = e.target.value; save(); fcount(); show(CUR, false); });
+function fcount() { const n = (st.site ? 1 : 0) + FILTERS.filter(f => st[f.id]).length; $('fbtn').textContent = n ? `Filters · ${n}` : 'Filters'; $('fbtn').classList.toggle('on', !!n); }
+$('fbtn').addEventListener('click', e => { e.stopPropagation(); const p = $('fpanel'); p.hidden = !p.hidden; $('fbtn').setAttribute('aria-expanded', !p.hidden); });
+document.addEventListener('click', e => { if (!e.target.closest('#fpanel,#fbtn')) { $('fpanel').hidden = true; $('fbtn').setAttribute('aria-expanded', 'false'); } });
+$('fclear').addEventListener('click', () => { st.site = ''; for (const f of FILTERS) st[f.id] = ''; for (const el of $('fpanel').querySelectorAll('select')) el.value = ''; save(); fcount(); show(CUR, false); });
+document.addEventListener('change', e => { const f = e.target.closest('[data-filter]'); if (f) { st[f.dataset.filter] = f.value; save(); fcount(); show(CUR, false); return; }
   const a = e.target.closest('[data-mod][data-chg]'); if (a && MODS[a.dataset.mod]?.on) { try { MODS[a.dataset.mod].on(a.dataset.chg, a, e); } catch (err) { console.error(err); } } });
 addEventListener('hashchange', () => show(location.hash.slice(1) || null, false));
 addEventListener('claude:export', e => document.getElementById('acts') && e.detail.setRows('#acts', queue().map(i => ({Item: i.title, Why: i.why, Action: i.act}))));
@@ -603,12 +606,11 @@ addEventListener('claude:export', e => document.getElementById('acts') && e.deta
   }
   for (const n of ORDER) { try { MODS[n].init && MODS[n].init(); } catch (e) { console.error(n, e); } }
   for (const f of FILTERS) { const sel = document.createElement('select'); sel.id = 'f_' + f.id; sel.dataset.filter = f.id; sel.setAttribute('aria-label', f.label);
-    sel.innerHTML = `<option value="">${esc(f.label)}: all</option>` + f.options.map(([v, l]) => `<option value="${esc(v)}"${st[f.id] === v ? ' selected' : ''}>${esc(l)}</option>`).join(''); $('tools').appendChild(sel); }
+    sel.innerHTML = `<option value="">All</option>` + f.options.map(([v, l]) => `<option value="${esc(v)}"${st[f.id] === v ? ' selected' : ''}>${esc(l)}</option>`).join('');
+    const lb = document.createElement('label'); lb.textContent = f.label; lb.appendChild(sel); $('fmods').appendChild(lb); }
   index();
-  const owners = [...new Set(Object.values(D.tos).map(x => x.owner).filter(Boolean))].sort();
-  $('fOwner').innerHTML += owners.map(o => `<option${o === st.owner ? ' selected' : ''}>${esc(o)}</option>`).join('');
   $('fSite').innerHTML += Object.keys(D.sites).map(s => `<option value="${esc(s)}"${s === st.site ? ' selected' : ''}>${esc(SITE[s] || s)}</option>`).join('');
-  if (st.owner && !owners.includes(st.owner)) st.owner = '';
+  st.owner = ''; fcount();  // owner filter removed (Derek 12/20: by-person view not useful)
   const stale = d => d && d.slice(0, 10) < D.asof;
   const old = Object.entries(D.sources).filter(([, v]) => !v || stale(v));
   $('fresh').innerHTML = `<span>As of <b>${fd(D.asof)}</b></span><button class="lk fr" data-tab="rules" title="${esc(Object.entries(D.sources).map(([k, v]) => k + ': ' + (v ? fd(v.slice(0, 10)) : 'missing')).join('\n'))}">${old.length ? `<span class="old"><b>${old.length} of ${Object.keys(D.sources).length} sources older than today</b></span>` : 'All sources current'}</button>`;
