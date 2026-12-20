@@ -1,0 +1,33 @@
+"""python3 -m unittest discover -s tests"""
+import json, os, sys, tempfile, unittest, shutil
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from shared import pull
+
+class PullTest(unittest.TestCase):
+    D = '1999-01-04'
+    def tearDown(self):
+        shutil.rmtree(pull.pdir(self.D), ignore_errors=True)
+    def _f(self, obj):
+        f = tempfile.NamedTemporaryFile('w', suffix='.json', delete=False); json.dump(obj, f); f.close(); return f.name
+    def test_netsuite_shape_pages_and_gate(self):
+        p0 = self._f({'data': [{'n': i, 'pad': 'x'} for i in range(60)], 'totalResults': 120, 'numberOfPages': 2})
+        p1 = self._f({'data': [{'n': i} for i in range(60, 120)], 'totalResults': 120})
+        self.assertEqual(pull.save('ns.to_headers', p0, self.D)['gate'], 'partial')
+        self.assertRaises(RuntimeError, pull.load, 'ns.to_headers', self.D)
+        self.assertEqual(pull.save('ns.to_headers', p1, self.D, page=1)['gate'], 'ok')
+        rows = pull.load('ns.to_headers', self.D)
+        self.assertEqual(len(rows), 120); self.assertNotIn('pad', rows[0])
+    def test_mcp_text_wrapper(self):
+        p = self._f([{'type': 'text', 'text': json.dumps({'data': [{'n': 1}], 'totalResults': 1})}])
+        self.assertEqual(pull.save('ns.open_to_count', p, self.D)['rows'], 1)
+    def test_plan_renders_dates_and_pad(self):
+        q = pull.plan('ns.dock_open_tos', '2026-12-21', {})['args']['sqlQuery']
+        self.assertIn("TO_DATE('2026-09-12'", q); self.assertNotIn('{', q)
+        self.assertIn('emp', pull.plan('ns.to_headers', '2026-12-21', {})['args']['sqlQuery'])
+    def test_queries_match_sources(self):
+        import subprocess
+        self.assertEqual(subprocess.call([sys.executable, 'shared/extract_queries.py', '--check'], cwd=ROOT), 0)
+
+if __name__ == '__main__':
+    unittest.main()

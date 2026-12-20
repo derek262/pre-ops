@@ -1,0 +1,5 @@
+# pulled rows are large and re-pullable; the per-day manifest (counts, sha256, gate) is committed
+state/pulls/*/*
+!state/pulls/*/_manifest.json
+out/
+__pycache__/
