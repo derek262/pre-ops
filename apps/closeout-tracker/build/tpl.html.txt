@@ -1,0 +1,174 @@
+<title>TO Close-Out Tracker</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Layout: executive dashboard. Headline, KPI row, daily volume chart, two distributions, read-outs, targets, then the full backlog and detail tables. */
+:root{
+  --bg:#f6f7f8; --surface:#ffffff; --fg:#1b2430; --muted:#5d6877; --line:#dde1e6;
+  --accent:#1f5c8a; --accent-soft:#e3edf5; --warn:#b4570a; --warn-soft:#fbeedf;
+  --f-body:'Source Sans 3',system-ui,sans-serif; --f-mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12171d; --surface:#1a2129; --fg:#e8ecf0; --muted:#97a2b0; --line:#2b3540;
+  --accent:#6fb0e0; --accent-soft:#1d2f3f; --warn:#e6933f; --warn-soft:#2f2415; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12171d; --surface:#1a2129; --fg:#e8ecf0; --muted:#97a2b0; --line:#2b3540;
+  --accent:#6fb0e0; --accent-soft:#1d2f3f; --warn:#e6933f; --warn-soft:#2f2415; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.5;padding-inline:16px;padding-block:32px}
+.wrap{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:6px 0 10px;font-weight:700;text-wrap:balance}
+.lede{font-size:18px;max-width:68ch;margin:0}
+h2{font-size:13px;font-family:var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;margin:0 0 14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0}
+.kpi .v{font-size:38px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.kpi .l{margin-top:8px;font-weight:600}
+.kpi .n{margin-top:2px;color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.kpi.hot .v{color:var(--warn)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:20px;min-width:0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.bars{display:flex;flex-direction:column;gap:10px}
+.row{display:grid;grid-template-columns:84px 1fr 34px;gap:12px;align-items:center;font-variant-numeric:tabular-nums}
+.row .t{font-size:14px;color:var(--muted)}
+.track{background:var(--accent-soft);height:22px;border-radius:3px;overflow:hidden}
+.fill{height:100%;background:var(--accent)}
+.fill.w{background:var(--warn)}
+.row b{text-align:right;font-family:var(--f-mono);font-weight:500}
+.chart{display:flex;align-items:flex-end;gap:6px;height:200px;overflow-x:auto;padding-top:4px}
+.col{flex:1 0 34px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.stack{width:100%;display:flex;flex-direction:column;border-radius:2px;overflow:hidden;min-height:2px}
+.stack i{display:block;width:100%}
+.stack .late{background:var(--warn)}.stack .ok{background:var(--accent)}
+.cn{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.cd{font-family:var(--f-mono);font-size:11px;color:var(--muted);white-space:nowrap}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-top:12px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--accent)}
+.legend .lw::before{background:var(--warn)}
+.oldest{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{border:1px solid var(--line);border-radius:4px;padding:4px 10px;font-family:var(--f-mono);font-size:13px;background:var(--bg)}
+.chip em{font-style:normal;color:var(--warn)}
+p{margin:0 0 10px;max-width:68ch}
+ul{margin:0;padding-left:18px;max-width:68ch}
+li{margin-bottom:6px}
+.scroll{overflow:auto}
+.tall{max-height:420px;border:1px solid var(--line);border-radius:4px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);font-size:14px;white-space:nowrap}
+th{position:sticky;top:0;background:var(--surface);font-family:var(--f-mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:500}
+td.num,th.num{text-align:right}
+td.warn{color:var(--warn);font-weight:600}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tools button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:4px;padding:5px 12px;cursor:pointer}
+.tools button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.tools button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.foot{color:var(--muted);font-size:13px;max-width:78ch}
+
+.row{grid-template-columns:100px 1fr 40px 64px}
+.row2{display:grid;grid-template-columns:84px 1fr 34px;gap:12px;align-items:center;font-variant-numeric:tabular-nums}
+.row2 .t{font-size:14px;color:var(--muted)}
+.row2 b{text-align:right;font-family:var(--f-mono);font-weight:500}
+.vol{font-family:var(--f-mono);font-size:12px;color:var(--muted);text-align:right}
+.note{font-size:13px;color:var(--muted);margin:12px 0 0}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Supply Chain · Transfer Orders · NetSuite snapshot, @@SNAP@@</div>
+    <h1>@@W2@@% of TO fulfillments and receipts are posted within 2 business days; same day is @@SD@@%</h1>
+    <p class="lede">Across @@N@@ IFs and IRs on Owlery-delivered TOs logged @@FIRST@@ to @@LAST@@, the median posting lag is @@MED@@ business days and P90 is @@P90@@. The goal is same day. Open receipts: @@NB@@ delivered TOs have no IR yet.</p>
+  </header>
+
+  <section>
+    <h2>Posting lag · business days from actual move date to NetSuite record</h2>
+    <div class="kpis">
+      <div class="kpi hot"><div class="v">@@W2@@%</div><div class="l">Posted within 2 business days</div><div class="n">Headline · IF @@IFW2@@% · IR @@IRW2@@%</div></div>
+      <div class="kpi hot"><div class="v">@@SD@@%</div><div class="l">Posted same day</div><div class="n">Goal · IF @@IFSD@@% · IR @@IRSD@@%</div></div>
+      <div class="kpi"><div class="v">@@MED@@ d</div><div class="l">Median lag</div><div class="n">IF @@IFMED@@ · IR @@IRMED@@ · avg @@AVG@@</div></div>
+      <div class="kpi"><div class="v">@@P90@@ d</div><div class="l">P90 lag</div><div class="n">IF @@IFP90@@ · IR @@IRP90@@</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Lag statistics by movement type · business days</h2>
+    <div class="scroll"><table><thead><tr><th>Type</th><th class="num">Volume</th><th class="num">&le; 2 days</th><th class="num">Same day</th><th class="num">P20</th><th class="num">Median</th><th class="num">Avg</th><th class="num">P80</th><th class="num">P90</th></tr></thead><tbody>@@STBL@@</tbody></table></div>
+  </section>
+
+  <section class="card">
+    <h2>Share posted within 2 business days · by week posted</h2>
+    <div class="bars">@@WKROWS@@</div>
+    <p class="note">* Current week, in progress. Records not yet posted are not counted, so recent weeks can look better than they finish.</p>
+  </section>
+
+  <section class="two">
+    <div class="card">
+      <h2>Business days from move to post · all @@N@@ documents</h2>
+      <div class="bars">@@LAGBARS@@</div>
+    </div>
+    <div class="card">
+      <h2>Delivered, not received · @@NB@@ TOs by days waiting</h2>
+      <div class="bars">@@BBARS@@</div>
+      <div class="oldest" aria-label="Oldest open TOs">@@OLDEST@@</div>
+    </div>
+  </section>
+
+  <section class="two">
+    <div class="card">
+      <h2>What is driving it</h2>
+      <ul>
+        <li>Batch entry. @@BIG@@ alone had @@BT@@ documents posted, @@BW2@@ of them within 2 business days. Excluding that day, @@EXW2@@% were within 2 days across @@EXN@@ documents.</li>
+        <li>@@OVER2@@ of @@NB@@ delivered TOs have waited more than 2 days for a receipt, and @@OVER5@@ more than 5.</li>
+        <li>The oldest open TOs look like records that need closing out rather than freight still moving.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Why it matters</h2>
+      <ul>
+        <li>NetSuite inventory trails what is physically on the dock, which affects planning and production readiness.</li>
+        <li>Open receipts keep stock showing as in transit after it has arrived.</li>
+      </ul>
+      <h2 style="margin-top:18px">Proposed targets · for discussion</h2>
+      <ul>
+        <li>80% or more within 2 business days (now @@W2@@%); same day stays the goal (now @@SD@@%).</li>
+        <li>P90 of 5 business days or less (now @@P90@@).</li>
+        <li>No delivered TO waiting more than 5 days (now @@OVER5@@).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Delivered, not received · full list (@@NB@@)</h2>
+    <div class="scroll tall"><table id="bt"><thead><tr><th>TO</th><th>Delivered (Owlery)</th><th class="num">Days waiting</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section class="card">
+    <h2>IF and IR detail · @@N@@ documents, newest first</h2>
+    <div class="tools" role="group" aria-label="Filter detail">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="IF" aria-pressed="false">Fulfillments</button>
+      <button type="button" data-f="IR" aria-pressed="false">Receipts</button>
+      <button type="button" data-f="late" aria-pressed="false">Over 2 days</button>
+    </div>
+    <div class="scroll tall"><table id="dt"><thead><tr><th>Type</th><th>Doc</th><th>Actual move date</th><th>Posted</th><th class="num">Business days</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <p class="foot">Definitions follow the RM Posting Lag KPI. Lag is the number of business days (Mon to Fri, holidays not excluded) from the actual move date to the day the NetSuite record was created. A weekend move posted Monday counts as 0, and a record created before its move date counts as 0. The headline is the share posted within 2 business days; same day (0) is the goal. Percentiles use linear interpolation. Scope differs from the raw-materials KPI: this view covers IFs and IRs on Transfer Orders with an Owlery Delivered Date, created in the last 30 days. For fulfillments the move date is the IF transaction date; for receipts it is the Owlery Delivered Date on the originating TO. TOs delivering to RealCold, ColdTrack and RoadTex locations are excluded from every figure. Owlery dates exist on fulfillments and receipts only from late September onward, so the window is shorter than 30 days. Numbers are therefore not directly comparable to the raw-materials dashboard. Targets are proposals, not agreed goals. Source: three NetSuite saved searches, snapshot as of @@SNAP@@; this page does not refresh itself.</p>
+</div>
+
+<script>
+var B=@@BJ@@, D=@@DJ@@;
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+var bb=document.querySelector('#bt tbody');
+bb.innerHTML=B.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+r[1]+'</td><td class="num'+(r[2]>5?' warn':'')+'">'+r[2]+'</td></tr>'}).join('');
+var db=document.querySelector('#dt tbody');
+function draw(f){
+  db.innerHTML=D.filter(function(r){return f==='all'||(f==='late'?r[4]>2:r[0]===f)}).map(function(r){
+    return '<tr><td>'+r[0]+'</td><td>'+esc(r[1])+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td class="num'+(r[4]>2?' warn':'')+'">'+r[4]+'</td></tr>'}).join('');
+}
+draw('all');
+document.querySelectorAll('.tools button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.tools button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    draw(b.getAttribute('data-f'));
+  });
+});
+</script>

@@ -1,0 +1,71 @@
+import json,collections,html,os,datetime as dt
+# Inputs (same working directory): detail.json, backlog.json (raw saved-search output); summary.json optional (unused).
+# EXCLUSIONS: TOs delivering to RealCold / ColdTrack / RoadTex locations are dropped from every figure.
+#   excl_ids.txt = comma-separated NetSuite internal ids of those TOs (matched to detail "Created From").
+#   excl_backlog.txt = one backlog Document Number per line to drop from the backlog.
+def _rd(p): return open(p).read() if os.path.exists(p) else ''
+EX_IDS=set(int(x) for x in _rd('excl_ids.txt').replace('\n','').split(',') if x.strip())
+EX_B=set(x.strip() for x in _rd('excl_backlog.txt').split('\n') if x.strip())
+B=json.load(open('backlog.json'));D=json.load(open('detail.json'))
+D=[x for x in D if int(x['Created From']) not in EX_IDS]
+B=[x for x in B if x['Document Number'] not in EX_B]
+B.sort(key=lambda x:-int(x['Days waiting']))
+today=dt.date.today();SNAP=today.strftime('%b ')+str(today.day)+today.strftime(', %Y')
+def pd(s):
+    m,d,y=s.split(' ')[0].split('/');return dt.date(int(y),int(m),int(d))
+def bdays(created,move):
+    # Business days (Mon-Fri) from move (transaction) date to created date; same formula as the RM Posting Lag KPI.
+    mc=created-dt.timedelta(days=created.weekday());mt=move-dt.timedelta(days=move.weekday())
+    return max(0,(mc-mt).days*5//7+min((created-mc).days,5)-min((move-mt).days,5))
+R=[]
+for x in D:
+    mv=pd(x['Actual move date']);cr=pd(x['Date Created'])
+    R.append({'t':'IF' if x['Type']=='ItemShip' else 'IR','doc':x['Document Number'],'mv':mv,'mvs':x['Actual move date'],'cr':cr,'crs':x['Date Created'],'bd':bdays(cr,mv)})
+def pct(v,q):
+    v=sorted(v)
+    if not v:return 0
+    k=(len(v)-1)*q;f=int(k);c=min(f+1,len(v)-1);return v[f]+(v[c]-v[f])*(k-f)
+def stats(L):
+    b=[r['bd'] for r in L];n=len(b)
+    if n==0:return dict(n=0,w2=0,sd=0,p20=0,med=0,avg=0,p80=0,p90=0)
+    return dict(n=n,w2=sum(1 for v in b if v<=2)/n*100,sd=sum(1 for v in b if v==0)/n*100,p20=pct(b,.2),med=pct(b,.5),avg=sum(b)/n,p80=pct(b,.8),p90=pct(b,.9))
+def f1(v): return ('%.1f'%v).rstrip('0').rstrip('.') if abs(v-round(v))>1e-9 else str(int(round(v)))
+SA=stats(R);SF=stats([r for r in R if r['t']=='IF']);SR=stats([r for r in R if r['t']=='IR'])
+def trow(lbl,s): return f'<tr><td>{lbl}</td><td class="num">{s["n"]}</td><td class="num">{s["w2"]:.0f}%</td><td class="num">{s["sd"]:.0f}%</td><td class="num">{f1(s["p20"])}</td><td class="num">{f1(s["med"])}</td><td class="num">{s["avg"]:.1f}</td><td class="num">{f1(s["p80"])}</td><td class="num">{f1(s["p90"])}</td></tr>'
+stbl=trow('All',SA)+trow('TO IF',SF)+trow('TO IR',SR)
+# weekly trend by week the record was posted (window is by Date Created, so earlier move weeks would be biased)
+wk=collections.defaultdict(list)
+for r in R: wk[r['cr']-dt.timedelta(days=r['cr'].weekday())].append(r)
+cur=today-dt.timedelta(days=today.weekday());wm=max(len(v) for v in wk.values())
+def wrow(k):
+    L=wk[k];s=stats(L);lab='Wk of '+f'{k.month}/{k.day}'+(' *' if k>=cur else '')
+    return f'<div class="row"><span class="t">{lab}</span><div class="track"><div class="fill{"" if s["w2"]>=80 else " w"}" style="width:{s["w2"]:.1f}%"></div></div><b>{s["w2"]:.0f}%</b><span class="vol">{s["n"]} docs</span></div>'
+wkrows=''.join(wrow(k) for k in sorted(wk))
+# business-day distribution
+def lb(l): return '0 days' if l==0 else '1 day' if l==1 else '2 days' if l==2 else '3–5 days' if l<=5 else '6–10 days' if l<=10 else '11+ days'
+order=['0 days','1 day','2 days','3–5 days','6–10 days','11+ days']
+lc=collections.Counter(lb(r['bd']) for r in R);lm=max(lc.values())
+def bar(lbl,n,m,w=False): return f'<div class="row2"><span class="t">{lbl}</span><div class="track"><div class="fill{" w" if w else ""}" style="width:{n/m*100:.1f}%"></div></div><b>{n}</b></div>'
+lagbars=''.join(bar(k,lc[k],lm,i>=3) for i,k in enumerate(order))
+# batch-entry day (by created date)
+cd=collections.Counter(r['cr'] for r in R);big=max(cd,key=lambda k:cd[k]);BL=[r for r in R if r['cr']==big];EX=[r for r in R if r['cr']!=big]
+bt=len(BL);bw2=sum(1 for r in BL if r['bd']<=2);exw2=stats(EX)['w2'] if EX else 0
+# backlog
+def bb(l): return 'Today' if l==0 else '1–2 days' if l<=2 else '3–5 days' if l<=5 else '6–10 days' if l<=10 else '11+ days'
+bo_=['Today','1–2 days','3–5 days','6–10 days','11+ days'];bc=collections.Counter(bb(int(x['Days waiting'])) for x in B);bm=max(bc.values()) if bc else 1
+bbars=''.join(bar(k,bc[k],bm,i>=2) for i,k in enumerate(bo_))
+nb=len(B);over5=sum(1 for x in B if int(x['Days waiting'])>5);over2=sum(1 for x in B if int(x['Days waiting'])>2)
+oldest=''.join(f'<span class="chip">{html.escape(x["Document Number"])} <em>{x["Days waiting"]} d</em></span>' for x in B[:4])
+bj=[[x['Document Number'],x['Owlery Delivered Date'].split(' ')[0],int(x['Days waiting'])] for x in B]
+Rs=sorted(R,key=lambda r:(r['cr'],r['crs']),reverse=True)
+dj=[[r['t'],r['doc'],r['mvs'],r['crs'],r['bd']] for r in Rs]
+crs=sorted(r['cr'] for r in R);first=f'{crs[0].month}/{crs[0].day}';last=f'{crs[-1].month}/{crs[-1].day}'
+page=open('tpl.html').read()
+rep={'@@SNAP@@':SNAP,'@@N@@':str(SA['n']),'@@W2@@':f"{SA['w2']:.0f}",'@@SD@@':f"{SA['sd']:.0f}",'@@MED@@':f1(SA['med']),'@@AVG@@':f"{SA['avg']:.1f}",'@@P90@@':f1(SA['p90']),
+'@@IFW2@@':f"{SF['w2']:.0f}",'@@IRW2@@':f"{SR['w2']:.0f}",'@@IFSD@@':f"{SF['sd']:.0f}",'@@IRSD@@':f"{SR['sd']:.0f}",'@@IFMED@@':f1(SF['med']),'@@IRMED@@':f1(SR['med']),'@@IFP90@@':f1(SF['p90']),'@@IRP90@@':f1(SR['p90']),
+'@@STBL@@':stbl,'@@WKROWS@@':wkrows,'@@LAGBARS@@':lagbars,'@@BBARS@@':bbars,'@@OLDEST@@':oldest,'@@NB@@':str(nb),'@@OVER5@@':str(over5),'@@OVER2@@':str(over2),
+'@@BIG@@':f'{big.month}/{big.day}','@@BT@@':str(bt),'@@BW2@@':str(bw2),'@@EXW2@@':f'{exw2:.0f}','@@EXN@@':str(len(EX)),'@@FIRST@@':first,'@@LAST@@':last,
+'@@BJ@@':json.dumps(bj),'@@DJ@@':json.dumps(dj)}
+for k,v in rep.items(): page=page.replace(k,v)
+open('to-closeout.html','w').write(page)
+print('SLACK_STATS '+json.dumps({'snapshot':SNAP,'window':f'{first} to {last}','docs':SA['n'],'within2_pct':round(SA['w2']),'sameday_pct':round(SA['sd']),'median_bd':SA['med'],'avg_bd':round(SA['avg'],1),'p90_bd':SA['p90'],'if_within2_pct':round(SF['w2']),'ir_within2_pct':round(SR['w2']),'backlog':nb,'backlog_over5':over5,'oldest':[B[0]['Document Number'],int(B[0]['Days waiting'])] if B else None}))
