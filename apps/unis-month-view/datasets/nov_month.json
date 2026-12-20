@@ -1,0 +1,14 @@
+{
+ "description": "November pallets in and out of UNIS (WISE), total cost, what we predicted (weekly emails, monthly inbound view, production run outs), and accuracy.",
+ "source": {
+  "format": "json",
+  "kind": "file",
+  "name": "nov_month.json",
+  "url": "/_blob/9f55875040df272491764133bf09cada"
+ },
+ "title": "November totals",
+ "updated": {
+  "at": "2026-12-08T04:28:00Z",
+  "by": "Claude"
+ }
+}

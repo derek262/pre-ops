@@ -1,0 +1,14 @@
+{
+ "description": "Each inbound PO/TO and outbound TO/DN expected at UNIS Dec 7-11, with status, chance and source.",
+ "source": {
+  "format": "json",
+  "kind": "file",
+  "name": "wk_list.json",
+  "url": "/_blob/38f634dfe18c4d6b100bb4f8f17effa3"
+ },
+ "title": "Every truck this week",
+ "updated": {
+  "at": "2026-12-08T04:30:00Z",
+  "by": "Claude"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "description": "Starts at 972 pallets (WISE 12/7), plus forecast WPI arrivals, minus Long Grove pulls.",
+ "source": {
+  "format": "json",
+  "kind": "file",
+  "name": "wpi.json",
+  "url": "/_blob/264579fbb28e08cb21483e56e123cb22"
+ },
+ "title": "WPI Crisp on hand at UNIS",
+ "updated": {
+  "at": "2026-12-08T04:30:00Z",
+  "by": "Claude"
+ }
+}

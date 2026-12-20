@@ -1,0 +1,14 @@
+{
+ "description": "Open POs to UNIS that are not future trucks: already at UNIS, leftover short-ship balances, or no date.",
+ "source": {
+  "format": "json",
+  "kind": "file",
+  "name": "cleanup.json",
+  "url": "/_blob/5e0f2908f92c08d699f6b33526d6f106"
+ },
+ "title": "NetSuite clean-up",
+ "updated": {
+  "at": "2026-12-08T04:30:00Z",
+  "by": "Claude"
+ }
+}

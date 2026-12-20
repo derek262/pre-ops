@@ -1,0 +1,198 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.uw{font-family:var(--font-anthropic-sans);color:var(--color-fg);display:flex;flex-direction:column;gap:var(--cds-gap-xl)}
+.uw h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.uw h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-sm)}
+.uw .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.uw .hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--cds-gap-md)}
+.uw .dir{font-size:var(--cds-font-size-caption);letter-spacing:.06em;text-transform:uppercase;color:var(--color-fg-muted)}
+.uw .big{font-family:var(--font-anthropic-serif);font-weight:400;font-size:48px;line-height:1.05;font-variant-numeric:tabular-nums}
+.uw .big small{font-family:var(--font-anthropic-sans);font-size:var(--cds-font-size-body);color:var(--color-fg-muted);margin-left:6px}
+.uw .trk{color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
+.uw .conf{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:var(--cds-gap-md) 0 var(--cds-gap-xs);background:var(--color-bg)}
+.uw .conf span{display:block;height:100%}
+.uw .key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
+.uw .key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.uw .chart{position:relative;min-height:260px}
+.uw .chart svg{display:block;width:100%}
+.uw .chart text{font-size:12px;fill:var(--cds-text-secondary)}
+.uw .chart .val{fill:var(--color-fg);font-weight:var(--cds-font-weight-medium);font-variant-numeric:tabular-nums}
+.uw .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:6px 9px;font-size:12px;line-height:1.4;white-space:nowrap;z-index:2}
+.uw .tbl{overflow-x:auto}
+.uw table{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.uw th{text-align:left;font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);padding:6px 8px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.uw td{padding:6px 8px;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.uw td.n,.uw th.n{text-align:right}
+.uw tr.daybreak td{border-top:2px solid var(--color-border-line)}
+.uw .pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;white-space:nowrap}
+.uw .p-b{background:color-mix(in srgb,var(--color-ok) 18%,transparent)}
+.uw .p-p{background:color-mix(in srgb,var(--color-warn) 20%,transparent)}
+.uw .p-l{color:var(--color-fg-muted);border:1px dashed var(--color-border-line)}
+.uw .meter{display:inline-block;width:50px;height:6px;border-radius:3px;background:var(--color-bg);vertical-align:middle;margin-right:6px;overflow:hidden}
+.uw .meter span{display:block;height:100%;background:var(--color-warn)}
+.uw .tabs{display:flex;gap:6px;margin-bottom:var(--cds-gap-sm);flex-wrap:wrap}
+.uw .tabs button{font:inherit;font-size:var(--cds-font-size-caption);padding:4px 12px;border-radius:999px;border:1px solid var(--color-border-line);background:transparent;color:var(--color-fg);cursor:pointer}
+.uw .tabs button[aria-pressed="true"]{background:var(--color-fg);color:var(--color-bg)}
+.uw .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:var(--cds-gap-md)}
+.uw .fact .num{font-family:var(--font-anthropic-serif);font-size:30px;font-variant-numeric:tabular-nums}
+.uw .fact p{margin:2px 0 0;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.uw .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--cds-gap-lg)}
+.uw .muted{color:var(--color-fg-muted)}
+.uw .good{color:var(--color-ok)} .uw .bad{color:var(--color-bad)}
+@media print{.uw .tabs{display:none}}
+</style>
+
+<div class="uw">
+  <h1 id="top">UNIS · This week · Dec 7–11</h1>
+
+  <section class="hero" id="hero">
+    <div class="card" id="card-in">
+      <div class="dir">⬇ In</div>
+      <div class="big"><span data-draw="in_total" data-source="weeks" data-field="in_total" data-row="0" class="dash-skeleton">—</span><small>pallets</small></div>
+      <div class="trk"><span data-draw="in_trk" data-source="weeks" data-field="in_trucks_booked" data-row="0">—</span> trucks booked</div>
+      <div class="conf" data-draw="in_bar" data-source="weeks"></div>
+      <div class="key">
+        <span><i style="background:var(--uw-in)"></i>Booked <b data-draw="in_b" data-source="weeks" data-field="in_booked" data-row="0">—</b></span>
+        <span><i style="background:var(--uw-in);opacity:.45"></i>Ordered <b data-draw="in_p" data-source="weeks" data-field="in_planned" data-row="0">—</b></span>
+        <span><i style="background:var(--uw-in);opacity:.18;outline:1px dashed var(--color-border-line)"></i>Estimated <b data-draw="in_l" data-source="weeks" data-field="in_likely" data-row="0">—</b></span>
+      </div>
+    </div>
+    <div class="card" id="card-out">
+      <div class="dir">⬆ Out</div>
+      <div class="big"><span data-draw="out_total" data-source="weeks" data-field="out_total" data-row="0" class="dash-skeleton">—</span><small>pallets</small></div>
+      <div class="trk"><span data-draw="out_trk" data-source="weeks" data-field="out_trucks_booked" data-row="0">—</span> trucks booked</div>
+      <div class="conf" data-draw="out_bar" data-source="weeks"></div>
+      <div class="key">
+        <span><i style="background:var(--uw-out)"></i>Booked <b data-draw="out_b" data-source="weeks" data-field="out_booked" data-row="0">—</b></span>
+        <span><i style="background:var(--uw-out);opacity:.45"></i>Ordered <b data-draw="out_p" data-source="weeks" data-field="out_planned" data-row="0">—</b></span>
+        <span><i style="background:var(--uw-out);opacity:.18;outline:1px dashed var(--color-border-line)"></i>Estimated <b data-draw="out_l" data-source="weeks" data-field="out_likely" data-row="0">—</b></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="by-day">
+    <h2>By day <span class="muted" style="font-weight:400;font-size:var(--cds-font-size-caption)">· solid = truck booked · light = no truck yet</span></h2>
+    <div class="card"><div class="chart" data-draw="days" data-source="wk_days" role="img" aria-label="Pallets in and out of UNIS for each day this week"></div></div>
+  </section>
+
+  <section id="trucks">
+    <h2>Trucks</h2>
+    <div class="tabs" role="group" aria-label="Show">
+      <button type="button" data-tab="IN" aria-pressed="true">⬇ In</button>
+      <button type="button" data-tab="OUT" aria-pressed="false">⬆ Out</button>
+      <button type="button" data-tab="MAYBE" aria-pressed="false">No truck yet</button>
+    </div>
+    <div class="card tbl">
+      <table data-source="wk_list" data-row-key="ref">
+        <thead><tr><th data-field="daylbl">Day</th><th data-field="ref">Order</th><th data-field="what">What</th><th class="n" data-field="plt">Pallets</th><th data-field="status">Status</th></tr></thead>
+        <tbody data-draw="list"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="trust">
+    <h2>How sure</h2>
+    <div class="facts">
+      <div class="card fact"><div class="num" data-draw="t_on_day" data-source="trust" data-field="value" data-where="key=on_day">—</div><p data-draw="x_on_day" data-source="trust">—</p></div>
+      <div class="card fact"><div class="num" data-draw="t_po_on_time" data-source="trust" data-field="value" data-where="key=po_on_time">—</div><p data-draw="x_po_on_time" data-source="trust">—</p></div>
+      <div class="card fact"><div class="num" data-draw="t_missing" data-source="trust" data-field="value" data-where="key=missing">—</div><p data-draw="x_missing" data-source="trust">—</p></div>
+      <div class="card fact"><div class="num" data-draw="t_actus" data-source="trust" data-field="value" data-where="key=actus">—</div><p data-draw="x_actus" data-source="trust">—</p></div>
+    </div>
+  </section>
+
+  <section class="grid2" id="ahead-and-score">
+    <div>
+      <h2>Next weeks</h2>
+      <div class="card tbl">
+        <table data-source="weeks" data-row-key="week">
+          <thead><tr><th data-field="week">Week</th><th class="n" data-field="in_total">⬇ In</th><th class="n" data-field="out_total">⬆ Out</th><th class="n" data-field="in_booked">Booked (in+out)</th></tr></thead>
+          <tbody data-draw="ahead"></tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <h2>Said vs actual</h2>
+      <div class="card tbl">
+        <table data-source="scorecard" data-row-key="week">
+          <thead><tr><th data-field="week">Week</th><th class="n" data-field="in_fc">⬇ Said</th><th class="n" data-field="in_act">⬇ Actual</th><th class="n" data-field="out_fc">⬆ Said</th><th class="n" data-field="out_act">⬆ Actual</th></tr></thead>
+          <tbody data-draw="score"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  const root=document.querySelector('.uw'); if(root){root.style.setProperty('--uw-in',dash.colors[0]);root.style.setProperty('--uw-out',dash.colors[1]);}
+  const f=d3.format(',.0f');
+  const W=()=>{const d=dash.data('weeks');return d.status==='ok'&&d.data.length?d.data[0]:null};
+  const txt=(name,fn)=>dash.draw(name,el=>{const w=W();el.textContent=w?fn(w):'—';el.classList.toggle('dash-skeleton',!w&&dash.data('weeks').status==='loading');});
+  txt('in_total',w=>f(w.in_total)); txt('out_total',w=>f(w.out_total));
+  txt('in_trk',w=>f(w.in_trucks_booked)); txt('out_trk',w=>f(w.out_trucks_booked));
+  txt('in_b',w=>f(w.in_booked)); txt('in_p',w=>f(w.in_planned)); txt('in_l',w=>f(w.in_likely));
+  txt('out_b',w=>f(w.out_booked)); txt('out_p',w=>f(w.out_planned)); txt('out_l',w=>f(w.out_likely));
+  const bar=(name,k,col)=>dash.draw(name,el=>{const w=W();el.replaceChildren();if(!w)return;const t=+w[k+'_total']||1;
+    [['booked',1],['planned',.45],['likely',.18]].forEach(([s,o])=>{const v=+w[k+'_'+s];if(!v)return;const sp=document.createElement('span');sp.style.width=(v/t*100)+'%';sp.style.background=col;sp.style.opacity=o;el.appendChild(sp);});});
+  bar('in_bar','in','var(--uw-in)'); bar('out_bar','out','var(--uw-out)');
+
+  dash.draw('days',{mount(el){el.replaceChildren();const tip=document.createElement('div');tip.className='tip';tip.hidden=true;el.appendChild(tip);return {tip};},
+  update(el,{tip}){
+    el.querySelectorAll('svg,.msg').forEach(n=>n.remove());
+    const d=dash.data('wk_days');
+    if(d.status!=='ok'){const m=document.createElement('p');m.className='msg muted';m.textContent=d.status==='error'?'Did not load.':'—';el.appendChild(m);return;}
+    const rows=d.data, w=el.clientWidth||600, h=260, m={t:22,r:8,b:40,l:8};
+    const x0=d3.scaleBand().domain(rows.map(r=>r.label)).range([m.l,w-m.r]).padding(.22);
+    const x1=d3.scaleBand().domain(['in','out']).range([0,x0.bandwidth()]).padding(.12);
+    const mx=d3.max(rows,r=>Math.max(+r.in_booked+ +r.in_planned,+r.out_booked+ +r.out_planned))||1;
+    const y=d3.scaleLinear().domain([0,mx*1.12]).range([h-m.b,m.t]);
+    const svg=d3.select(el).insert('svg','.tip').attr('viewBox',`0 0 ${w} ${h}`).attr('role','img').attr('aria-label','Pallets in and out per day');
+    svg.append('line').attr('x1',m.l).attr('x2',w-m.r).attr('y1',y(0)).attr('y2',y(0)).style('stroke','var(--cds-chart-axis)');
+    const g=svg.selectAll('g.d').data(rows).join('g').attr('class','d').attr('transform',r=>`translate(${x0(r.label)},0)`);
+    ['in','out'].forEach(k=>{
+      const col=k==='in'?'var(--uw-in)':'var(--uw-out)';
+      g.append('rect').attr('x',x1(k)).attr('width',x1.bandwidth()).attr('y',r=>y(+r[k+'_booked'])).attr('height',r=>y(0)-y(+r[k+'_booked'])).style('fill',col).attr('rx',2);
+      g.append('rect').attr('x',x1(k)).attr('width',x1.bandwidth()).attr('y',r=>y(+r[k+'_booked']+ +r[k+'_planned'])).attr('height',r=>y(+r[k+'_booked'])-y(+r[k+'_booked']+ +r[k+'_planned'])).style('fill',col).style('opacity',.4).attr('rx',2);
+      g.append('text').attr('class','val').attr('text-anchor','middle').attr('x',x1(k)+x1.bandwidth()/2).attr('y',r=>y(+r[k+'_booked']+ +r[k+'_planned'])-5).text(r=>f(+r[k+'_booked']+ +r[k+'_planned']));
+      g.append('text').attr('text-anchor','middle').attr('x',x1(k)+x1.bandwidth()/2).attr('y',h-m.b+14).text(k==='in'?'⬇':'⬆');
+    });
+    g.append('text').attr('text-anchor','middle').attr('x',x0.bandwidth()/2).attr('y',h-m.b+30).text(r=>r.label).style('fill','var(--color-fg)');
+    g.append('rect').attr('width',x0.bandwidth()).attr('y',m.t).attr('height',h-m.b-m.t).style('fill','transparent')
+      .on('pointermove',(ev,r)=>{tip.hidden=false;tip.replaceChildren();[r.label,'⬇ '+f(r.in_booked)+' booked ('+r.in_trucks+' trucks) + '+f(r.in_planned)+' ordered','⬆ '+f(r.out_booked)+' booked + '+f(r.out_planned)+' ordered ('+r.out_trucks+' trucks)'].forEach((t,i)=>{const p=document.createElement('div');if(!i)p.style.fontWeight='600';p.textContent=t;tip.appendChild(p);});
+        const [px,py]=d3.pointer(ev,el);tip.style.left=Math.max(0,Math.min(px+12,el.clientWidth-240))+'px';tip.style.top=Math.max(0,py-50)+'px';})
+      .on('pointerleave',()=>{tip.hidden=true;});
+  }});
+
+  ['on_day','po_on_time','missing','actus'].forEach(k=>{
+    const row=()=>{const d=dash.data('trust');return d.status==='ok'?d.data.find(r=>r.key===k):null;};
+    dash.draw('t_'+k,el=>{const r=row();el.textContent=r?r.value:'—';});
+    dash.draw('x_'+k,el=>{const r=row();el.textContent=r?r.text:'—';});
+  });
+
+  let tab='IN';
+  document.querySelectorAll('.uw .tabs button').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.tab;document.querySelectorAll('.uw .tabs button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));dash.draw('list');}));
+  dash.draw('list',tb=>{
+    tb.replaceChildren();const d=dash.data('wk_list');
+    if(d.status!=='ok'){const tr=tb.insertRow();const td=tr.insertCell();td.colSpan=5;td.textContent=d.status==='error'?'Did not load.':'—';return;}
+    let prev='';
+    d.data.filter(r=>tab==='MAYBE'?!r.day:(!!r.day&&r.dir===tab)).forEach(r=>{
+      const tr=tb.insertRow();tr.dataset.key=r.ref;const dl=r.day?r.daylbl:'—';if(dl!==prev&&prev)tr.className='daybreak';
+      const c=(t,cls)=>{const td=tr.insertCell();if(cls)td.className=cls;td.textContent=t;return td;};
+      c(dl!==prev?dl:''); prev=dl; c(r.ref); c(r.what); c(f(r.plt),'n');
+      const st=tr.insertCell();
+      if(r.status==='Booked'){const p=document.createElement('span');p.className='pill p-b';p.textContent='Booked';st.appendChild(p);}
+      else if(r.status==='Likely'||r.chance==null){const p=document.createElement('span');p.className='pill p-l';p.textContent='Next from Actus';st.appendChild(p);}
+      else if(r.day){const p=document.createElement('span');p.className='pill p-p';p.textContent='No truck';st.appendChild(p);}
+      else{const mt=document.createElement('span');mt.className='meter';const s=document.createElement('span');s.style.width=r.chance+'%';mt.appendChild(s);st.appendChild(mt);st.appendChild(document.createTextNode(r.chance+'% chance'));}
+    });
+  });
+  dash.draw('ahead',tb=>{tb.replaceChildren();const d=dash.data('weeks');if(d.status!=='ok')return;
+    d.data.slice(1,4).forEach(r=>{const tr=tb.insertRow();tr.dataset.key=r.week;[r.week,f(r.in_total),f(r.out_total),f(+r.in_booked+ +r.out_booked)].forEach((v,i)=>{const td=tr.insertCell();td.textContent=v;if(i)td.className='n';});});});
+  dash.draw('score',tb=>{tb.replaceChildren();const d=dash.data('scorecard');if(d.status!=='ok')return;
+    const cell=(tr,v,acc)=>{const td=tr.insertCell();td.className='n';td.textContent=v;if(acc!=null){const s=document.createElement('span');s.className=acc>=80?'good':acc<50?'bad':'muted';s.textContent=' '+acc+'%';td.appendChild(s);}};
+    d.data.forEach(r=>{const tr=tb.insertRow();tr.dataset.key=r.week;const td=tr.insertCell();td.textContent=r.week;
+      cell(tr,r.in_fc==null?'none':f(r.in_fc));cell(tr,r.in_act==null?'next Mon':f(r.in_act),r.in_acc);
+      cell(tr,r.out_fc==null?'none':f(r.out_fc));cell(tr,r.out_act==null?'next Mon':f(r.out_act),r.out_acc);});});
+})();
+</script>

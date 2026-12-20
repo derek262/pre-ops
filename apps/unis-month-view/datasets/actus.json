@@ -1,0 +1,14 @@
+{
+ "description": "Open Actus pallets by PO date vs Actus November pace (151 pallets a week), cumulative.",
+ "source": {
+  "format": "json",
+  "kind": "file",
+  "name": "actus.json",
+  "url": "/_blob/58591c6385b6815ed5c8b42e589f49cb"
+ },
+ "title": "Actus owed vs can ship",
+ "updated": {
+  "at": "2026-12-08T04:30:00Z",
+  "by": "Claude"
+ }
+}

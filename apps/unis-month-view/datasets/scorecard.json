@@ -1,0 +1,14 @@
+{
+ "description": "Weekly pallets forecast vs what UNIS received and shipped (WISE).",
+ "source": {
+  "format": "json",
+  "kind": "file",
+  "name": "scorecard.json",
+  "url": "/_blob/ce9a9518ce6f659959df49252c553cd9"
+ },
+ "title": "Forecast vs actual",
+ "updated": {
+  "at": "2026-12-08T04:45:00Z",
+  "by": "Claude"
+ }
+}

@@ -1,0 +1,493 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.um{font-family:var(--font-anthropic-sans);color:var(--color-fg);display:flex;flex-direction:column;gap:var(--cds-gap-xl)}
+.um h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.um h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-sm)}
+.um h2 small{font-weight:400;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.um .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.um .months{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--cds-gap-md)}
+.um .mname{font-size:var(--cds-font-size-caption);letter-spacing:.06em;text-transform:uppercase;color:var(--color-fg-muted)}
+.um .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--cds-gap-sm);margin-top:var(--cds-gap-sm)}
+.um .tl{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.um .tv{font-family:var(--font-anthropic-serif);font-weight:400;font-size:28px;font-variant-numeric:tabular-nums;line-height:1.1}
+.um .said{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
+.um .tn{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-top:var(--cds-gap-sm)}
+.um .key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-bottom:var(--cds-gap-sm)}
+.um .key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-2px}
+.um .chart{position:relative;min-height:280px}
+.um .chart.short{min-height:230px}
+.um .chart svg{display:block;width:100%}
+.um .chart text{font-size:11px;fill:var(--cds-text-secondary)}
+.um .chart .val{fill:var(--color-fg);font-variant-numeric:tabular-nums}
+.um .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:6px 9px;font-size:12px;line-height:1.45;white-space:nowrap;z-index:2}
+.um .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:var(--cds-gap-lg)}
+.um .tbl{overflow-x:auto}
+.um table{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.um th{text-align:left;font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);padding:6px 8px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.um td{padding:6px 8px;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.um td.n,.um th.n{text-align:right}
+.um .muted{color:var(--color-fg-muted)}
+.um .acc{display:inline-block;width:60px;height:8px;border-radius:4px;background:var(--color-bg);overflow:hidden;vertical-align:middle;margin-right:6px}
+.um .acc span{display:block;height:100%}
+.um .why{margin:var(--cds-gap-md) 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 18px;font-size:var(--cds-font-size-caption)}
+.um .why li b{color:var(--color-fg)}
+.um .why li span{color:var(--color-fg-muted)}
+.um details summary{cursor:pointer;font-weight:var(--cds-font-weight-medium)}
+.um details .tbl{margin-top:var(--cds-gap-sm)}
+.um .clk{cursor:pointer;text-decoration:underline dotted;text-decoration-color:var(--color-fg-muted);text-underline-offset:6px;text-decoration-thickness:1px;border-radius:4px}
+.um .clk:hover,.um .clk:focus-visible{background:var(--color-bg);outline:none}
+.um .hint{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:2px 0 0}
+.um .wp{position:relative;scroll-margin-top:12px}
+.um .wp-x{position:absolute;top:10px;right:10px;border:0;background:transparent;font-size:16px;line-height:1;cursor:pointer;color:var(--color-fg-muted);padding:6px}
+.um .wp h3{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0}
+.um .wp-hd{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-right:32px}
+.um .wp-nav{border:1px solid var(--color-border-line);background:var(--color-bg);border-radius:var(--cds-radius);padding:3px 8px;cursor:pointer;font:inherit;font-size:var(--cds-font-size-caption);color:var(--color-fg)}
+.um .wp-f{margin:10px 0 6px;font-variant-numeric:tabular-nums;line-height:1.6}
+.um .wp-f b{font-family:var(--font-anthropic-serif);font-weight:400;font-size:26px}
+.um .wp-pt{white-space:nowrap}
+.um .wp-bar{display:flex;height:8px;border-radius:4px;overflow:hidden;gap:2px;margin-bottom:12px}
+.um .wp-bar span{background:var(--um-in)}
+.um .wp-bar.out span{background:var(--um-out)}
+.um .wp-bar.cost span{background:var(--um-cost)}
+.um .wp-part{border-top:1px solid var(--color-border-line);padding:8px 0}
+.um .wp-part summary{display:flex;gap:10px;align-items:baseline}
+.um .wp-n{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.um .wp-c{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);min-width:56px;text-align:right}
+.um .wp-note{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:4px 0}
+.um .wp-lines{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.um .wp-lines li{padding:6px 8px;background:var(--color-bg);border-radius:var(--cds-radius)}
+.um .wp-l1{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.um .wp-w{flex:1 1 160px;min-width:0}
+.um .wp-how{font-size:var(--cds-font-size-caption);margin-top:2px}
+.um .wp-src{font-size:11px;color:var(--color-fg-muted)}
+.um .wp-tbl{overflow-x:auto;margin-top:6px}
+.um tr.wp-go{cursor:pointer}
+.um tr.wp-go:hover td,.um tr.wp-go:focus-visible td{background:var(--color-bg)}
+.um tfoot td{font-weight:var(--cds-font-weight-medium);border-bottom:0}
+.um .chart .hit{cursor:pointer}
+</style>
+
+<div class="um">
+  <header id="top">
+    <h1>UNIS · Month view</h1>
+    <p class="muted" style="margin:4px 0 0">More comes in than goes out. Pallets stored: <b data-draw="l_st" data-source="storage" data-field="pallets" data-where="month=Dec 1">—</b> on Dec 1.</p>
+    <p class="hint">Tap any underlined number or any bar to see what's in it.</p>
+  </header>
+
+  <section class="months" id="month-totals">
+    <div class="card" id="m-nov">
+      <div class="mname">November · actual</div>
+      <div class="trio">
+        <div><div class="tl">⬇ In</div><div class="tv dash-skeleton clk" role="button" tabindex="0" data-why="goto|november" data-draw="n_in" data-source="nov_month" data-field="in_plt" data-row="0">—</div><div class="said">said <span data-draw="n_ins" data-source="nov_month" data-field="in_said_m" data-row="0">—</span></div></div>
+        <div><div class="tl">⬆ Out</div><div class="tv dash-skeleton clk" role="button" tabindex="0" data-why="goto|november" data-draw="n_out" data-source="nov_month" data-field="out_plt" data-row="0">—</div><div class="said">said <span data-draw="n_outs" data-source="nov_month" data-field="out_said_m" data-row="0">—</span></div></div>
+        <div><div class="tl">Cost</div><div class="tv dash-skeleton clk" role="button" tabindex="0" data-why="goto|nov-cost" data-draw="n_cost" data-source="nov_month" data-field="cost" data-row="0">—</div><div class="said">said none</div></div>
+      </div>
+    </div>
+    <div class="card" id="m-dec">
+      <div class="mname">December · forecast</div>
+      <div class="trio">
+        <div><div class="tl">⬇ In</div><div class="tv dash-skeleton clk" role="button" tabindex="0" data-why="in|month|Dec 2026" data-draw="d_in" data-source="months" data-field="in_plt" data-where="month=December">—</div></div>
+        <div><div class="tl">⬆ Out</div><div class="tv dash-skeleton clk" role="button" tabindex="0" data-why="out|month|Dec 2026" data-draw="d_out" data-source="months" data-field="out_plt" data-where="month=December">—</div></div>
+        <div><div class="tl">Cost</div><div class="tv dash-skeleton clk" role="button" tabindex="0" data-why="cost|month|Dec 2026" data-draw="d_cost" data-source="months" data-field="cost" data-where="month=December">—</div></div>
+      </div>
+      <div class="tn"><span data-draw="d_bk" data-source="months" data-field="booked_share" data-where="month=December">—</span> booked</div>
+    </div>
+    <div class="card" id="m-jan">
+      <div class="mname">January · forecast</div>
+      <div class="trio">
+        <div><div class="tl">⬇ In</div><div class="tv dash-skeleton clk" role="button" tabindex="0" data-why="in|month|Jan 2027" data-draw="j_in" data-source="months" data-field="in_plt" data-where="month=January">—</div></div>
+        <div><div class="tl">⬆ Out</div><div class="tv dash-skeleton clk" role="button" tabindex="0" data-why="out|month|Jan 2027" data-draw="j_out" data-source="months" data-field="out_plt" data-where="month=January">—</div></div>
+        <div><div class="tl">Cost</div><div class="tv dash-skeleton clk" role="button" tabindex="0" data-why="cost|month|Jan 2027" data-draw="j_cost" data-source="months" data-field="cost" data-where="month=January">—</div></div>
+      </div>
+      <div class="tn">Mostly estimated</div>
+    </div>
+  </section>
+
+  <section id="why" class="card wp" hidden aria-live="polite">
+    <button type="button" class="wp-x" aria-label="Close">✕</button>
+    <div data-draw="whyp" data-source="why weeks"></div>
+  </section>
+
+  <section id="weeks">
+    <h2>Pallets per week</h2>
+    <div class="key">
+      <span><i style="background:var(--um-in)"></i>⬇ In</span><span><i style="background:var(--um-out)"></i>⬆ Out</span>
+      <span>Dark = booked · mid = ordered · light = estimated · tap a bar</span>
+    </div>
+    <div class="card"><div class="chart" data-draw="wchart" data-source="weeks" role="img" aria-label="Pallets in and out of UNIS per week, split into booked, ordered and estimated"></div></div>
+  </section>
+
+  <section class="grid2" id="money">
+    <div id="cost">
+      <h2>Cost per week <small>· storage billed on the 1st, not shown · tap a bar</small></h2>
+      <div class="card"><div class="chart short" data-draw="cchart" data-source="weeks" role="img" aria-label="Weekly cost: freight out, freight in, UNIS fees"></div></div>
+    </div>
+    <div id="storage">
+      <h2>Pallets stored at UNIS <small>· from UNIS bills</small></h2>
+      <div class="card"><div class="chart short" data-draw="schart" data-source="storage" role="img" aria-label="Pallets stored at UNIS on the 1st of each month with the storage bill"></div></div>
+    </div>
+  </section>
+
+  <section id="november">
+    <h2>November: said vs actual</h2>
+    <div class="grid2">
+      <div class="card tbl">
+        <table data-source="nov_score" data-row-key="id">
+          <thead><tr><th data-field="what">Forecast</th><th class="n" data-field="said">Said</th><th class="n" data-field="actual">Actual</th><th data-field="accuracy">Right</th></tr></thead>
+          <tbody data-draw="novscore"></tbody>
+        </table>
+      </div>
+      <div class="card"><div class="chart short" data-draw="nchart" data-source="scorecard" role="img" aria-label="Weekly pallets said versus actual in November"></div></div>
+    </div>
+    <ul class="why">
+      <li><b>PO date ≠ truck date</b> <span>→ now uses real lateness</span></li>
+      <li><b>Only booked trucks counted</b> <span>→ now counts every order</span></li>
+      <li><b>2,000 lb a pallet</b> <span>→ now per item (WPI = 400)</span></li>
+      <li><b>Arrived POs counted again</b> <span>→ now checked in WISE</span></li>
+    </ul>
+  </section>
+
+  <section id="nov-cost">
+    <h2>November cost</h2>
+    <div class="card tbl">
+      <table data-source="nov_cost" data-row-key="bucket">
+        <thead><tr><th data-field="bucket">Cost</th><th class="n" data-field="amount">Amount</th><th data-field="kind">Status</th></tr></thead>
+        <tbody data-draw="novcost"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="grid2" id="watch">
+    <div>
+      <h2>Actus: owed vs can ship</h2>
+      <div class="card"><div class="chart short" data-draw="achart" data-source="actus" role="img" aria-label="Cumulative Actus pallets owed versus what Actus can ship"></div></div>
+    </div>
+    <div>
+      <h2>WPI Crisp at UNIS <small>· weeks of Long Grove use</small></h2>
+      <div class="card"><div class="chart short" data-draw="wpichart" data-source="wpi" role="img" aria-label="WPI Crisp pallets on hand at UNIS each week"></div></div>
+    </div>
+  </section>
+
+  <section id="actions">
+    <h2>To do</h2>
+    <div class="card tbl">
+      <table data-source="flags" data-row-key="rank">
+        <thead><tr><th data-field="item">What</th><th data-field="issue">Why</th><th data-field="action">Do</th><th data-field="owner">Who</th></tr></thead>
+        <tbody data-draw="flags"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="more">
+    <details>
+      <summary>Freight cost by lane</summary>
+      <div class="tbl"><table data-source="lanes" data-row-key="lane">
+        <thead><tr><th data-field="lane">Lane</th><th class="n" data-field="loads">Loads</th><th class="n" data-field="avg_cost">$ / load</th><th class="n" data-field="cost_per_pallet">$ / pallet</th></tr></thead>
+        <tbody data-draw="lanes"></tbody></table></div>
+    </details>
+    <details style="margin-top:var(--cds-gap-sm)">
+      <summary>How the forecast works</summary>
+      <div class="tbl"><table data-source="rules" data-row-key="tier">
+        <thead><tr><th data-field="tier">Part</th><th data-field="rule">Rule</th><th data-field="evidence">Proof</th></tr></thead>
+        <tbody data-draw="rules"></tbody></table></div>
+    </details>
+    <details style="margin-top:var(--cds-gap-sm)">
+      <summary>Late POs, no truck</summary>
+      <div class="tbl"><table data-source="late_pos" data-row-key="ref">
+        <thead><tr><th data-field="ref">PO</th><th data-field="what">What</th><th class="n" data-field="plt">Pallets</th><th class="n" data-field="days_late">Days late</th></tr></thead>
+        <tbody data-draw="late"></tbody></table></div>
+    </details>
+    <details style="margin-top:var(--cds-gap-sm)">
+      <summary>NetSuite clean-up</summary>
+      <div class="tbl"><table data-source="cleanup" data-row-key="ref">
+        <thead><tr><th data-field="group">Why</th><th data-field="ref">PO</th><th data-field="what">What</th><th class="n" data-field="plt">Pallets</th></tr></thead>
+        <tbody data-draw="clean"></tbody></table></div>
+    </details>
+  </section>
+</div>
+
+<script>
+window.UMWhy = (function () {
+  const f0 = (v) => Math.round(+v || 0).toLocaleString('en-US');
+  const usd = (v) => '$' + f0(v);
+  const PARTS = {
+    in: [['Actual', 'Already happened', null], ['Booked', 'Booked', 'in_booked'], ['Ordered', 'Ordered', 'in_planned'], ['Estimated', 'Estimated', 'in_likely']],
+    out: [['Actual', 'Already happened', null], ['Booked', 'Booked', 'out_booked'], ['Ordered', 'Ordered', 'out_planned'], ['Estimated', 'Estimated', 'out_likely']],
+    cost: [['Freight out', 'Freight out', 'freight_out'], ['Freight in', 'Freight in', 'freight_in'], ['UNIS fees', 'UNIS fees', 'unis'], ['Storage bill', 'Storage bill', null]]
+  };
+  const PART_NOTE = {
+    Actual: 'Counted in WISE. Not a forecast.',
+    Booked: 'A truck or dock time is set (Owlery, UNIS appointment).',
+    Ordered: 'PO or TO exists, no truck yet. Spread over the weeks it will really land.',
+    Estimated: 'No order yet. From the build plan and November pace.',
+    'Freight out': 'Trucks leaving UNIS that we pay for.',
+    'Freight in': 'Transfers into UNIS. POs ship on the vendor\'s freight.',
+    'UNIS fees': 'UNIS rate card: receive, first storage, pick, order fees.',
+    'Storage bill': 'Billed by UNIS on the 1st for every pallet stored.'
+  };
+  const TITLE = { in: '⬇ Pallets in', out: '⬆ Pallets out', cost: 'Cost' };
+  const MONTH_NAME = { 'Dec 2026': 'December', 'Jan 2027': 'January' };
+  const fmt = (dir, v) => dir === 'cost' ? usd(v) : f0(v);
+  const h = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+
+  function weekParts(dir, wk, rows) {
+    return PARTS[dir].map(([key, label, fld]) => {
+      const lines = rows.filter((r) => r.part === key);
+      const val = fld && wk ? +wk[fld] : lines.reduce((s, r) => s + (dir === 'cost' ? +r.cost : +r.plt), 0);
+      return { key, label, val, lines };
+    }).filter((p) => p.val > 0.4 || p.lines.length);
+  }
+
+  function formula(el, dir, total, parts) {
+    const p = h('p', 'wp-f');
+    p.appendChild(h('b', null, fmt(dir, total)));
+    p.appendChild(document.createTextNode(' = '));
+    parts.forEach((x, i) => { if (i) p.appendChild(document.createTextNode(' + ')); p.appendChild(h('span', 'wp-pt', fmt(dir, x.val) + ' ' + (dir === 'cost' ? x.label : x.label.toLowerCase()))); });
+    el.appendChild(p);
+    const bar = h('div', 'wp-bar ' + dir);
+    parts.forEach((x, i) => { const s = h('span'); s.style.flexGrow = Math.max(0.0001, x.val); s.style.opacity = String([1, .75, .5, .3][i] || .3); bar.appendChild(s); });
+    el.appendChild(bar);
+  }
+
+  function renderWeek(el, d, st, nav) {
+    const dir = st.dir, wk = d.weeks.find((w) => w.week === st.key);
+    const rows = d.why.filter((r) => r.week === st.key && r.dir === dir);
+    const parts = weekParts(dir, wk, rows);
+    const total = wk ? +wk[dir === 'cost' ? 'cost_total' : dir + '_total'] : parts.reduce((s, x) => s + x.val, 0);
+    const hd = h('div', 'wp-hd');
+    if (st.from) { const b = h('button', 'wp-nav', '← ' + MONTH_NAME[st.from]); b.type = 'button'; b.onclick = () => nav({ dir, scope: 'month', key: st.from }); hd.appendChild(b); }
+    hd.appendChild(h('h3', null, TITLE[dir] + ' · week of ' + st.key));
+    el.appendChild(hd);
+    formula(el, dir, total, parts);
+    parts.forEach((x) => {
+      const det = h('details', 'wp-part'); det.open = x.lines.length <= 8;
+      const sum = h('summary');
+      sum.appendChild(h('b', null, x.label)); sum.appendChild(h('span', 'wp-n', fmt(dir, x.val)));
+      sum.appendChild(h('span', 'wp-c', x.lines.length + (x.lines.length === 1 ? ' line' : ' lines')));
+      det.appendChild(sum);
+      det.appendChild(h('p', 'wp-note', PART_NOTE[x.key] || ''));
+      const ul = h('ul', 'wp-lines');
+      x.lines.slice().sort((a, b) => (dir === 'cost' ? b.cost - a.cost : b.plt - a.plt)).forEach((r) => {
+        const li = h('li');
+        const top = h('div', 'wp-l1');
+        top.appendChild(h('b', null, r.ref));
+        top.appendChild(h('span', 'wp-w', r.what));
+        top.appendChild(h('span', 'wp-n', dir === 'cost' ? usd(r.cost) : (r.plt < 10 && r.plt % 1 ? (+r.plt).toFixed(1) : f0(r.plt)) + ' plt'));
+        li.appendChild(top);
+        li.appendChild(h('div', 'wp-how', r.how));
+        li.appendChild(h('div', 'wp-src', 'Source: ' + r.src));
+        ul.appendChild(li);
+      });
+      det.appendChild(ul);
+      el.appendChild(det);
+    });
+  }
+
+  function renderMonth(el, d, st, nav) {
+    const dir = st.dir, m = st.key;
+    const wks = d.weeks.filter((w) => w.month === m);
+    const extra = d.why.filter((r) => r.month === m && r.dir === dir && (r.part === 'Actual' || r.part === 'Storage bill'));
+    const cols = PARTS[dir].filter(([key, , fld]) => fld || extra.some((r) => r.part === key));
+    const lines = [];
+    extra.forEach((r) => lines.push({ label: r.week, vals: cols.map(([key]) => (key === r.part ? (dir === 'cost' ? +r.cost : +r.plt) : 0)), week: null, note: r.how }));
+    wks.forEach((w) => lines.push({ label: 'Week of ' + w.week, vals: cols.map(([, , fld]) => (fld ? +w[fld] : 0)), week: w.week }));
+    const tot = cols.map((_, i) => lines.reduce((s, l) => s + l.vals[i], 0));
+    const total = tot.reduce((a, b) => a + b, 0);
+    el.appendChild(h('div', 'wp-hd')).appendChild(h('h3', null, TITLE[dir] + ' · ' + MONTH_NAME[m]));
+    formula(el, dir, total, cols.map(([key, label], i) => ({ key, label, val: tot[i] })).filter((x) => x.val > 0.4));
+    el.appendChild(h('p', 'wp-note', 'Tap a week to see every PO, TO and fee in it.'));
+    const wrap = h('div', 'wp-tbl'); const t = h('table'); const th = t.createTHead().insertRow();
+    th.appendChild(h('th', null, ''));
+    cols.forEach(([, label]) => th.appendChild(h('th', 'n', label)));
+    th.appendChild(h('th', 'n', 'Total'));
+    const tb = t.createTBody();
+    lines.forEach((l) => {
+      const tr = tb.insertRow(); const c0 = tr.insertCell(); c0.textContent = l.label;
+      l.vals.forEach((v) => { const c = tr.insertCell(); c.className = 'n'; c.textContent = v ? fmt(dir, v) : '–'; });
+      const ct = tr.insertCell(); ct.className = 'n'; ct.appendChild(h('b', null, fmt(dir, l.vals.reduce((a, b) => a + b, 0))));
+      if (l.week) { tr.className = 'wp-go'; tr.tabIndex = 0; const go = () => nav({ dir, scope: 'week', key: l.week, from: m }); tr.onclick = go; tr.onkeydown = (e) => { if (e.key === 'Enter') go(); }; }
+      else if (l.note) tr.title = l.note;
+    });
+    const tf = t.createTFoot().insertRow(); tf.insertCell().textContent = 'Month';
+    tot.forEach((v) => { const c = tf.insertCell(); c.className = 'n'; c.textContent = fmt(dir, v); });
+    const ct = tf.insertCell(); ct.className = 'n'; ct.appendChild(h('b', null, fmt(dir, total)));
+    wrap.appendChild(t); el.appendChild(wrap);
+    extra.forEach((r) => el.appendChild(h('p', 'wp-note', r.week + ': ' + r.how + ' Source: ' + r.src + '.')));
+  }
+
+  return {
+    render(el, d, st, nav) {
+      el.replaceChildren();
+      if (!st || !d.why.length || !d.weeks.length) { el.textContent = '—'; return; }
+      if (st.scope === 'month') renderMonth(el, d, st, nav); else renderWeek(el, d, st, nav);
+    }
+  };
+})();
+</script>
+
+<script>
+dash.calc('months',{title:'Pallets and cost by month',description:'December = Dec 1-6 actual + forecast weeks starting Dec 7-28; January = weeks starting Jan 4-25. Cost = forecast weeks (freight + UNIS handling) + the storage bill on the 1st of that month.',
+  inputs:['weeks','dec_actual','storage'],
+  fn:(weeks,decActual,storage)=>{
+    const st=m=>{const r=storage.find(x=>x.month===m);return r?+r.bill:0;};
+    const a=decActual[0]||{in_plt:0,out_plt:0};
+    const sum=(m,k)=>weeks.filter(w=>w.month===m).reduce((s,w)=>s+ +w[k],0);
+    const row=(name,m,addIn,addOut,stm)=>{const tin=sum(m,'in_total'),tout=sum(m,'out_total');
+      const bk=sum(m,'in_booked')+sum(m,'out_booked');
+      return {month:name,in_plt:Math.round(tin+addIn),out_plt:Math.round(tout+addOut),cost:Math.round(sum(m,'cost_total')+st(stm)),
+        booked_share:Math.round(bk/((tin+tout)||1)*100)+'%'};};
+    return [row('December','Dec 2026',+a.in_plt,+a.out_plt,'Dec 1'),row('January','Jan 2027',0,0,'Jan 1')];
+  }});
+(function(){
+  const root=document.querySelector('.um'); if(root){root.style.setProperty('--um-in',dash.colors[0]);root.style.setProperty('--um-out',dash.colors[1]);root.style.setProperty('--um-cost',dash.colors[2]||dash.colors[0]);}
+  const panels=()=>document.querySelectorAll('.um .wp');
+  const openWhy=st=>{window.__umWhy=st;panels().forEach(p=>{p.hidden=false;});dash.draw('whyp');panels().forEach(p=>p.scrollIntoView({behavior:'smooth',block:'start'}));};
+  window.__umOpenWhy=openWhy;
+  const act=el=>{const v=(el.getAttribute('data-why')||'').split('|');if(v[0]==='goto'){const t=document.getElementById(v[1]);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});return;}openWhy({dir:v[0],scope:v[1],key:v[2]});};
+  document.querySelectorAll('.um [data-why]').forEach(el=>{el.addEventListener('click',()=>act(el));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act(el);}});});
+  document.querySelectorAll('.um .wp-x').forEach(b=>b.addEventListener('click',()=>{panels().forEach(p=>{p.hidden=true;});}));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')panels().forEach(p=>{p.hidden=true;});});
+  dash.draw('whyp',el=>{const a=dash.data('why'),b=dash.data('weeks');
+    if(a.status!=='ok'||b.status!=='ok'){el.replaceChildren();el.textContent=(a.status==='error'||b.status==='error')?'Did not load.':'—';return;}
+    UMWhy.render(el,{why:a.data,weeks:b.data},window.__umWhy,st=>{window.__umWhy=st;dash.draw('whyp');});});
+  const f=d3.format(',.0f'), fk=v=>'$'+(v>=1000?d3.format(',.0f')(v/1000)+'K':f(v));
+  const one=(src,pick)=>{const d=dash.data(src);return d.status==='ok'&&d.data?(pick?d.data.find(pick):d.data[0]):null;};
+  const put=(name,src,pick,k,fmt)=>dash.draw(name,el=>{const r=one(src,pick);el.textContent=r?fmt(r[k]):'—';if(dash.data(src).status!=='loading')el.classList.remove('dash-skeleton');});
+  const DEC=r=>r.month==='December', JAN=r=>r.month==='January';
+  put('l_st','storage',r=>r.month==='Dec 1','pallets',f);
+  put('n_in','nov_month',null,'in_plt',f);put('n_out','nov_month',null,'out_plt',f);put('n_cost','nov_month',null,'cost',fk);
+  put('n_ins','nov_month',null,'in_said_m',f);put('n_outs','nov_month',null,'out_said_m',f);
+  put('d_in','months',DEC,'in_plt',f);put('d_out','months',DEC,'out_plt',f);put('d_cost','months',DEC,'cost',fk);put('d_bk','months',DEC,'booked_share',v=>v);
+  put('j_in','months',JAN,'in_plt',f);put('j_out','months',JAN,'out_plt',f);put('j_cost','months',JAN,'cost',fk);
+
+  const tipMount=el=>{el.replaceChildren();const t=document.createElement('div');t.className='tip';t.hidden=true;el.appendChild(t);return {tip:t};};
+  const showTip=(tip,el,ev,lines)=>{tip.hidden=false;tip.replaceChildren();lines.forEach((l,i)=>{const p=document.createElement('div');p.textContent=l;if(!i)p.style.fontWeight='600';tip.appendChild(p);});const [px,py]=d3.pointer(ev,el);tip.style.left=Math.max(0,Math.min(px+12,el.clientWidth-200))+'px';tip.style.top=Math.max(0,py-70)+'px';};
+  const fail=(el,st)=>{el.querySelectorAll('svg,.msg').forEach(n=>n.remove());if(st==='ok')return false;const p=document.createElement('p');p.className='msg muted';p.textContent=st==='error'?'Did not load.':'—';el.appendChild(p);return true;};
+  const grid=(svg,y,m,w,fmt,n)=>svg.append('g').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(n).tickSize(-(w-m.l-m.r)).tickFormat(fmt)).call(g=>{g.select('.domain').remove();g.selectAll('line').style('stroke','var(--cds-chart-grid)');});
+  const hover=(g,bw,top,ht,tip,el,lines,click)=>{const s=g.append('rect').attr('width',bw).attr('y',top).attr('height',ht).style('fill','transparent').on('pointermove',(ev,r)=>showTip(tip,el,ev,lines(r))).on('pointerleave',()=>{tip.hidden=true;});if(click)s.attr('class','hit').on('click',(ev,r)=>{tip.hidden=true;click(ev,r);});return s;};
+
+  dash.draw('wchart',{mount:tipMount,update(el,{tip}){
+    const d=dash.data('weeks');if(fail(el,d.status))return;
+    const rows=d.data,w=el.clientWidth||700,h=280,m={t:22,r:6,b:28,l:40};
+    const x0=d3.scaleBand().domain(rows.map(r=>r.week)).range([m.l,w-m.r]).padding(.2);
+    const x1=d3.scaleBand().domain(['in','out']).range([0,x0.bandwidth()]).padding(.1);
+    const y=d3.scaleLinear().domain([0,(d3.max(rows,r=>Math.max(+r.in_total,+r.out_total))||1)*1.12]).nice().range([h-m.b,m.t]);
+    const svg=d3.select(el).insert('svg','.tip').attr('viewBox',`0 0 ${w} ${h}`).attr('role','img').attr('aria-label','Weekly pallets in and out');
+    grid(svg,y,m,w,f,5);
+    const jan=rows.find(r=>r.month==='Jan 2027');
+    if(jan){const xx=x0(jan.week)-x0.step()*x0.paddingInner()/2;svg.append('line').attr('x1',xx).attr('x2',xx).attr('y1',m.t-12).attr('y2',h-m.b).style('stroke','var(--cds-chart-reference)').style('stroke-dasharray','3 3');svg.append('text').attr('x',xx+4).attr('y',m.t-4).text('January →');}
+    const g=svg.selectAll('g.wk').data(rows).join('g').attr('class','wk').attr('transform',r=>`translate(${x0(r.week)},0)`);
+    ['in','out'].forEach(k=>{const col=k==='in'?'var(--um-in)':'var(--um-out)';let acc=r=>0;
+      [['booked',1],['planned',.45],['likely',.18]].forEach(([s,o])=>{const base=acc;
+        g.append('rect').attr('x',x1(k)).attr('width',x1.bandwidth()).attr('y',r=>y(base(r)+ +r[k+'_'+s])).attr('height',r=>Math.max(0,y(base(r))-y(base(r)+ +r[k+'_'+s]))).style('fill',col).style('opacity',o);
+        acc=r=>base(r)+ +r[k+'_'+s];});
+      g.append('text').attr('class','val').attr('text-anchor','middle').attr('x',x1(k)+x1.bandwidth()/2).attr('y',r=>y(+r[k+'_total'])-4).text(r=>f(r[k+'_total'])).style('font-size','10px');});
+    g.append('text').attr('text-anchor','middle').attr('x',x0.bandwidth()/2).attr('y',h-m.b+16).text(r=>r.week).style('fill','var(--color-fg)');
+    hover(g,x0.bandwidth(),m.t,h-m.b-m.t,tip,el,r=>['Week of '+r.week,'⬇ '+f(r.in_total)+' = '+f(r.in_booked)+' booked + '+f(r.in_planned)+' ordered + '+f(r.in_likely)+' est.','⬆ '+f(r.out_total)+' = '+f(r.out_booked)+' booked + '+f(r.out_planned)+' ordered + '+f(r.out_likely)+' est.','Tap for every PO and TO'],(ev,r)=>{const [px]=d3.pointer(ev,ev.currentTarget);openWhy({dir:px<x0.bandwidth()/2?'in':'out',scope:'week',key:r.week});});
+  }});
+
+  dash.draw('cchart',{mount:tipMount,update(el,{tip}){
+    const d=dash.data('weeks');if(fail(el,d.status))return;
+    const rows=d.data,w=el.clientWidth||600,h=230,m={t:20,r:6,b:44,l:44},keys=[['freight_out','Freight out',2],['freight_in','Freight in',3],['unis','UNIS fees',4]];
+    const cc=i=>dash.colors[i]||dash.colors[0];
+    const x=d3.scaleBand().domain(rows.map(r=>r.week)).range([m.l,w-m.r]).padding(.3);
+    const y=d3.scaleLinear().domain([0,(d3.max(rows,r=>+r.cost_total)||1)*1.15]).nice().range([h-m.b,m.t]);
+    const svg=d3.select(el).insert('svg','.tip').attr('viewBox',`0 0 ${w} ${h}`).attr('role','img').attr('aria-label','Weekly cost');
+    grid(svg,y,m,w,fk,4);
+    const g=svg.selectAll('g.c').data(rows).join('g').attr('class','c').attr('transform',r=>`translate(${x(r.week)},0)`);
+    let acc=r=>0;keys.forEach(([k,lab,ci])=>{const base=acc;g.append('rect').attr('width',x.bandwidth()).attr('y',r=>y(base(r)+ +r[k])).attr('height',r=>Math.max(0,y(base(r))-y(base(r)+ +r[k]))).style('fill',cc(ci));acc=r=>base(r)+ +r[k];});
+    g.append('text').attr('class','val').attr('text-anchor','middle').attr('x',x.bandwidth()/2).attr('y',r=>y(+r.cost_total)-4).text(r=>fk(r.cost_total)).style('font-size','10px');
+    g.append('text').attr('text-anchor','middle').attr('x',x.bandwidth()/2).attr('y',h-m.b+15).text(r=>r.week).style('fill','var(--color-fg)');
+    const lg=svg.append('g').attr('transform',`translate(${m.l},${h-8})`);let lx=0;
+    keys.forEach(([k,lab,ci])=>{const it=lg.append('g').attr('transform',`translate(${lx},0)`);it.append('rect').attr('width',10).attr('height',10).attr('y',-9).style('fill',cc(ci));const t=it.append('text').attr('x',14).text(lab);lx+=14+(t.node().getComputedTextLength()||60)+14;});
+    hover(g,x.bandwidth(),m.t,h-m.b-m.t,tip,el,r=>['Week of '+r.week,'Freight out $'+f(r.freight_out),'Freight in $'+f(r.freight_in),'UNIS fees $'+f(r.unis),'Total $'+f(r.cost_total),'Tap for every line'],(ev,r)=>openWhy({dir:'cost',scope:'week',key:r.week}));
+  }});
+
+  dash.draw('schart',{mount:tipMount,update(el,{tip}){
+    const d=dash.data('storage');if(fail(el,d.status))return;
+    const rows=d.data,w=el.clientWidth||500,h=230,m={t:30,r:8,b:28,l:44};
+    const x=d3.scaleBand().domain(rows.map(r=>r.month)).range([m.l,w-m.r]).padding(.3);
+    const y=d3.scaleLinear().domain([0,(d3.max(rows,r=>+r.pallets)||1)*1.18]).nice().range([h-m.b,m.t]);
+    const svg=d3.select(el).insert('svg','.tip').attr('viewBox',`0 0 ${w} ${h}`).attr('role','img').attr('aria-label','Stored pallets by month');
+    grid(svg,y,m,w,f,4);
+    const g=svg.selectAll('g.s').data(rows).join('g').attr('transform',r=>`translate(${x(r.month)},0)`);
+    g.append('rect').attr('width',x.bandwidth()).attr('y',r=>y(+r.pallets)).attr('height',r=>y(0)-y(+r.pallets)).style('fill',dash.colors[0]).style('opacity',r=>r.kind==='Actual'?1:.35);
+    g.append('text').attr('class','val').attr('text-anchor','middle').attr('x',x.bandwidth()/2).attr('y',r=>y(+r.pallets)-15).text(r=>f(r.pallets)).style('font-size','10px');
+    g.append('text').attr('text-anchor','middle').attr('x',x.bandwidth()/2).attr('y',r=>y(+r.pallets)-4).text(r=>fk(r.bill)+(r.kind==='Actual'?'':' est')).style('font-size','9px');
+    g.append('text').attr('text-anchor','middle').attr('x',x.bandwidth()/2).attr('y',h-m.b+15).text(r=>r.month).style('fill','var(--color-fg)');
+    hover(g,x.bandwidth(),m.t,h-m.b-m.t,tip,el,r=>[r.month+' · '+(r.kind==='Actual'?'UNIS bill':'forecast'),f(r.pallets)+' pallets · $'+f(r.bill),r.invoice?'Invoice '+r.invoice:'',(r.month==='Dec 1'||r.month==='Jan 1')?'Tap for that month\'s cost':''].filter(Boolean),(ev,r)=>{const m={'Dec 1':'Dec 2026','Jan 1':'Jan 2027'}[r.month];if(m)openWhy({dir:'cost',scope:'month',key:m});});
+  }});
+
+  dash.draw('novscore',tb=>{tb.replaceChildren();const d=dash.data('nov_score');
+    if(d.status!=='ok'){const tr=tb.insertRow();const td=tr.insertCell();td.colSpan=4;td.textContent=d.status==='error'?'Did not load.':'—';return;}
+    d.data.forEach(r=>{const tr=tb.insertRow();tr.dataset.key=String(r.id);const val=v=>v==null?'—':(r.unit==='$'?'$'+f(v):f(v));
+      const c=(t,cls)=>{const td=tr.insertCell();td.textContent=t;if(cls)td.className=cls;return td;};
+      c(r.what);c(val(r.said),'n');c(val(r.actual),'n');
+      const ac=tr.insertCell();ac.style.whiteSpace='nowrap';if(r.accuracy==null){ac.textContent='none made';ac.className='muted';}else{const m=document.createElement('span');m.className='acc';const s=document.createElement('span');s.style.width=r.accuracy+'%';s.style.background=r.accuracy>=80?'var(--color-ok)':r.accuracy>=50?'var(--color-warn)':'var(--color-bad)';m.appendChild(s);ac.appendChild(m);const b=document.createElement('b');b.textContent=r.accuracy+'%';ac.appendChild(b);}});});
+
+  dash.draw('nchart',{mount:tipMount,update(el,{tip}){
+    const d=dash.data('scorecard');if(fail(el,d.status))return;
+    const rows=d.data.filter(r=>r.in_act!=null),w=el.clientWidth||500,h=230,m={t:16,r:6,b:46,l:40};
+    const cats=[['in_fc','⬇ said',0,.4],['in_act','⬇ actual',0,1],['out_fc','⬆ said',1,.4],['out_act','⬆ actual',1,1]];
+    const x0=d3.scaleBand().domain(rows.map(r=>r.week)).range([m.l,w-m.r]).padding(.25);
+    const x1=d3.scaleBand().domain(cats.map(c=>c[0])).range([0,x0.bandwidth()]).padding(.08);
+    const v=(r,k)=>r[k]==null?0:+r[k];
+    const y=d3.scaleLinear().domain([0,(d3.max(rows,r=>Math.max(v(r,'in_act'),v(r,'out_act'),v(r,'in_fc'),v(r,'out_fc')))||1)*1.12]).nice().range([h-m.b,m.t]);
+    const svg=d3.select(el).insert('svg','.tip').attr('viewBox',`0 0 ${w} ${h}`).attr('role','img').attr('aria-label','November said versus actual by week');
+    grid(svg,y,m,w,f,4);
+    const g=svg.selectAll('g.n').data(rows).join('g').attr('transform',r=>`translate(${x0(r.week)},0)`);
+    cats.forEach(([k,lab,ci,o])=>{g.append('rect').attr('x',x1(k)).attr('width',x1.bandwidth()).attr('y',r=>y(v(r,k))).attr('height',r=>y(0)-y(v(r,k))).style('fill',dash.colors[ci]).style('opacity',o);});
+    g.append('text').attr('text-anchor','middle').attr('x',x0.bandwidth()/2).attr('y',h-m.b+15).text(r=>r.week).style('fill','var(--color-fg)');
+    const lg=svg.append('g').attr('transform',`translate(${m.l},${h-18})`);let lx=0,ly=0;
+    cats.forEach(([k,lab,ci,o])=>{const it=lg.append('g');it.append('rect').attr('width',10).attr('height',10).attr('y',-9).style('fill',dash.colors[ci]).style('opacity',o);const t=it.append('text').attr('x',14).text(lab);const tw=14+(t.node().getComputedTextLength()||50)+12;if(lx>0&&lx+tw>w-m.l-m.r){lx=0;ly+=14;}it.attr('transform',`translate(${lx},${ly})`);lx+=tw;});
+    const s=x=>x==null?'none':f(x),a=x=>x==null?'':' ('+x+'%)';
+    hover(g,x0.bandwidth(),m.t,h-m.b-m.t,tip,el,r=>['Week of '+r.week,'⬇ said '+s(r.in_fc)+' · actual '+f(r.in_act)+a(r.in_acc),'⬆ said '+s(r.out_fc)+' · actual '+f(r.out_act)+a(r.out_acc)]);
+  }});
+
+  dash.draw('novcost',tb=>{tb.replaceChildren();const d=dash.data('nov_cost');
+    if(d.status!=='ok'){const tr=tb.insertRow();const td=tr.insertCell();td.colSpan=3;td.textContent=d.status==='error'?'Did not load.':'—';return;}
+    d.data.forEach(r=>{const tr=tb.insertRow();tr.dataset.key=r.bucket;const c=(t,cls)=>{const td=tr.insertCell();td.textContent=t;if(cls)td.className=cls;return td;};
+      c(r.bucket);c(r.amount==null?'—':'$'+f(r.amount),'n');c(r.kind,r.kind==='Actual'?'':'muted');});});
+
+  dash.draw('achart',{mount:tipMount,update(el,{tip}){
+    const d=dash.data('actus');if(fail(el,d.status))return;
+    const rows=d.data,w=el.clientWidth||500,h=230,m={t:16,r:12,b:30,l:46};
+    const x=d3.scalePoint().domain(rows.map(r=>r.week)).range([m.l,w-m.r]).padding(.3);
+    const y=d3.scaleLinear().domain([0,(d3.max(rows,r=>+r.cum_due)||1)*1.1]).nice().range([h-m.b,m.t]);
+    const svg=d3.select(el).insert('svg','.tip').attr('viewBox',`0 0 ${w} ${h}`).attr('role','img').attr('aria-label','Actus owed versus can ship');
+    grid(svg,y,m,w,f,4);
+    svg.append('path').datum(rows).attr('d',d3.area().x(r=>x(r.week)).y0(r=>y(+r.cum_ship)).y1(r=>y(+r.cum_due))).style('fill','var(--cds-chart-status-critical)').style('opacity',.12);
+    [['cum_due','Owed','var(--cds-chart-status-critical)'],['cum_ship','Can ship',dash.colors[0]]].forEach(([k,lab,col])=>{
+      svg.append('path').datum(rows).attr('d',d3.line().x(r=>x(r.week)).y(r=>y(+r[k]))).style('fill','none').style('stroke',col).style('stroke-width',2.5);
+      const last=rows[rows.length-1];svg.append('text').attr('class','val').attr('x',x(last.week)).attr('y',y(+last[k])-6).attr('text-anchor','end').text(lab+' '+f(last[k]));});
+    svg.append('g').attr('transform',`translate(0,${h-m.b})`).call(d3.axisBottom(x).tickSize(0)).call(g=>{g.select('.domain').remove();g.selectAll('text').attr('dy','1.2em');});
+    svg.append('rect').attr('x',m.l).attr('width',w-m.l-m.r).attr('y',m.t).attr('height',h-m.b-m.t).style('fill','transparent')
+      .on('pointermove',ev=>{const [px]=d3.pointer(ev);const r=rows.reduce((a,b)=>Math.abs(x(b.week)-px)<Math.abs(x(a.week)-px)?b:a);showTip(tip,el,ev,['By '+r.week,'Owed '+f(r.cum_due),'Can ship '+f(r.cum_ship),'Gap '+f(r.cum_due-r.cum_ship)]);})
+      .on('pointerleave',()=>{tip.hidden=true;});
+  }});
+
+  dash.draw('wpichart',{mount:tipMount,update(el,{tip}){
+    const d=dash.data('wpi');if(fail(el,d.status))return;
+    const rows=d.data,w=el.clientWidth||500,h=230,m={t:20,r:8,b:28,l:40};
+    const x=d3.scaleBand().domain(rows.map(r=>r.week)).range([m.l,w-m.r]).padding(.3);
+    const y=d3.scaleLinear().domain([0,(d3.max(rows,r=>+r.weeks_cover)||1)*1.2]).nice().range([h-m.b,m.t]);
+    const svg=d3.select(el).insert('svg','.tip').attr('viewBox',`0 0 ${w} ${h}`).attr('role','img').attr('aria-label','WPI Crisp weeks of cover');
+    grid(svg,y,m,w,v=>v+' wk',4);
+    const g=svg.selectAll('g.p').data(rows).join('g').attr('transform',r=>`translate(${x(r.week)},0)`);
+    g.append('rect').attr('width',x.bandwidth()).attr('y',r=>y(+r.weeks_cover)).attr('height',r=>y(0)-y(+r.weeks_cover)).style('fill',dash.colors[0]);
+    g.append('text').attr('class','val').attr('text-anchor','middle').attr('x',x.bandwidth()/2).attr('y',r=>y(+r.weeks_cover)-4).text(r=>r.weeks_cover).style('font-size','10px');
+    g.append('text').attr('text-anchor','middle').attr('x',x.bandwidth()/2).attr('y',h-m.b+15).text(r=>r.week).style('fill','var(--color-fg)');
+    hover(g,x.bandwidth(),m.t,h-m.b-m.t,tip,el,r=>['Week of '+r.week,f(r.end)+' pallets at week end','+'+f(r.arrive)+' in · −'+f(r.to_long_grove)+' to Long Grove']);
+  }});
+
+  const table=(name,src,cols,key)=>dash.draw(name,tb=>{tb.replaceChildren();const d=dash.data(src);
+    if(d.status!=='ok'){const tr=tb.insertRow();const td=tr.insertCell();td.colSpan=cols.length;td.textContent=d.status==='error'?'Did not load.':'—';return;}
+    d.data.forEach(r=>{const tr=tb.insertRow();tr.dataset.key=String(r[key]);cols.forEach(([k,fmt,cls])=>{const td=tr.insertCell();td.textContent=fmt?fmt(r[k]):(r[k]??'');if(cls)td.className=cls;});});});
+  table('flags','flags',[['item'],['issue',null,'muted'],['action'],['owner',null,'muted']],'rank');
+  table('lanes','lanes',[['lane'],['loads',f,'n'],['avg_cost',v=>'$'+f(v),'n'],['cost_per_pallet',v=>'$'+f(v),'n']],'lane');
+  table('rules','rules',[['tier'],['rule'],['evidence',null,'muted']],'tier');
+  table('late','late_pos',[['ref'],['what'],['plt',f,'n'],['days_late',f,'n']],'ref');
+  table('clean','cleanup',[['group',null,'muted'],['ref'],['what'],['plt',f,'n']],'ref');
+})();
+</script>

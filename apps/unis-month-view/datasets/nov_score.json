@@ -1,0 +1,14 @@
+{
+ "description": "Each November forecast vs actual: pallets from WISE, costs from Ramp bills and Owlery.",
+ "source": {
+  "format": "json",
+  "kind": "file",
+  "name": "nov_score.json",
+  "url": "/_blob/c16c3a2d74756bb937d78a0617de66ec"
+ },
+ "title": "November forecast accuracy",
+ "updated": {
+  "at": "2026-12-08T04:45:00Z",
+  "by": "Claude"
+ }
+}

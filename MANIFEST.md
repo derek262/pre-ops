@@ -138,3 +138,6 @@ Counts from the artifact list read 12/20 (125 listed): port 36, archive 70, excl
 | RXO 30-Day Onboarding Review: Meeting Brief | `315512d9` | archive | archive/artifacts/ | not in the priority set; export HTML to archive, no port |
 
 Not yet listed: artifacts beyond the first page of the list (about 0 more); they default to archive.
+
+## Export status (2026-12-20)
+Exported by script, sha256-verified where the artifact is file-based: super-highway, inventory-movement-v1 (page, engine-exit, 8 build scripts, 11 encrypted boards; geneva_apply excluded), closeout-tracker, work-board. unis-month-view and unis-this-week are Data-type artifacts: page + datasets saved from their database (no sha256 available). IMD v2 already in dashboards/inventory-movement-v2/.

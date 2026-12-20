@@ -1,0 +1,14 @@
+{
+ "description": "Owlery landed cost on NetSuite TOs shipped 10/30-12/4, by lane.",
+ "source": {
+  "format": "json",
+  "kind": "file",
+  "name": "lanes.json",
+  "url": "/_blob/0c55cb0897b93d171d1d9170071107b0"
+ },
+ "title": "Freight cost by UNIS lane",
+ "updated": {
+  "at": "2026-12-08T04:03:12Z",
+  "by": "Claude"
+ }
+}

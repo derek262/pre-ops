@@ -1,0 +1,14 @@
+{
+ "description": "Booked, planned, likely, pallets and cost rules, each with its evidence.",
+ "source": {
+  "format": "json",
+  "kind": "file",
+  "name": "rules.json",
+  "url": "/_blob/2d272e63554a36b1c626d4b21fb3b0b2"
+ },
+ "title": "How the forecast works",
+ "updated": {
+  "at": "2026-12-08T04:45:00Z",
+  "by": "Claude"
+ }
+}

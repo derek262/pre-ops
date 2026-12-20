@@ -1,0 +1,14 @@
+{
+ "description": "Non-Actus POs due Oct 26 - Nov 20: arrival at UNIS vs NetSuite expected date.",
+ "source": {
+  "format": "json",
+  "kind": "file",
+  "name": "po_delay.json",
+  "url": "/_blob/2b8068fafb0cda95d275bfb40aa7acd7"
+ },
+ "title": "How late POs arrive",
+ "updated": {
+  "at": "2026-12-08T04:30:00Z",
+  "by": "Claude"
+ }
+}

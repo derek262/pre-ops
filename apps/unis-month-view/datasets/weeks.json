@@ -1,0 +1,14 @@
+{
+ "description": "Forecast pallets in and out of UNIS Joliet per week, Dec 7 - Jan 25, split into booked, planned and likely, with freight and UNIS fees.",
+ "source": {
+  "format": "json",
+  "kind": "file",
+  "name": "weeks.json",
+  "url": "/_blob/2708fe6198bddae6772b9ef104a6c395"
+ },
+ "title": "UNIS pallets and cost by week",
+ "updated": {
+  "at": "2026-12-08T05:20:00Z",
+  "by": "Claude"
+ }
+}

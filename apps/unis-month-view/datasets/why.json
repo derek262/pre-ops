@@ -1,0 +1,14 @@
+{
+ "description": "Every PO, TO, truck and fee that adds into the weekly and monthly pallets in, pallets out and cost, with how each is worked out.",
+ "source": {
+  "format": "json",
+  "kind": "file",
+  "name": "why.json",
+  "url": "/_blob/8a8396a497f2280de4b36b59c02263e6"
+ },
+ "title": "What's in each number",
+ "updated": {
+  "at": "2026-12-08T05:20:00Z",
+  "by": "Claude"
+ }
+}

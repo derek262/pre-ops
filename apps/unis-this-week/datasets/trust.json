@@ -1,0 +1,14 @@
+{
+ "description": "November hit rates for booked trucks and PO dates at UNIS, and Actus's weekly pace.",
+ "source": {
+  "format": "json",
+  "kind": "file",
+  "name": "trust.json",
+  "url": "/_blob/999a883d3f0688aaade3b65509525628"
+ },
+ "title": "How reliable each signal is",
+ "updated": {
+  "at": "2026-12-08T04:45:00Z",
+  "by": "Claude"
+ }
+}
