@@ -1,0 +1,4 @@
+/* RTL css */
+.rtl text{font:12px Inter,system-ui,sans-serif}.rtl .rtl-a{fill:var(--mute)}.rtl .rtl-r{fill:var(--ink);font-weight:600;font-size:13px}.rtl .rtl-tt{fill:var(--royal);font-weight:600}
+.rtl .rtl-g{stroke:var(--rule);stroke-width:1}.rtl .rtl-t{stroke:var(--royal);stroke-width:1.5}.rtl .rtl-dd{stroke:var(--mute);stroke-width:1.5;stroke-dasharray:6 4}
+.rtl .rtl-b{fill:var(--royal);stroke:var(--bg);stroke-width:2}.rtl .rtl-d{stroke:var(--bg);stroke-width:2}.rtl .rtl-late{stroke:var(--bad);stroke-width:2.5}.rtl g.click{cursor:pointer}.rtl g.click:hover .rtl-r{fill:var(--royal);text-decoration:underline}

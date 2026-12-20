@@ -1,5 +1,16 @@
 # PRE Ops: one app (Derek 12/20)
 
+## The base is Inventory Movement v2, exactly (Derek 12/20, final)
+- Derek rejected the custom redesign (v3: master page, tabs, charts): "pull the v2 design exactly with how it was ... we can build from there". The published page is v2's page code and layout, unchanged, refreshed with today's data.
+- Never redesign the UI wholesale again. Add a feature into the v2 tab where v2 would show it, in v2's own components and styles, as a small patch at a fixed anchor (`apps/ops/v2/*`, applied by `apps/ops/v2_build.py`, which fails if an anchor moves).
+- Added so far:
+  - Production runs timeline on the Summary front page and in the Production runs view: each run's trucks at their delivery dates against drop-dead and build, using v2's truck states and colors. Derek liked this.
+- Feature library: the v3 code (`apps/ops/index.html`, `mods/`, `feeds/`, `checks/`) holds the functionality Derek liked: work queue, record pages, IF/IR aging, lanes, Super Highway actions, scorecard, materials, checklist boards. Port pieces into v2 one at a time, on his say-so.
+- Build: IMD v1 build, then `python3 apps/ops/v2_build.py --v1 out/imd-v1/index.html --out out/ops`, then `python3 tools/publish_gate.py ops out/ops`. The gate runs `tools/ops_v2_guard.py`: v2's guard, then every tab in a browser at 1440 and 400 px. Publish in patch mode.
+- Data: v2's shared feeds (NS, NSD, DOCK, TRK, OWLAPI, SNAP, BASE, EXT, MAILEV, RMLAG, OWNERS_TBL, NSASOF) and RULES.runs come from today's v1 build. v2-only feeds (UNISFC, CAL, GENEVA, LAGX, DOCX, NSX) are carried as v2 has them (12/10) until their pulls are ported.
+
+## History (superseded designs, kept for reference)
+
 Goal: one software-like experience, not a window onto other dashboards. The tab-per-app shell (step 3) was deleted 12/20.
 
 v1 live (private): https://claude.ai/artifact/3GaicnaMjugnm4963iqM7c. Build `python3 apps/ops/build.py --date D` after the IMD v1 build; guard `tools/ops_guard.py`; data is `data.json` beside the page. v1 has the queue, network overview, run, TO, site and owner objects, and search. Not in yet: Super Highway paperwork actions, UNIS month/forecast, Work Board tasks.

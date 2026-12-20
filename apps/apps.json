@@ -293,31 +293,31 @@
    "url": "https://claude.ai/artifact/3GaicnaMjugnm4963iqM7c",
    "read": "owner",
    "dir": "apps/ops",
-   "note": "The one app (apps/ops/DESIGN.md): work queue + centre pane + search over one record per TO. Built from the guarded IMD v1 build and the shared pulls.",
+   "note": "Inventory Movement v2's design and page code, exactly (Derek 12/20), refreshed daily from the IMD v1 build, with PRE Ops features added at fixed anchors (apps/ops/v2/). The v3 page (apps/ops/index.html, mods/, feeds/) is a feature library to port from, not what is published.",
    "sources": [
-    "apps/ops/index.html",
-    "apps/ops/build.py",
-    "apps/ops/DESIGN.md",
-    "apps/ops/mods/*.js",
-    "apps/ops/feeds/*.py",
-    "apps/ops/checks/*.py",
-    "apps/ops/parity/*.md"
+    "apps/ops/v2_build.py",
+    "apps/ops/v2/*",
+    "dashboards/inventory-movement-v2/**",
+    "apps/ops/DESIGN.md"
    ],
    "pulls": [
     "ns.to_headers",
     "ns.to_lines",
     "ns.ifir_docs"
    ],
-   "build": "python3 apps/ops/build.py --date <YYYY-MM-DD> --imd out/imd-v1 --out out/ops (after the IMD v1 build)",
-   "guard": "python3 tools/ops_guard.py out/ops",
+   "build": "python3 apps/ops/v2_build.py --v1 out/imd-v1/index.html --out out/ops (after the IMD v1 build)",
+   "guard": "python3 tools/ops_v2_guard.py out/ops",
    "publish": {
     "mode": "patch",
     "files": [
      "index.html",
-     "data.json",
      "data/*.json",
-     "mods/*.js",
-     "x/*.json"
+     "data/_manifest.json",
+     "data/_registry.json",
+     "lg/*",
+     "sh/*",
+     "x/*",
+     "build/*"
     ]
    },
    "task": "",

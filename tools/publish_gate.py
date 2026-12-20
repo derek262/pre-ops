@@ -31,7 +31,7 @@ def guard_cmd(app, out, a):
     if app == 'super-highway':
         return [sys.executable, os.path.join(ROOT, 'tools/shw_guard.py'), os.path.join(out, 'index.html'), os.path.join(out, 'shw.json')]
     if app == 'ops':
-        return [sys.executable, os.path.join(ROOT, 'tools/ops_guard.py'), out]
+        return [sys.executable, os.path.join(ROOT, 'tools/ops_v2_guard.py'), out]
     if app == 'work-board':
         return [sys.executable, os.path.join(ROOT, 'tools/shell_guard.py'), '--page', os.path.join(out, 'index.html')]
     raise SystemExit('unknown app ' + app)
