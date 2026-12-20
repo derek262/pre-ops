@@ -1,0 +1,13 @@
+{
+ "app": "inventory-movement-v1",
+ "out": "/home/user/pre-ops/out/imd-v1",
+ "passed": true,
+ "at": 1797793609.0524287,
+ "tail": [
+  "guard OK: Logistics tab, plan drop box, Summary tiles, brokers and title all as Derek approved"
+ ],
+ "files": {
+  "index.html": "c92576fd8e6d01925f5481a42846baac6307fa644fa99330d80a7fae593fd954"
+ },
+ "slug": "54a6e8ec-ac9e-474f-8393-5625537fb384"
+}

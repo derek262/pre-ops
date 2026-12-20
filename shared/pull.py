@@ -57,6 +57,8 @@ def sql_for(pid, date, sets):
         q = '\n'.join(l for l in open(os.path.join(QDIR, s['query'] + '.sql')).read().splitlines() if not l.startswith('--'))
     else:
         raise SystemExit(f'{pid}: no query in the repo yet ({s.get("status", "")})')
+    for a, b in s.get('rewrite', {}).items():  # e.g. widen a window to a computed parameter
+        q = q.replace(a, b)
     params = dict(s.get('params', {}))
     params.update(sets)
     for k, v in list(params.items()):
@@ -100,6 +102,10 @@ def _rows_from(obj):
         for k in ('data', 'rows', 'results', 'loads', 'items', 'records'):
             if isinstance(obj.get(k), list):
                 return obj[k]
+        if isinstance(obj.get('data'), dict):  # Owlery: {status, data:{totalCount, loads:[..]}}
+            r = _rows_from(obj['data'])
+            if r is not None:
+                return r
         for k in ('content', 'result', 'structuredContent'):
             if k in obj:
                 r = _rows_from(obj[k])
@@ -137,7 +143,8 @@ def normalize(pid, path):
     rows = _rows_from(j)
     if rows is None:
         raise SystemExit(f'{pid}: no row list found in {path}')
-    meta = {k: j[k] for k in ('totalResults', 'numberOfPages', 'totalCount') if isinstance(j, dict) and k in j}
+    jj = j['data'] if isinstance(j, dict) and isinstance(j.get('data'), dict) else j
+    meta = {k: jj[k] for k in ('totalResults', 'numberOfPages', 'totalCount') if isinstance(jj, dict) and k in jj}
     rows = [{k: v for k, v in r.items() if k != 'pad'} if isinstance(r, dict) else r for r in rows]
     return rows, meta
 
@@ -148,7 +155,7 @@ def save(pid, path, date, page=None):
     out = os.path.join(pdir(date), pid + '.json')
     if page and page > 0 and os.path.exists(out):
         rows = json.load(open(out))['rows'] + rows
-    rec = {'id': pid, 'date': date, 'pulled_at': dt.datetime.utcnow().isoformat(timespec='seconds') + 'Z', 'rows': rows}
+    rec = {'id': pid, 'date': date, 'pulled_at': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'rows': rows}
     rec.update({k: v for k, v in meta.items() if k != 'raw_text'})
     json.dump(rec, open(out, 'w'), ensure_ascii=False)
     if 'raw_text' in meta:

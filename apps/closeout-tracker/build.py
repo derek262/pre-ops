@@ -31,6 +31,6 @@ if not gate['ok']:
     print('GATE FAILED', gate); sys.exit(1)
 out = subprocess.run([sys.executable, '-I', 'gen.py'], cwd=W, check=True, capture_output=True, text=True).stdout
 shutil.copy(os.path.join(W, 'to-closeout.html'), os.path.join(A.out, 'index.html'))
-stats = next((json.loads(l[13:]) for l in out.splitlines() if l.startswith('SLACK_STATS ')), {})
+stats = next((json.loads(l[len('SLACK_STATS '):]) for l in out.splitlines() if l.startswith('SLACK_STATS ')), {})
 rep = {'date': A.date, 'gate': gate, 'counts': counts(os.path.join(A.out, 'index.html')), 'slack_stats': stats}
 json.dump(rep, open(os.path.join(A.out, 'build_report.json'), 'w'), indent=1); print(json.dumps(rep['counts']))

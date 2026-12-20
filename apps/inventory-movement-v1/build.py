@@ -16,7 +16,7 @@ PRE = os.path.join(ROOT, 'pre/claude')
 ap = argparse.ArgumentParser()
 ap.add_argument('--date', required=True); ap.add_argument('--base', required=True); ap.add_argument('--out', required=True)
 ap.add_argument('--files'); ap.add_argument('--runmap', default=os.path.join(PRE, 'runmap.json'))
-A = ap.parse_args()
+A = ap.parse_args(); A.out = os.path.abspath(A.out); A.runmap = os.path.abspath(A.runmap)
 os.makedirs(A.out, exist_ok=True)
 W = os.path.join(A.out, 'work'); os.makedirs(W, exist_ok=True)
 cur = os.path.join(W, 'dash.html'); shutil.copy(A.base, cur)
@@ -52,13 +52,31 @@ def exp(pid, name, how='data'):
 
 def snap_and_ns():
     csvp = exp('owlery.shipment_csv', 'owl.csv', 'raw')
-    if have('owlery.epogee_csv') is True:  # merged BEFORE refresh_dashboard.py (pipeline learning 12/11 #3)
-        run(os.path.join(PRE, 'snap_add_epogee.py'), cur, exp('owlery.epogee_csv', 'epogee.csv', 'raw'), cur)
+    if have('owlery.epogee_csv') is True:  # concatenated into the CSV BEFORE refresh_dashboard.py (run logs 12/14, 12/16)
+        ep = exp('owlery.epogee_csv', 'epogee.csv', 'raw')
+        a, b = open(csvp, encoding='utf-8-sig').read().splitlines(), open(ep, encoding='utf-8-sig').read().splitlines()
+        if a[0] != b[0]: raise SystemExit('Epogee CSV columns differ from the David Protein CSV')
+        import csv as _csv, io as _io, re as _re
+        def loc(v):
+            return 'Murphy' if v.startswith('Murphy Warehouse') else _re.sub(r' \(([^,()]*), ([A-Z]{2})\)', r' (\1 \2)', v)
+        seen = set(a[1:]); add = []
+        for line in b[1:]:
+            if not line or line in seen: continue
+            r = next(_csv.reader([line])); r[6] = loc(r[6]); r[9] = loc(r[9])
+            buf = _io.StringIO(); _csv.writer(buf, lineterminator='').writerow(r); add.append(buf.getvalue())
+        a += add
+        open(csvp, 'w', encoding='utf-8').write('\n'.join(a) + '\n')
     rows = lambda pid: pull.load(pid, A.date)
     for pid, f in (('ns.to_headers', 'headers.json'), ('ns.to_lines', 'lines.json'), ('ns.ifir_docs', 'docs.json')):
         json.dump(rows(pid), open(os.path.join(W, f), 'w'))
+    # runmap filtered to the live RULES.runs keys (pipeline learning 12/11 #5, 12/4: drop REUP-* and runs not live)
+    import re
+    h = open(cur, encoding='utf8').read(); i = h.find('const RULES = '); k = h.find('runs:', i); e = h.find('\n  }', k)
+    live = set(re.findall(r"^\s*'([^']+)'\s*:\s*\{", h[k:e], re.M))
+    rm = json.load(open(A.runmap)); rm['runs'] = {kk: v for kk, v in rm['runs'].items() if kk in live}
+    report['runmap_keys'] = sorted(rm['runs']); json.dump(rm, open(os.path.join(W, 'runmap_live.json'), 'w'))
     args = [os.path.join(PRE, 'refresh_dashboard.py'), '--html', cur, '--csv', csvp, '--asof', A.date,
-            '--headers', 'headers.json', '--lines', 'lines.json', '--docs', 'docs.json', '--runmap', A.runmap, '--out', cur]
+            '--headers', 'headers.json', '--lines', 'lines.json', '--docs', 'docs.json', '--runmap', 'runmap_live.json', '--out', cur]
     if os.path.exists(os.path.join(W, 'ship.json')):
         args += ['--ship', 'ship.json']
     run(*args)

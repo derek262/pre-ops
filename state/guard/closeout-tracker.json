@@ -1,0 +1,13 @@
+{
+ "app": "closeout-tracker",
+ "out": "/home/user/pre-ops/out/closeout",
+ "passed": true,
+ "at": 1797793348.9885945,
+ "tail": [
+  "closeout guard OK {'backlog_tos': 38, 'docs': 437, 'docs_IF': 213, 'docs_IR': 224, 'snapshot': 'Dec 20, 2026'}"
+ ],
+ "files": {
+  "index.html": "a92347c7ec02434182bf05c8f430ef0dd5a89bbb19a53bbdb462331595eaf582"
+ },
+ "slug": "8d0c6bf6-031a-4cdd-9c5f-bea022e31829"
+}

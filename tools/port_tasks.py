@@ -34,13 +34,18 @@ SPEC = {
  'pre-dashboard-daily-refresh-cloud': dict(app='inventory-movement-v1',
    pulls='owlery.shipment_csv, owlery.epogee_csv, ns.to_headers, ns.to_lines, ns.ifir_docs, ns.dock_open_tos, ns.dock_open_pos, ns.trk_backlog, ns.trk_detail, ns.trk_summary, ns.trk_excl_ids, ns.trk_excl_backlog, owlery.loads, drive.unis_nightly, drive.summit_history, drive.freight_index, gmail.asmb_receipts',
    state='state/ship_state/ship_<date>.json, state/ship_state/asmbrec_<date>.json, state/last_daily_refresh.json, state/runmap.json',
-   extra="""- Steps 1-3 of the claude.ai prompt become: fresh read of the live artifact (read_file paths ["index.html"] + list_files
+   extra="""- NetSuite window: `S=$(python3 apps/inventory-movement-v1/since.py <fresh index.html> <today>)`, then plan
+  ns.to_headers, ns.to_lines and ns.ifir_docs with `--set since=$S` (3 weeks back plus every live run's TOs).
+  ns.trk_excl_ids takes `--set minid=<smallest Created From in ns.trk_detail>`, ns.trk_excl_backlog `--set tranids=<backlog
+  TO numbers>`; compute both by script from the saved pulls. An inline result is saved with shared/from_transcript.py.
+  Owlery load-search: one page at a time (parallel pages get Too Many Requests), every page saved with --page N.
+- Steps 1-3 of the claude.ai prompt become: fresh read of the live artifact (read_file paths ["index.html"] + list_files
   into out/imd-v1/files.txt), then `python3 apps/inventory-movement-v1/build.py --date <today> --base <fresh index.html>
   --out out/imd-v1 --files out/imd-v1/files.txt`. Steps the build reports as "carried" are named in the summary with the
   block's as-of; they are never filled by hand. Then the Playwright checks of pre/claude/dashboard_daily_refresh.md step 4.
 - Guard = pre/claude/dashboard_guard.py via tools/publish_gate.py inventory-movement-v1 (v1's own guard).
 - last_daily_refresh / last_result: write state/last_daily_refresh.json (not the PRE doc).""",
-   parity='SNAP, NS, NSD, DOCK, OWLAPI, TRK_B, TRK_D from out/imd-v1/build_report.json vs the live page (tools/imd_counts.py)'),
+   parity='`python3 tools/parity.py record --date <today> --app inventory-movement-v1 --port out/imd-v1 --live <fresh index.html>` (SNAP, NS, NSD, DOCK, OWLAPI, TRK_B, TRK_D)'),
  'pre-dashboard-not-updated-flag': dict(app='inventory-movement-v1', pulls='none', state='none (read-only)',
    extra="""- last_daily_refresh comes from state/last_daily_refresh.json once the daily refresh is cut over; until then from
   pre/claude/dashboard_daily_refresh.md as the claude.ai prompt says. Run-state file: pre/claude/LT5135_LT5179_run_state.md.""",
@@ -91,7 +96,7 @@ SPEC = {
      8d0c6bf6-031a-4cdd-9c5f-bea022e31829 (shared_live org).
   4. Slack: the claude.ai task posts the SLACK_STATS summary; its channel and format are not in the repo, so in live mode
      DRAFT the post (slack_send_message_draft) to Derek's DM until he confirms the channel.""",
-   parity='backlog TOs, IF/IR docs (IF, IR), snapshot date (tools/closeout_counts.py) vs the live tracker'),
+   parity='`python3 tools/parity.py record --date <today> --app closeout-tracker --port out/closeout --live <fresh index.html>` (backlog TOs, IF/IR docs)'),
 }
 SCHED = {'netsuite-closeout': 'CRON_TZ=America/New_York 57 16 * * 1'}
 

@@ -43,5 +43,5 @@ substitutions; anything not listed is unchanged:
 PULLS: ns.trk_backlog, ns.trk_detail, ns.trk_summary, ns.trk_excl_ids, ns.trk_excl_backlog
 STATE written: state/closeout/<date>.json (build_report + Slack stats)
 
-PARITY: after the build, record `python3 tools/parity.py record netsuite-closeout --live <live counts json> --repo <repo counts json>` comparing: backlog TOs, IF/IR docs (IF, IR), snapshot date (tools/closeout_counts.py) vs the live tracker. Fail-safe as in the claude.ai prompt, except a shadow run never sends a push.
+PARITY: after the build, record `python3 tools/parity.py record netsuite-closeout --live <live counts json> --repo <repo counts json>` comparing: `python3 tools/parity.py record --date <today> --app closeout-tracker --port out/closeout --live <fresh index.html>` (backlog TOs, IF/IR docs). Fail-safe as in the claude.ai prompt, except a shadow run never sends a push.
 Finish with one short summary: what built, what was carried (with as-of), parity result, anything blocked.

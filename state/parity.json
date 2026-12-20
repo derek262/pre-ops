@@ -1,0 +1,198 @@
+{
+ "runs": [
+  {
+   "date": "2026-12-20",
+   "app": "closeout-tracker",
+   "live_asof": "2026-12-14",
+   "refresh_ok": true,
+   "carried": [],
+   "guard_ok": true,
+   "published": false,
+   "mode": "shadow",
+   "counts": [
+    {
+     "count": "backlog_tos",
+     "live": 32,
+     "port": 38,
+     "class": "date_drift"
+    },
+    {
+     "count": "docs",
+     "live": 503,
+     "port": 437,
+     "class": "drift_same_script"
+    }
+   ],
+   "checks": {
+    "docs_gate": {
+     "detail_rows": 814,
+     "summary_docs": 814,
+     "ok": true
+    },
+    "backlog_tos": {
+     "src": 38,
+     "rule": "backlog rows - excluded backlog TOs"
+    }
+   },
+   "mismatches": 0,
+   "note": "shadow run vs repo copy of live tracker (Dec 14 snapshot)"
+  },
+  {
+   "date": "2026-12-20",
+   "app": "inventory-movement-v1",
+   "live_asof": "2026-12-18",
+   "refresh_ok": true,
+   "carried": [],
+   "guard_ok": true,
+   "published": false,
+   "mode": "shadow",
+   "counts": [
+    {
+     "count": "SNAP",
+     "live": 696,
+     "port": 651,
+     "class": "date_drift"
+    },
+    {
+     "count": "NS",
+     "live": 744,
+     "port": 766,
+     "class": "date_drift"
+    },
+    {
+     "count": "NSD",
+     "live": 62,
+     "port": 66,
+     "class": "date_drift"
+    },
+    {
+     "count": "DOCK",
+     "live": 192,
+     "port": 186,
+     "class": "drift_same_script"
+    },
+    {
+     "count": "OWLAPI",
+     "live": 361,
+     "port": 524,
+     "class": "drift_same_script"
+    },
+    {
+     "count": "TRK_B",
+     "live": 40,
+     "port": 38,
+     "class": "date_drift"
+    },
+    {
+     "count": "TRK_D",
+     "live": 513,
+     "port": 437,
+     "class": "drift_same_script"
+    }
+   ],
+   "checks": {
+    "SNAP": {
+     "src": 651,
+     "rule": "shipment_csv rows + epogee_csv rows (no duplicate rows)"
+    },
+    "NS": {
+     "lost_live_keys": 0,
+     "new_keys": 22,
+     "new_not_in_headers": 0,
+     "rule": "no live key lost; every new key is in ns.to_headers"
+    },
+    "NSD": {
+     "lost_live_keys": [],
+     "new_keys": {
+      "TO3748": "2026-12-18",
+      "TO3749": "2026-12-18",
+      "TO3750": "2026-12-18",
+      "TO3751": "2026-12-18"
+     },
+     "rule": "no live run TO lost; every new run TO is a TO created on/after the live as-of"
+    },
+    "DOCK": {
+     "rows": 186,
+     "src_to_rows": 186,
+     "src_po_rows": 153,
+     "rule": "same dock_refresh.py and filters as the claude.ai run; source rows recorded for drift"
+    },
+    "TRK_B": {
+     "src": 38,
+     "rule": "backlog rows - excluded backlog TOs"
+    },
+    "OWLAPI": {
+     "loads": 1147,
+     "rule": "full Owlery load pull (gate: rows == totalCount, >= 100)"
+    }
+   },
+   "mismatches": 0,
+   "note": "shadow run vs live v1797635350-7ef6 (12/18 build, byte-identical to repo copy). Not ported yet: ship signals (UNIS/Summit Drive, ASMB REC# emails), post.py restores, OWNERS_TBL/e merge, RMLAG, GENEVA, EXT.docs: carried from base"
+  },
+  {
+   "date": "2026-12-20",
+   "app": "pre-dashboard-not-updated-flag",
+   "refresh_ok": null,
+   "mismatches": null,
+   "skipped": true,
+   "note": "Sunday: the claude.ai task runs Mon-Fri, no same-day run to compare"
+  },
+  {
+   "date": "2026-12-20",
+   "app": "pre-run-threads-noon-update",
+   "refresh_ok": null,
+   "mismatches": null,
+   "skipped": true,
+   "note": "Sunday: the claude.ai task runs Mon-Fri, no same-day run to compare"
+  },
+  {
+   "date": "2026-12-20",
+   "app": "short-watch-po-followups",
+   "refresh_ok": null,
+   "mismatches": null,
+   "skipped": true,
+   "note": "Sunday: the claude.ai task runs Mon-Fri, no same-day run to compare"
+  },
+  {
+   "date": "2026-12-20",
+   "app": "super-highway-board-refresh",
+   "refresh_ok": null,
+   "mismatches": null,
+   "skipped": true,
+   "note": "Sunday: the claude.ai task runs Mon-Fri, no same-day run to compare"
+  },
+  {
+   "date": "2026-12-20",
+   "app": "super-highway-paperwork-followups",
+   "refresh_ok": null,
+   "mismatches": null,
+   "skipped": true,
+   "note": "Sunday: the claude.ai task runs Mon-Fri, no same-day run to compare"
+  },
+  {
+   "date": "2026-12-20",
+   "app": "warehouse-forecast-email-drafts",
+   "refresh_ok": null,
+   "mismatches": null,
+   "skipped": true,
+   "note": "weekly task (Mon 7:00 ET); first comparable run 2026-12-21; forecast pallets not compared yet"
+  }
+ ],
+ "summary": {
+  "parity_runs": 2,
+  "refresh_success": "2/2",
+  "count_mismatches": 0,
+  "date_drift_counts": 5,
+  "drift_same_script_counts": 4,
+  "skipped_tasks": [
+   "pre-dashboard-not-updated-flag",
+   "pre-run-threads-noon-update",
+   "short-watch-po-followups",
+   "super-highway-board-refresh",
+   "super-highway-paperwork-followups",
+   "warehouse-forecast-email-drafts"
+  ],
+  "publishes_logged": 1,
+  "publishes_without_guard": 0
+ }
+}

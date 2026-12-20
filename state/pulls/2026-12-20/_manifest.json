@@ -1,0 +1,93 @@
+{
+ "ns.dock_open_pos": {
+  "expected": 153,
+  "gate": "ok",
+  "pulled_at": "2026-12-20T19:01:32Z",
+  "rows": 153,
+  "sha256": "ab3c7385b923f982ffd7cb12f8dd11ddd68b21e85bffb0f8abb4b04dd8629303"
+ },
+ "ns.dock_open_tos": {
+  "expected": 186,
+  "gate": "ok",
+  "pulled_at": "2026-12-20T19:00:02Z",
+  "rows": 186,
+  "sha256": "c6e7699d6b3f9b92bf6b0b7cb7d4c83ac67f888035594e19bb8b2f5db057994d"
+ },
+ "ns.ifir_docs": {
+  "expected": 1375,
+  "gate": "ok",
+  "pulled_at": "2026-12-20T19:06:48Z",
+  "rows": 1375,
+  "sha256": "f62ef16d8f6294dd88a81a6a5e799fe34c8704c2d9ac81ef2cb72ee11d33a8dd"
+ },
+ "ns.to_headers": {
+  "expected": 774,
+  "gate": "ok",
+  "pulled_at": "2026-12-20T19:06:06Z",
+  "rows": 774,
+  "sha256": "50fc5bd5fd871b81d9200f771a571cf9f38ee416d81e35f836e0afca18599bd5"
+ },
+ "ns.to_lines": {
+  "expected": 4287,
+  "gate": "ok",
+  "pulled_at": "2026-12-20T19:06:48Z",
+  "rows": 4287,
+  "sha256": "c3403f177cf56d16972ee7f68e9450b77faefbe33e794548971a5cc51e13afd9"
+ },
+ "ns.trk_backlog": {
+  "expected": null,
+  "gate": "ok",
+  "pulled_at": "2026-12-20T19:02:02Z",
+  "rows": 66,
+  "sha256": "940e2504c62117376052faf6eea59b3f9b20efd25eb4fee1a03becfdf6182c23"
+ },
+ "ns.trk_detail": {
+  "expected": null,
+  "gate": "ok",
+  "pulled_at": "2026-12-20T19:02:02Z",
+  "rows": 814,
+  "sha256": "381df69d2d2e59fa0e3e5c73a201f11bc02a71615134bc37597056acb8ba8dce"
+ },
+ "ns.trk_excl_backlog": {
+  "expected": 28,
+  "gate": "ok",
+  "pulled_at": "2026-12-20T19:02:20Z",
+  "rows": 28,
+  "sha256": "bef54b3967291914314e43948b450320941a1cfdf962751322bb624d93334be1"
+ },
+ "ns.trk_excl_ids": {
+  "expected": 378,
+  "gate": "ok",
+  "pulled_at": "2026-12-20T19:02:19Z",
+  "rows": 378,
+  "sha256": "d9726b50e0250a4a4854559a1e7d29890f8b8dce1268e28ca375e9a3db049e4d"
+ },
+ "ns.trk_summary": {
+  "expected": null,
+  "gate": "ok",
+  "pulled_at": "2026-12-20T19:02:02Z",
+  "rows": 2,
+  "sha256": "11aec4703de44093d4d0eaf6a162f18a5921125351177740ae0989d0bd026540"
+ },
+ "owlery.epogee_csv": {
+  "expected": null,
+  "gate": "ok",
+  "pulled_at": "2026-12-20T19:04:34Z",
+  "rows": 24,
+  "sha256": "80e324306141a63330a9ce89b09f8de95b9b2544723dac986815f369cafce88a"
+ },
+ "owlery.loads": {
+  "expected": 1147,
+  "gate": "ok",
+  "pulled_at": "2026-12-20T19:04:27Z",
+  "rows": 1147,
+  "sha256": "eb2f6da3d1949ddb3eb8c5c98074e1495654577cf4e561a185dfe16a8de96c3f"
+ },
+ "owlery.shipment_csv": {
+  "expected": null,
+  "gate": "ok",
+  "pulled_at": "2026-12-20T19:04:34Z",
+  "rows": 627,
+  "sha256": "3544a4bd6e66b396bb178b157b25cc9995cc5860f2e26068293e758eb762f4af"
+ }
+}

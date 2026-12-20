@@ -24,7 +24,9 @@ class PullTest(unittest.TestCase):
     def test_plan_renders_dates_and_pad(self):
         q = pull.plan('ns.dock_open_tos', '2026-12-21', {})['args']['sqlQuery']
         self.assertIn("TO_DATE('2026-09-12'", q); self.assertNotIn('{', q)
-        self.assertIn('emp', pull.plan('ns.to_headers', '2026-12-21', {})['args']['sqlQuery'])
+        h = pull.plan('ns.to_headers', '2026-12-21', {'since': '2026-11-02'})['args']['sqlQuery']
+        self.assertIn('emp', h); self.assertIn("TO_DATE('2026-11-02'", h)
+        self.assertRaises(SystemExit, pull.plan, 'ns.to_headers', '2026-12-21', {})  # window must be computed, never defaulted
     def test_queries_match_sources(self):
         import subprocess
         self.assertEqual(subprocess.call([sys.executable, 'shared/extract_queries.py', '--check'], cwd=ROOT), 0)
