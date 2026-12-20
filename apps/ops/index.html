@@ -26,6 +26,9 @@ a{color:var(--royal)}
 .tools{display:flex;gap:8px;flex:1 1 560px;flex-wrap:wrap}
 .tools input,.tools select{height:44px;border-radius:8px;border:0;padding:0 12px;font-size:16px;background:#fff;color:#0a1c2b}
 .tools input{flex:1 1 220px}.tools select{flex:0 1 170px}
+.gear{height:44px;border-radius:8px;border:1px solid #6d86bd;background:transparent;color:#fff;padding:0 12px;cursor:pointer}
+.btn{min-height:40px;border-radius:8px;border:1px solid var(--royal);background:var(--royal);color:var(--bg);padding:6px 14px;cursor:pointer;font-weight:600}.btn.ghost{background:transparent;color:var(--royal)}
+input[type=text],input[type=number],input[type=date],textarea,.c select{font-size:16px;min-height:40px;border:1px solid var(--rule);border-radius:8px;padding:6px 10px;background:var(--bg)}
 .app{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);height:calc(100% - 68px)}
 .q{border-right:1px solid var(--rule);background:var(--panel);overflow-y:auto;padding:14px 12px 40px}
 .q h2{font-size:20px;padding:4px 6px 2px}.q .sub{color:var(--mute);font-size:13px;padding:0 6px 10px}
@@ -92,10 +95,11 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <header class="top">
   <h1 id="home" title="Network overview">PRE Ops</h1>
   <div class="fresh" id="fresh">Loading today's data…</div>
-  <div class="tools">
+  <div class="tools" id="tools">
     <input id="search" type="search" placeholder="Find a TO, run, site, person or material" aria-label="Search" autocomplete="off">
     <select id="fOwner" aria-label="Owner"><option value="">Everyone</option></select>
     <select id="fSite" aria-label="Site"><option value="">All sites</option></select>
+    <button id="gear" class="gear" type="button">Rules &amp; backend</button>
   </div>
 </header>
 <div class="app">
@@ -117,12 +121,61 @@ const fd = d => { if (!d) return ''; const [y,m,dd] = d.split('-').map(Number); 
 const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const SITE = {UNIS:'UNIS Chicago', ASMB:'Assemblers', BMC:'Bolke Miller', SUMMIT:'Summit Cold', TANDEM:'Tandem'};
 let D, KIND = 'all', CUR = null;
+// ---------- module API (apps/ops/MODULES.md) ----------
+const MODS = {}, FEEDS = {}, FILTERS = [], OBJECTS = {}, ORDER = [];
+const OPS = window.OPS = {
+  register(m) { MODS[m.name] = m; ORDER.push(m.name); },
+  feed: name => FEEDS[name],
+  addFilter(f) { FILTERS.push(f); },
+  addObject(type, o) { OBJECTS[type] = o; },
+  get D() { return D; }, get asof() { return D.asof; },
+  esc: v => esc(v), fd: v => fd(v), n0: v => n0(v), slug: v => slug(v), SITE: null,
+  toLink: t => toLink(t), runLink: r => runLink(r), siteLink: s => siteLink(s), personLink: p => personLink(p), stTag: s => stTag(s),
+  inScope: t => inScope(t), show: (id) => show(id), redraw: () => show(CUR, false), current: () => CUR,
+  link: (id, label) => `<button class="lk" data-go="${esc(id)}">${esc(label)}</button>`,
+  store: name => store(name), who: () => WHO, nameOf: id => nameOf(id), canWrite: async () => USER ? (await USER.can('data.write')) !== false : false,
+};
+let DB = null, WHO = null, USER = null;
+const NAMES = {}, ASKED = new Set();
+function nameOf(id) {  // ids are stored, names resolved at render (user capability)
+  if (!id) return 'Someone'; if (NAMES[id] != null) return NAMES[id] || 'Someone';
+  if (USER && !ASKED.has(id)) { ASKED.add(id); USER.profiles([id]).then(ps => { NAMES[id] = ps?.[id]?.name || ''; OPS.redraw(); }).catch(() => { NAMES[id] = ''; }); }
+  return 'Someone';
+}
+const STORES = {};
+function store(name) {
+  // shared state for a module: one db document per key under mods/<name>/items; local copy keeps the page usable offline
+  if (STORES[name]) return STORES[name];
+  const data = {}, subs = new Set(); let ready = false;
+  const col = () => DB && DB.collection('mods/' + name + '/items');
+  const S = STORES[name] = {
+    get: k => data[k], all: () => ({...data}), ready: () => ready, shared: () => !!DB,
+    async set(k, v) {
+      const by = WHO?.id || null, at = new Date().toISOString();
+      data[k] = v == null ? undefined : {v, by, at}; if (v == null) delete data[k];
+      subs.forEach(f => f()); OPS.redraw();
+      if (!DB) return false;
+      try { v == null ? await col().doc(k).delete() : await col().doc(k).set({v, by, at}); return true; } catch (e) { console.warn(e); return false; }
+    },
+    on: f => { subs.add(f); return () => subs.delete(f); },
+    _attach() { if (!DB) return; col().onSnapshot(q => { for (const d of q.docs) data[d.id] = d.data(); for (const k in data) if (!q.docs.some(d => d.id === k)) delete data[k]; ready = true; subs.forEach(f => f()); OPS.redraw(); }, e => console.warn(e)); },
+  };
+  S._attach(); return S;
+}
+function sections(kind, arg) {
+  return ORDER.map(n => MODS[n]).filter(m => m.sections && m.sections[kind]).map(m => {
+    try { const r = m.sections[kind](arg); return r ? {o: r.order ?? 50, h: `<section data-from="${esc(m.name)}"${r.id ? ` id="${esc(r.id)}"` : ''}>${r.title ? `<h3>${esc(r.title)}</h3>` : ''}${r.html}</section>`} : null; }
+    catch (e) { console.error(m.name, e); return {o: 99, h: `<section><p class="note">${esc(m.name)}: could not draw (${esc(e.message)})</p></section>`}; }
+  }).filter(Boolean).sort((a, b) => a.o - b.o).map(x => x.h).join('');
+}
+function after(kind, arg) { for (const n of ORDER) { const m = MODS[n]; try { m.after && m.after(kind, arg, $('main')); } catch (e) { console.error(n, e); } } }
+
 const st = { owner: '', site: '' };
 try { const s = JSON.parse(localStorage.getItem('preops') || '{}'); Object.assign(st, s); } catch (e) {}
 const save = () => { try { localStorage.setItem('preops', JSON.stringify(st)); } catch (e) {} };
 
-const kindOf = i => i.kind === 'run' ? 'runs' : /no truck|pickup/.test(i.title) ? 'trucks' : 'receipts';
-const KINDS = [['all','All'],['runs','Runs at risk'],['trucks','Trucks'],['receipts','IF / IR']];
+const kindOf = i => i.group || (i.kind === 'run' ? 'runs' : /no truck|pickup/.test(i.title) ? 'trucks' : 'receipts');
+const KINDS = [['all','All'],['runs','Runs at risk'],['trucks','Trucks'],['receipts','IF / IR'],['paperwork','Paperwork'],['other','Other']];
 const toLink = t => `<button class="lk" data-go="to-${esc(slug(t))}">${esc(t)}</button>`;
 const runLink = r => `<button class="lk" data-go="run-${esc(slug(r))}">${esc(r)}</button>`;
 const siteLink = s => `<button class="lk" data-go="site-${esc(slug(s))}">${esc(SITE[s] || s)}</button>`;
@@ -131,19 +184,24 @@ const stTag = s => s ? `<span class="tag ${esc(s)}" title="${esc(D.status[s] || 
 
 function inScope(t) {
   const x = D.tos[t]; if (!x) return !st.owner && !st.site;
-  return (!st.owner || x.owner === st.owner) && (!st.site || (x.sites || []).includes(st.site));
+  return (!st.owner || x.owner === st.owner) && (!st.site || (x.sites || []).includes(st.site)) &&
+    FILTERS.every(f => !st[f.id] || f.test(t, st[f.id]));
+}
+function allQ() {
+  const extra = ORDER.flatMap(n => { try { return MODS[n].queue ? MODS[n].queue() || [] : []; } catch (e) { console.error(n, e); return []; } });
+  return extra.length ? [...D.queue, ...extra].sort((a, b) => b.sev - a.sev) : D.queue;
 }
 function queue() {
-  return D.queue.filter(i => (KIND === 'all' || kindOf(i) === KIND) &&
-    (i.kind === 'run' ? (!st.owner && !st.site) || D.runs.find(r => r.id === i.obj)?.tos.some(inScope) : inScope(i.obj)));
+  return allQ().filter(i => (KIND === 'all' || kindOf(i) === KIND) &&
+    (i.kind === 'run' ? (!st.owner && !st.site) || D.runs.find(r => r.id === i.obj)?.tos.some(inScope) : i.kind === 'to' ? inScope(i.obj) : true));
 }
 function drawQueue() {
-  const all = D.queue.filter(i => i.kind === 'run' ? true : inScope(i.obj));
-  $('qk').innerHTML = KINDS.map(([k, l]) => `<button class="chip" data-k="${k}" aria-pressed="${KIND === k}">${l} ${k === 'all' ? all.length : all.filter(i => kindOf(i) === k).length}</button>`).join('');
+  const all = allQ().filter(i => i.kind === 'run' ? true : i.kind === 'to' ? inScope(i.obj) : true);
+  $('qk').innerHTML = KINDS.filter(([k]) => k === 'all' || all.some(i => kindOf(i) === k)).map(([k, l]) => `<button class="chip" data-k="${k}" aria-pressed="${KIND === k}">${l} ${k === 'all' ? all.length : all.filter(i => kindOf(i) === k).length}</button>`).join('');
   const q = queue();
   $('qs').textContent = `${q.length} item${q.length === 1 ? '' : 's'}, most urgent first` + (st.owner || st.site ? ' · filtered' : '');
   $('ql').innerHTML = q.length ? q.map(i => {
-    const id = (i.kind === 'run' ? 'run-' : 'to-') + slug(i.obj);
+    const id = i.go || (i.kind === 'run' ? 'run-' : 'to-') + slug(i.obj);
     return `<button class="item ${i.sev >= 70 ? 'hi' : i.sev < 55 ? 'lo' : ''}" data-go="${esc(id)}" aria-current="${CUR === id}">
       <b>${esc(i.title)}</b><span class="why">${esc(i.why)}</span><div class="act">${esc(i.act)}</div></button>`;
   }).join('') : '<div class="empty">Nothing needs action in this view.</div>';
@@ -158,13 +216,22 @@ function index() {
   for (const p of D.people) idx['person-' + slug(p.p)] = ['person', p.p];
   const own = new Set(Object.values(D.tos).map(x => x.owner).filter(Boolean));
   for (const p of own) idx['person-' + slug(p)] ??= ['person', p];
+  idx['settings'] = ['settings', null];
+  for (const [type, o] of Object.entries(OBJECTS)) for (const k of (o.keys ? o.keys() : [])) idx[type + '-' + slug(k)] = [type, k];
 }
 function show(id, push = true) {
   CUR = id || null;
   const o = id && idx[id];
   const m = $('main');
-  m.innerHTML = (o ? `<div class="crumb"><button data-go="">← Network</button><span>${esc({to:'Transfer order',run:'Production run',site:'Warehouse',person:'Owner'}[o[0]])}</span></div>` : '')
-    + (!o ? overview() : o[0] === 'to' ? toView(o[1]) : o[0] === 'run' ? runView(o[1]) : o[0] === 'site' ? siteView(o[1]) : personView(o[1]));
+  const kind = o ? o[0] : 'overview', arg = o ? o[1] : null;
+  const LBL = {to:'Transfer order',run:'Production run',site:'Warehouse',person:'Owner',settings:'Rules, audit and backend'};
+  let core;
+  try { core = !o ? overview() : kind === 'to' ? toView(arg) : kind === 'run' ? runView(arg) : kind === 'site' ? siteView(arg) : kind === 'person' ? personView(arg)
+    : kind === 'settings' ? '<h2>Rules, audit and backend</h2><p class="lede">How the app decides, what changed, and the data behind it.</p>' : OBJECTS[kind].render(arg); }
+  catch (e) { console.error(e); core = `<p class="note">Could not draw this view: ${esc(e.message)}</p>`; }
+  m.innerHTML = (o ? `<div class="crumb"><button data-go="">← Network</button><span>${esc(LBL[kind] || (OBJECTS[kind] || {}).label || kind)}</span></div>` : '')
+    + core + sections(kind, arg);
+  after(kind, arg);
   if (push && location.hash.slice(1) !== (id || '')) history.replaceState(null, '', id ? '#' + id : location.pathname + location.search);
   drawQueue();
   m.scrollTop = 0;
@@ -316,11 +383,15 @@ function searchView(s) {
 // ---------- wiring ----------
 document.addEventListener('click', e => {
   const g = e.target.closest('[data-go]'); if (g) { $('search').value = ''; show(g.dataset.go); return; }
-  const k = e.target.closest('[data-k]'); if (k) { KIND = k.dataset.k; drawQueue(); }
+  const k = e.target.closest('[data-k]'); if (k) { KIND = k.dataset.k; drawQueue(); return; }
+  const a = e.target.closest('[data-mod][data-act]'); if (a && MODS[a.dataset.mod]?.on) { try { MODS[a.dataset.mod].on(a.dataset.act, a, e); } catch (err) { console.error(err); } }
 });
 $('home').addEventListener('click', () => { $('search').value = ''; show(null); });
 let tmr; $('search').addEventListener('input', e => { clearTimeout(tmr); tmr = setTimeout(() => { const v = e.target.value.trim(); if (!v) return show(CUR); const exact = idx['to-' + slug(v)]; exact ? show('to-' + slug(v)) : searchView(v); }, 160); });
 for (const [id, key] of [['fOwner', 'owner'], ['fSite', 'site']]) $(id).addEventListener('change', e => { st[key] = e.target.value; save(); show(CUR, false); });
+document.addEventListener('change', e => { const f = e.target.closest('[data-filter]'); if (f) { st[f.dataset.filter] = f.value; save(); show(CUR, false); return; }
+  const a = e.target.closest('[data-mod][data-chg]'); if (a && MODS[a.dataset.mod]?.on) { try { MODS[a.dataset.mod].on(a.dataset.chg, a, e); } catch (err) { console.error(err); } } });
+$('gear').addEventListener('click', () => show('settings'));
 addEventListener('hashchange', () => show(location.hash.slice(1) || null, false));
 addEventListener('claude:export', e => e.detail.setRows('#ql', queue().map(i => ({Item: i.title, Why: i.why, Action: i.act}))));
 
@@ -330,6 +401,14 @@ addEventListener('claude:export', e => e.detail.setRows('#ql', queue().map(i => 
     for (;;) { const {done, value} = await rd.read(); if (done) break; parts.push(value); got += value.length; $('prog').textContent = `Loading data… ${Math.round(got / 1024)} KB`; }
     D = JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()));
   } catch (e) { $('prog').textContent = 'Could not load data.json: ' + e.message; return; }
+  OPS.SITE = SITE;
+  for (const m of D.mods || []) {
+    try { if (m.feed) { const r = await fetch('data/' + m.name + '.json'); if (r.ok) FEEDS[m.name] = await r.json(); else FEEDS[m.name] = null; } } catch (e) { FEEDS[m.name] = null; }
+    await new Promise(res => { const sc = document.createElement('script'); sc.src = 'mods/' + m.name + '.js'; sc.onload = res; sc.onerror = () => { console.error('module failed: ' + m.name); res(); }; document.body.appendChild(sc); });
+  }
+  for (const n of ORDER) { try { MODS[n].init && MODS[n].init(); } catch (e) { console.error(n, e); } }
+  for (const f of FILTERS) { const sel = document.createElement('select'); sel.id = 'f_' + f.id; sel.dataset.filter = f.id; sel.setAttribute('aria-label', f.label);
+    sel.innerHTML = `<option value="">${esc(f.label)}: all</option>` + f.options.map(([v, l]) => `<option value="${esc(v)}"${st[f.id] === v ? ' selected' : ''}>${esc(l)}</option>`).join(''); $('tools').appendChild(sel); }
   index();
   const owners = [...new Set(Object.values(D.tos).map(x => x.owner).filter(Boolean))].sort();
   $('fOwner').innerHTML += owners.map(o => `<option${o === st.owner ? ' selected' : ''}>${esc(o)}</option>`).join('');
@@ -338,6 +417,9 @@ addEventListener('claude:export', e => e.detail.setRows('#ql', queue().map(i => 
   const stale = d => d && d.slice(0, 10) < D.asof;
   $('fresh').innerHTML = `<span>As of <b>${fd(D.asof)}</b></span>` + Object.entries(D.sources).map(([k, v]) => `<span class="${stale(v) ? 'old' : ''}">${esc(k)} <b>${v ? fd(v.slice(0, 10)) : 'missing'}</b></span>`).join('');
   show(location.hash.slice(1) || null, false);
+  // shared state comes later (never in the first run); modules light up when it does
+  (async () => { try { DB = await window.claude?.use?.('db'); USER = await window.claude?.use?.('user'); WHO = USER ? {id: await USER.id()} : null; } catch (e) { DB = null; }
+    for (const k in STORES) STORES[k]._attach(); OPS.redraw(); })();
 })();
 }
 </script>

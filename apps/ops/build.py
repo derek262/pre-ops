@@ -8,7 +8,7 @@ reads a connector itself and never publishes.
 Rules kept from the standing rules: nothing counts as shipped or received unless NetSuite shows it (status or IF/IR);
 a warehouse or Owlery signal without the NetSuite document is a queue item, never coverage.
 """
-import argparse, collections, datetime as dt, html as H, json, os, re, shutil, sys
+import argparse, collections, glob, datetime as dt, html as H, json, os, re, shutil, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
 from shared import pull
@@ -148,12 +148,37 @@ def main(a):
                         'Paperwork': B['EXT'].get('docsAsof'), 'Dock': B['DOCK'].get('asof')},
             'queue': Q, 'runs': runs, 'tos': tos, 'sites': sites, 'people': people}
     os.makedirs(a.out, exist_ok=True)
+    # modules (apps/ops/MODULES.md): feeds/<name>.py builds data/<name>.json and may add queue items; mods/<name>.js draws them
+    import importlib.util
+    ctx = {'date': today, 'T': T, 'B': B, 'html': html, 'imd': a.imd, 'root': ROOT, 'pull': pull, 'tos': tos, 'runs': runs,
+           'sites': sites, 'people': people, 'v2': os.path.join(ROOT, 'dashboards/inventory-movement-v2'), 'out': a.out}
+    for d in ('data', 'mods'):
+        shutil.rmtree(os.path.join(a.out, d), ignore_errors=True); os.makedirs(os.path.join(a.out, d))
+    mods, fails = [], []
+    for js in sorted(glob.glob(os.path.join(ROOT, 'apps/ops/mods/*.js'))):
+        name = os.path.basename(js)[:-3]
+        if a.only and name not in a.only.split(','): continue
+        feed = os.path.join(ROOT, 'apps/ops/feeds', name + '.py'); has = False
+        if os.path.exists(feed):
+            try:
+                spec = importlib.util.spec_from_file_location('feed_' + name, feed); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+                r = m.build(ctx) or {}
+                json.dump(r.get('data'), open(os.path.join(a.out, 'data', name + '.json'), 'w'), separators=(',', ':')); has = True
+                for i in r.get('queue', []):
+                    i.setdefault('kind', 'to'); data['queue'].append(i)
+                data['sources'].update(r.get('sources', {}))
+            except Exception as e:  # one feed failing never blocks the others; named in the report and the guard
+                import traceback; fails.append({'mod': name, 'error': repr(e), 'trace': traceback.format_exc()[-1500:]})
+        shutil.copy(js, os.path.join(a.out, 'mods', name + '.js')); mods.append({'name': name, 'feed': has})
+    data['queue'].sort(key=lambda i: -i['sev'])
+    data['mods'] = mods; data['feed_failures'] = fails
     json.dump(data, open(os.path.join(a.out, 'data.json'), 'w'), separators=(',', ':'))
     shutil.copy(os.path.join(ROOT, 'apps/ops/index.html'), os.path.join(a.out, 'index.html'))
-    print(json.dumps({'tos': len(tos), 'runs': len(runs), 'queue': len(Q), 'sites': len(sites), 'people': len(people),
+    print(json.dumps({'mods': [m['name'] for m in mods], 'feed_failures': [f['mod'] for f in fails], 'tos': len(tos), 'runs': len(runs), 'queue': len(Q), 'sites': len(sites), 'people': len(people),
                       'kinds': collections.Counter(i['title'].split(': ')[-1] if i['kind'] == 'to' else 'run' for i in Q)}))
 
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('--date', required=True); ap.add_argument('--imd', default='out/imd-v1')
-    ap.add_argument('--out', default='out/ops'); main(ap.parse_args())
+    ap.add_argument('--out', default='out/ops'); ap.add_argument('--only', help='comma list of modules to include (agents test their own)')
+    main(ap.parse_args())
