@@ -2,12 +2,14 @@
  "app": "inventory-movement-v1",
  "out": "/home/user/pre-ops/out/imd-v1",
  "passed": true,
- "at": 1797793609.0524287,
+ "at": 1797795231.097572,
  "tail": [
   "guard OK: Logistics tab, plan drop box, Summary tiles, brokers and title all as Derek approved"
  ],
  "files": {
-  "index.html": "c92576fd8e6d01925f5481a42846baac6307fa644fa99330d80a7fae593fd954"
+  "asmbrec_2026-12-20.json": "0f8bfeaf927e0f312bc4155449d7a7199c61779faf61a7b5272ddf073ee76b34",
+  "index.html": "a8c6c03dcf2ce5b980256588581bc729e61a91a453c8fafca4b7733ea9d94f0a",
+  "ship_2026-12-20.json": "92ce8195d8ba7b4e7ee5cf9e7614a31112f7f2091323080e38b8e3f1c328e41e"
  },
  "slug": "54a6e8ec-ac9e-474f-8393-5625537fb384"
 }
