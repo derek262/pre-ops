@@ -1,0 +1,122 @@
+{
+  "keep_tags": true,
+  "runs": {
+    "LT4940 · 11/9": {
+      "memo_re": "TL-LT-4940.*|ASMB 11/9",
+      "coman": "ASMB",
+      "build": "2026-11-09",
+      "dropDead": "2026-11-05"
+    },
+    "LT4940 · 11/16": {
+      "memo_re": "ASMB 11/16 \\| TL-LT-4940",
+      "coman": "ASMB",
+      "build": "2026-11-16",
+      "dropDead": "2026-11-05"
+    },
+    "ONT 11/9": {
+      "memo_re": "ONT 11/9",
+      "coman": "ONT",
+      "build": "2026-11-09"
+    },
+    "LT4620": {
+      "memo_re": "LT4620",
+      "coman": "ASMB",
+      "build": "2026-10-26"
+    },
+    "REUP-OCTREPACK1": {
+      "memo_re": "^REUP-OCTREPACK1",
+      "coman": "BMC"
+    },
+    "REUP-NOVREPACK": {
+      "memo_re": "^REUP-NOVREPACK",
+      "coman": "BMC"
+    },
+    "Tandem 11/23": {
+      "memo_re": "Tandem 11/23 run",
+      "coman": "TANDEM",
+      "build": "2026-11-23"
+    },
+    "ASMB 11/23 + 11/30": {
+      "memo_re": "LT4945|LT4949",
+      "coman": "ASMB",
+      "build": "2026-11-23",
+      "dropDead": "2026-11-17",
+      "week_dd": {
+        "11/23": "2026-11-17",
+        "default": "2026-11-24"
+      }
+    },
+    "LT5135 · 12/7": {
+      "memo_re": "^LT5135",
+      "coman": "ASMB",
+      "build": "2026-12-07",
+      "dropDead": "2026-12-01"
+    },
+    "LT5179 · 12/14": {
+      "memo_re": "^LT5179",
+      "coman": "ASMB",
+      "build": "2026-12-14",
+      "dropDead": "2026-12-08"
+    },
+    "IDM 12/14": {
+      "memo_re": "IDM 12/14",
+      "coman": "IDM",
+      "build": "2026-12-14",
+      "dropDead": "2026-12-11"
+    },
+    "LT5099 · 12/14": {
+      "memo_re": "\\| LT5099$",
+      "coman": "TH",
+      "build": "2026-12-14",
+      "dropDead": "2026-12-07"
+    },
+    "LT5100 · 12/28": {
+      "memo_re": "\\| LT5100$",
+      "coman": "TH",
+      "build": "2026-12-28",
+      "dropDead": "2026-12-14"
+    },
+    "HS 12/7": {
+      "memo_re": "HS-1207",
+      "coman": "HERSHEY",
+      "build": "2026-12-07",
+      "dropDead": "2026-12-07"
+    },
+    "LT5180 · 12/21": {
+      "memo_re": "^LT5180( \\||/LT5136/LT5137 \\|| \\(ASMB 12/21\\))",
+      "coman": "ASMB",
+      "build": "2026-12-21",
+      "dropDead": "2026-12-15"
+    },
+    "LT5136/LT5137 · 12/28": {
+      "memo_re": "^LT5136/LT5137 \\|",
+      "coman": "ASMB",
+      "build": "2026-12-28",
+      "dropDead": "2026-12-22"
+    },
+    "ANJ exit · 12/14": {
+      "memo_re": "^Network move \\| ANJ exit",
+      "coman": "ASMB",
+      "build": "2026-12-14",
+      "dropDead": "2026-12-14"
+    },
+    "Nellson ONT · 12/14": {
+      "memo_re": "^Network move \\| ONT exit",
+      "coman": "ASMB",
+      "build": "2026-12-18",
+      "dropDead": "2026-12-14"
+    },
+    "LT5181 · 1/4": {
+      "memo_re": "^LT5181",
+      "coman": "ASMB",
+      "build": "2027-01-04",
+      "dropDead": "2026-12-21"
+    },
+    "LT5182 · 1/11": {
+      "memo_re": "^LT5182",
+      "coman": "ASMB",
+      "build": "2027-01-11",
+      "dropDead": "2026-12-28"
+    }
+  }
+}

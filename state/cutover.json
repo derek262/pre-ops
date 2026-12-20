@@ -1,0 +1,13 @@
+{
+  "about": "Who runs each task. mode shadow = the Claude Code port builds, guards and records parity but publishes, emails, drafts, posts and writes owned state NOTHING; the claude.ai task stays live. Flip a task to {lane: code, mode: live} only per CUTOVER.md, and turn its claude.ai task off the same day.",
+  "tasks": {
+    "pre-dashboard-daily-refresh-cloud": {"lane": "claude.ai", "mode": "shadow"},
+    "pre-dashboard-not-updated-flag":    {"lane": "claude.ai", "mode": "shadow"},
+    "short-watch-po-followups":          {"lane": "claude.ai", "mode": "shadow"},
+    "pre-run-threads-noon-update":       {"lane": "claude.ai", "mode": "shadow"},
+    "super-highway-board-refresh":       {"lane": "claude.ai", "mode": "shadow"},
+    "super-highway-paperwork-followups": {"lane": "claude.ai", "mode": "shadow"},
+    "warehouse-forecast-email-drafts":   {"lane": "claude.ai", "mode": "shadow"},
+    "netsuite-closeout":                 {"lane": "claude.ai", "mode": "shadow"}
+  }
+}

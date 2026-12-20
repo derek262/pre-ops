@@ -15,7 +15,7 @@ Nothing here guesses content: it only says what is missing and where it lives.
 import json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DOC = re.compile(r'\b((?:claude|context)/[A-Za-z0-9_./-]+\.(?:md|py|json|html|js|css|txt|xlsx))')
+DOC = re.compile(r'(?<![.\w])((?:claude|context)/[A-Za-z0-9_./-]+\.(?:md|py|json|html|js|css|txt|xlsx))')
 SKILL = re.compile(r'(?:^|[\s(`"])/([a-z][a-z0-9-]{2,40})\b|[Ss]kill[s]? `([a-z][a-z0-9-]{2,40})`')
 ART = re.compile(r'claude\.ai/(?:code/)?artifact/([A-Za-z0-9]{20,24})|\b([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\b')
 SECRET = re.compile(r'eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{10,}|sk-[A-Za-z0-9]{20,}|xox[bp]-[A-Za-z0-9-]{10,}')

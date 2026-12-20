@@ -1,2 +1,3 @@
 {"app": "shell", "out": "/home/user/pre-ops/apps/shell", "passed": true, "at": 1797793014.8563194, "tail": ["shell guard OK"], "slug": null}
 {"app": "shell", "out": "/home/user/pre-ops/apps/shell", "passed": true, "at": 1797793020.380343, "tail": ["shell guard OK"], "slug": null}
+{"app": "closeout-tracker", "out": "/home/user/pre-ops/apps/closeout-tracker", "passed": true, "at": 1797793145.5673048, "tail": ["closeout guard OK {'backlog_tos': 32, 'docs': 503, 'docs_IF': 246, 'docs_IR': 257, 'snapshot': 'Dec 14, 2026'}"], "slug": "8d0c6bf6-031a-4cdd-9c5f-bea022e31829"}
