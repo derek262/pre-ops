@@ -1,0 +1,241 @@
+{
+ "rules": "One open thread per site. Follow up only by replying in that thread (replyToMessageId = last_message_id), listing only documents still missing plus any new ones. Never start a second thread for a site with an open thread. Close the thread (open=false) when nothing requested is missing; the next new miss starts a fresh thread.",
+ "sites": {
+  "BMC": {
+   "to": ["GZires@bolkemiller.com", "JFigueroa@bolkemiller.com"],
+   "cc": ["bmcshippingdept@bolkemiller.com", "GCervantes@bolkemiller.com", "logistics@davidprotein.com"],
+   "thread_id": "1a2513ccc881207b",
+   "last_message_id": "1a28b13b81e9cd47",
+   "subject": null,
+   "first_sent": "2026-12-07",
+   "last_touch": "2026-12-18",
+   "touches": 5,
+   "open": true,
+   "note": "2026-12-18 Derek approved send: follow-up (touch 5) for 15 docs. Found in Drive/inbox 12/18 (not re-asked): TO3475/3509/3510/3511/3513 receipts (BMC docNNNN scans), TO3421/TO3512 Geneva PODs, TO1207 signed BOL (Geneva POD MBID-113); TO3428 asked anyway (POD only). 2026-12-15: TO3599 receipt now on file. Third follow-up sent (touch 4) for 19 docs; Steven Herrington (BMC) said 12/11 his team would catch up on paperwork the next day. No more auto follow-ups: needs Derek. 2026-12-16 no email: Jose Figueroa (BMC) replied 12/15 they will work on sending these; all 19 still missing in the 12/14 snapshot.",
+   "requested": [
+    {"to": "TO1208", "doc": "PACKING LIST", "moved": "2026-12-08"},
+    {"to": "TO3428", "doc": "RECEIPT", "moved": "2026-11-25"},
+    {"to": "TO3425", "doc": "RECEIPT", "moved": "2026-11-25"},
+    {"to": "TO3426", "doc": "RECEIPT", "moved": "2026-11-25"},
+    {"to": "TO3422", "doc": "RECEIPT", "moved": "2026-11-24"},
+    {"to": "TO3420", "doc": "RECEIPT", "moved": "2026-11-23"},
+    {"to": "TO3403", "doc": "RECEIPT", "moved": "2026-11-23"},
+    {"to": "TO3366", "doc": "RECEIPT", "moved": "2026-11-23"},
+    {"to": "TO3419", "doc": "RECEIPT", "moved": "2026-11-23"},
+    {"to": "TO3372", "doc": "RECEIPT", "moved": "2026-11-23"},
+    {"to": "TO3371", "doc": "RECEIPT", "moved": "2026-11-20"},
+    {"to": "TO3365", "doc": "RECEIPT", "moved": "2026-11-20"},
+    {"to": "TO3370", "doc": "RECEIPT", "moved": "2026-11-20"},
+    {"to": "TO3368", "doc": "RECEIPT", "moved": "2026-11-20"},
+    {"to": "TO3364", "doc": "RECEIPT", "moved": "2026-11-20"}
+   ]
+  },
+  "ASMB": {
+   "to": ["rrosas@assemblers.com", "cclara@assemblers.com"],
+   "cc": ["mccooklog@assemblers.com", "kareng@assemblers.com", "logistics@davidprotein.com"],
+   "thread_id": "1a2513cd849fdc32",
+   "last_message_id": "1a26176afb03472d",
+   "subject": null,
+   "first_sent": "2026-12-07",
+   "last_touch": "2026-12-10",
+   "touches": 2,
+   "open": true,
+   "note": "2026-12-10 follow-up asked only for TO3514 and TO5190 packing lists. TO5149 (ASMB attached the receipt 12/7) and TO8217 (cancelled, went to Summit) were left out of the email pending Derek: dashboard still shows both receipts missing, so fix the dashboard/TO rather than re-asking ASMB. 2026-12-11: TO5190 now on file; TO3514 still missing. 2026-12-14 no email: Jessica (ASMB) said 12/10 TO3514 has not shipped, scheduled to ship 12/15, so the dashboard's 12/8 ship date is wrong. All three remaining ASMB items (TO3514, TO5149, TO8217) are dashboard/TO fixes for Derek, not asks for ASMB. 2026-12-15 no email again for the same reason (TO5190 dropped from missing). 2026-12-16 no email, same reason (TO3514 was due to ship 12/15; dashboard date still 12/8).",
+   "requested": [
+    {"to": "TO3514", "doc": "PACKING LIST", "moved": "2026-12-08"},
+    {"to": "TO5149", "doc": "RECEIPT", "moved": "2026-11-25"},
+    {"to": "TO8217", "doc": "RECEIPT", "moved": "2026-11-19"}
+   ]
+  },
+  "SUMMIT": {
+   "to": ["cservice@summitcold.com", "janice@summitcold.com"],
+   "cc": ["logistics@davidprotein.com"],
+   "thread_id": "1a26176c83cef76f",
+   "last_message_id": "1a276103d0f7134b",
+   "subject": "DP DOCS | ACTION NEEDED | SUMMIT | 1 document",
+   "first_sent": "2026-12-10",
+   "last_touch": "2026-12-14",
+   "touches": 2,
+   "open": true,
+   "open": false,
+   "note": "2026-12-18 closed: TO5186 receipt (RC-000097405 / 1063_001) found; all Summit receipts TO3519-3523, TO3583, TO3642, TO3652 found in Drive as e-Vista 'Attached Image' RC scans, unmatched to TO in the freight index. 2026-12-11: TO8219 receipt now on file. 2026-12-14 follow-up sent asking for TO5186 receipt (arrived 12/10). Summit cservice replied 12/14 4:16 PM CT with RC-000097405 attached (likely the TO5186 receipt); the shw.json snapshot (12/14 morning) predates it, so 2026-12-16 no follow-up. Close once the refresh shows it on file.",
+   "requested": [
+    {"to": "TO5186", "doc": "RECEIPT", "moved": "2026-12-10"}
+   ]
+  },
+  "LONGGROVE": {
+   "to": ["steve@longgrove.com"],
+   "cc": ["logistics@davidprotein.com"],
+   "thread_id": "1a2513d0ea8062e1",
+   "last_message_id": "1a28b13e7c6184a4",
+   "subject": null,
+   "first_sent": "2026-12-07",
+   "last_touch": "2026-12-18",
+   "touches": 5,
+   "open": true,
+   "note": "2026-12-18 Derek approved send: follow-up (touch 5) for 4 docs. TO3540/TO5241 signed BOLs found (Geneva PODs MBID-114/78). TO5175 dropped: load rejected, NS pending fulfillment. 2026-12-15 third follow-up sent (touch 4) for all 7 docs; no reply from Steve since 12/7.",
+   "requested": [
+    {"to": "TO5177", "doc": "RECEIPT", "moved": "2026-12-14"},
+    {"to": "TO5176", "doc": "RECEIPT", "moved": "2026-12-09"},
+    {"to": "TO5242", "doc": "PACKING LIST", "moved": "2026-12-03"},
+    {"to": "TO3460", "doc": "RECEIPT", "moved": "2026-11-25"}
+   ]
+  },
+  "BARCHEMY": {
+   "to": ["brittany@barchemyllc.com"],
+   "cc": ["logistics@davidprotein.com"],
+   "thread_id": "1a2513d1c7d725ea",
+   "last_message_id": "1a276105bde4c9cd",
+   "subject": null,
+   "first_sent": "2026-12-07",
+   "last_touch": "2026-12-14",
+   "touches": 3,
+   "open": false,
+   "note": "2026-12-18 closed: TO5186/5187/3409/3410/3642/3652 packing lists all found in Drive (Barchemy 'BOL PO LTxxxx' files, unmatched to TO in the freight index). 2026-12-10 Brittany sent TO3408/TO8219 (both now on file); Derek replied 12/11 asking her to cc Logistics. 2026-12-14 follow-up sent for TO5186 and TO5187 packing lists. Brittany replied 12/14 2:07 PM CT that she added Logistics to the email chains with the attachments; the shw.json snapshot predates it, so 2026-12-16 no follow-up. Close once the refresh shows them on file.",
+   "requested": [
+    {"to": "TO5186", "doc": "PACKING LIST", "moved": "2026-12-09"},
+    {"to": "TO5187", "doc": "PACKING LIST", "moved": "2026-12-08"}
+   ]
+  },
+  "NELLSON-ONT": {
+   "to": ["ontwarehouse@nellsonllc.com", "Norma.Gutierrez@nellsonllc.com", "Fatima.Aguilera@nellsonllc.com"],
+   "cc": ["logistics@davidprotein.com"],
+   "thread_id": "1a28b1434135b1f0",
+   "last_message_id": "1a28b1434135b1f0",
+   "subject": "DP DOCS | ACTION NEEDED | NELLSON-ONT | 4 documents",
+   "first_sent": "2026-12-18",
+   "last_touch": "2026-12-18",
+   "touches": 1,
+   "open": true,
+   "note": "Previous thread 1a2513d032c3e911 (12/7, TO8165-8167) closed. New thread 12/18, Derek approved.",
+   "requested": [
+    {"to": "TO3611", "doc": "PACKING LIST", "moved": "2026-12-16"},
+    {"to": "TO3612", "doc": "PACKING LIST", "moved": "2026-12-16"},
+    {"to": "TO3626", "doc": "PACKING LIST", "moved": "2026-12-16"},
+    {"to": "TO3595", "doc": "PACKING LIST", "moved": "2026-12-11"}
+   ]
+  },
+  "IDAHOMILK": {
+   "to": ["jtowne@idahomilk.us"],
+   "cc": ["logistics@davidprotein.com"],
+   "thread_id": "1a26176df9526728",
+   "last_message_id": "1a265b7df2e0b454",
+   "subject": "DP DOCS | ACTION NEEDED | IDAHOMILK | 3 documents",
+   "first_sent": "2026-12-10",
+   "last_touch": "2026-12-10",
+   "touches": 1,
+   "open": false,
+   "note": "2026-12-11 closed: all three receipts on file.",
+   "requested": [
+    {"to": "TO5256", "doc": "RECEIPT", "moved": "2026-12-08"},
+    {"to": "TO5257", "doc": "RECEIPT", "moved": "2026-12-08"},
+    {"to": "TO5258", "doc": "RECEIPT", "moved": "2026-12-08"}
+   ]
+  },
+  "NELLSON-ANJ": {
+   "to": ["shippinganj@nellsonllc.com", "ANJ.Packaging@nellsonllc.com", "Helene.Gilbert@nellsonllc.com"],
+   "cc": ["logistics@davidprotein.com"],
+   "thread_id": "1a24383863b98086",
+   "last_message_id": "1a25115dfe1ea27e",
+   "subject": null,
+   "first_sent": "2026-12-07",
+   "last_touch": "2026-12-07",
+   "touches": 1,
+   "open": false,
+   "requested": [
+    {"to": "TO8078", "doc": "PACKING LIST", "moved": "2026-11-09"}
+   ]
+  },
+  "TANDEM": {
+   "to": ["shelley.supinsky@tandemfoods.com", "Receiving@tandemfoods.com"],
+   "cc": ["mike.misleany@tandemfoods.com", "logistics@davidprotein.com"],
+   "thread_id": "1a252c091d985dbf",
+   "last_message_id": "1a261769084f587a",
+   "first_sent": "2026-12-07",
+   "last_touch": "2026-12-10",
+   "touches": 2,
+   "open": false,
+   "note": "2026-12-08 Shelley: TO8200 receipt was sent 11/24 together with TO8201 (now on file). 2026-12-11 closed: TO5193 packing list on file.",
+   "requested": [
+    {"to": "TO5193", "doc": "PACKING LIST", "moved": "2026-12-02"}
+   ],
+   "subject": "DP DOCS | ACTION NEEDED | TANDEM | 1 document"
+  },
+  "UNIS": {
+   "to": ["matthew.david@unisco.com", "davidprotein.joliet@unisco.com"],
+   "cc": ["logistics@davidprotein.com"],
+   "thread_id": "1a25dcd115917ced",
+   "last_message_id": "1a2669d10b3a3fc5",
+   "subject": "DP DOCS | ACTION NEEDED | UNIS | 6 documents",
+   "first_sent": "2026-12-09",
+   "last_touch": "2026-12-11",
+   "touches": 2,
+   "open": false,
+   "note": "2026-12-14 closed: nothing requested still missing (Matthew replied 12/11).",
+   "requested": [
+    {"to": "TO5306", "doc": "PACKING LIST", "moved": "2026-12-09"},
+    {"to": "TO5176", "doc": "PACKING LIST", "moved": "2026-12-09"},
+    {"to": "TO5305", "doc": "PACKING LIST", "moved": "2026-12-07"},
+    {"to": "TO5301", "doc": "PACKING LIST", "moved": "2026-12-07"}
+   ]
+  },
+  "DSW": {
+   "to": ["Green.Orders@dswdist.com", "appts@dswdist.com"],
+   "cc": ["logistics@davidprotein.com"],
+   "thread_id": "1a28b141be39076b", "last_message_id": "1a28b141be39076b", "first_sent": "2026-12-18", "last_touch": "2026-12-18",
+   "subject": "DP DOCS | ACTION NEEDED | DSW | 3 documents",
+   "touches": 1, "open": true,
+   "note": "2026-12-18 first send, Derek approved.",
+   "requested": [
+    {"to": "TO3611", "doc": "RECEIPT", "moved": "2026-12-16"},
+    {"to": "TO3612", "doc": "RECEIPT", "moved": "2026-12-16"},
+    {"to": "TO3626", "doc": "RECEIPT", "moved": "2026-12-16"}
+   ]
+  },
+  "ENVISION": {
+   "to": ["elpaso.shipping@envisioncold.com", "brenda.acosta@envisioncold.com"],
+   "cc": ["logistics@davidprotein.com"],
+   "thread_id": "1a2669d411840f03",
+   "last_message_id": "1a2669d411840f03",
+   "subject": "DP DOCS | ACTION NEEDED | ENVISION | 1 document",
+   "first_sent": "2026-12-11",
+   "last_touch": "2026-12-11",
+   "touches": 1,
+   "open": false,
+   "note": "2026-12-14 closed: TO3539 receipt no longer missing (Brenda replied 12/11).",
+   "requested": [
+    {"to": "TO3539", "doc": "RECEIPT", "moved": "2026-12-09"}
+   ]
+  },
+  "BRIDGETOWN": {
+   "to": ["purchasing@bridgetownnaturalfoods.com"],
+   "cc": ["logistics@davidprotein.com"],
+   "thread_id": "1a252e4731d75311",
+   "last_message_id": "1a28b13fc9fa10af",
+   "first_sent": "2026-12-07",
+   "last_touch": "2026-12-18",
+   "touches": 5,
+   "open": true,
+   "note": "2026-12-18 Derek approved send: follow-up (touch 5), same 3 receipts. 2026-12-11 Raj Kumar (Bridgetown buyer, writes from purchasing@btnf.com) looped in CustomerEngagement@btnf.com to help. 2026-12-15 third follow-up sent (touch 4) to the outreach.json contact only. Derek: consider switching contacts to the btnf.com addresses. No more auto follow-ups. 2026-12-16 no reply since 12/11.",
+   "requested": [
+    {"to": "TO3459", "doc": "RECEIPT", "moved": "2026-11-23"},
+    {"to": "TO3318", "doc": "RECEIPT", "moved": "2026-11-19"},
+    {"to": "TO3319", "doc": "RECEIPT", "moved": "2026-11-19"}
+   ],
+   "subject": "DP DOCS | ACTION NEEDED | BRIDGETOWN | 3 documents"
+  },
+  "SANY": {
+   "to": [],
+   "cc": ["logistics@davidprotein.com"],
+   "thread_id": null, "last_message_id": null, "first_sent": null, "last_touch": null,
+   "touches": 0, "open": false, "requested": [],
+   "note": "2026-12-18: TO3345 receipt found (SANY_Inbound_Receipt_TO3345.xlsx, filed as 'Document'). Earlier: no contact; TO3341 receipt (11/17) past due."
+  },
+  "MTB": {
+   "to": [],
+   "cc": ["logistics@davidprotein.com"],
+   "thread_id": null, "last_message_id": null, "first_sent": null, "last_touch": null,
+   "touches": 0, "open": false, "requested": []
+  }
+ }
+}

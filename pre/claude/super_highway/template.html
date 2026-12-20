@@ -1,0 +1,399 @@
+<meta charset="utf-8">
+<title>TO Paperwork Board</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Same system as the Production Readiness Dashboard: navy for identity, status colors only for state, NA never a stand-in number. */
+:root{--bg:#ffffff;--panel:#f4f6f9;--ink:#0a1c2b;--mute:#52667d;--rule:#dde3ea;--royal:#0d2c71;--sky:#48a8ee;--tint:#e8f1fb;--good:#0b7a53;--watch:#c9740a;--bad:#c8102e;--idle:#9aa9b8;--ui:"Helvetica Neue",Helvetica,Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1c2b;--panel:#10283b;--ink:#eef3f8;--mute:#9fb3c4;--rule:#1e4560;--royal:#7fb2f0;--sky:#48a8ee;--tint:#12335a;--good:#3cc48a;--watch:#f2a04a;--bad:#ff6b7d;--idle:#6f8499;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a1c2b;--panel:#10283b;--ink:#eef3f8;--mute:#9fb3c4;--rule:#1e4560;--royal:#7fb2f0;--sky:#48a8ee;--tint:#12335a;--good:#3cc48a;--watch:#f2a04a;--bad:#ff6b7d;--idle:#6f8499;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 var(--ui);font-variant-numeric:tabular-nums}
+.wrap{max-width:1180px;margin:0 auto;padding-block:0 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:22px;font-weight:600;margin:0;letter-spacing:-.01em}
+h2{font-size:17px;font-weight:600;margin:30px 0 4px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+h2 .no{font-size:12px;font-weight:600;color:var(--bg);background:var(--royal);border-radius:1000px;padding:1px 8px}
+p{margin:6px 0}.sub{color:var(--mute);font-size:13px}
+a{color:var(--royal)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:12px 0 10px;border-bottom:1px solid var(--rule);display:flex;gap:16px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button,select{font:13px var(--ui);color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:4px;padding:6px 10px;cursor:pointer}
+button:hover,select:hover{border-color:var(--royal)}
+button:focus-visible,select:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button.on{background:var(--royal);color:var(--bg);border-color:var(--royal)}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--rule);margin:14px 0 0;overflow-x:auto;white-space:nowrap}
+.tab{border:0;border-radius:0;border-bottom:2px solid transparent;background:none;padding:10px 14px;color:var(--mute)}
+.tab.on{color:var(--ink);border-bottom-color:var(--royal);font-weight:600;background:none}
+.tab .n{margin-left:6px;font-size:12px;background:var(--panel);border-radius:1000px;padding:0 7px}
+.hero{margin-top:18px;border:1px solid var(--rule);border-left:6px solid var(--s,var(--good));border-radius:6px;padding:14px 18px}
+.hero b{font-size:18px}.hero .sub{margin-top:2px}
+.hls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+@media(max-width:900px){.hls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.hls{grid-template-columns:1fr}}
+.hl{border:1px solid var(--rule);border-radius:6px;padding:12px 14px;cursor:pointer;text-align:left;background:var(--bg)}
+.hl:hover{border-color:var(--royal);background:var(--panel)}
+.hl .row{display:flex;justify-content:space-between;color:var(--mute);font-size:13px}
+.hl .val{font-size:32px;font-weight:600;line-height:1.1;margin:6px 0 2px}
+.hl .sup{color:var(--mute);font-size:12px}
+.st{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:600;white-space:nowrap}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;background:var(--idle)}
+.st.good{color:var(--good)}.st.good .dot{background:var(--good)}.st.watch{color:var(--watch)}.st.watch .dot{background:var(--watch)}.st.bad{color:var(--bad)}.st.bad .dot{background:var(--bad)}.st.sky{color:var(--royal)}.st.sky .dot{background:var(--sky)}.st.idle{color:var(--mute)}
+.scroll{overflow-x:auto;margin-top:8px}
+table{border-collapse:collapse;width:100%}
+th{font-size:12px;font-weight:600;color:var(--mute);text-align:left;padding:8px 9px;border-bottom:1px solid var(--ink);white-space:nowrap}
+td{padding:8px 9px;border-bottom:1px solid var(--rule);vertical-align:top}
+td.nw{white-space:nowrap}.num{text-align:right}
+.chip{display:inline-block;font-size:11px;font-weight:600;border:1px solid var(--rule);border-radius:3px;padding:0 6px;margin:0 4px 3px 0;white-space:nowrap}
+.chip.y{border-color:var(--good);color:var(--good)}.chip.n{color:var(--mute)}.chip.na{color:var(--mute);border-style:dashed}.chip.w{border-color:var(--watch);color:var(--watch)}
+.mute{color:var(--mute)}.small{font-size:12px}
+.na{color:var(--mute);font-weight:600;border-bottom:1px dotted var(--mute);cursor:help}
+.note{background:var(--panel);border-left:3px solid var(--royal);padding:10px 14px;margin:12px 0}
+.empty{padding:16px;color:var(--mute);border:1px dashed var(--rule);border-radius:4px;margin-top:8px}
+.grp{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:600;padding-top:16px}
+.bars{display:grid;gap:4px;margin-top:8px}.bars .b{display:grid;grid-template-columns:96px 1fr 96px;gap:8px;align-items:center;font-size:12px}
+.bars .trk{height:10px;background:var(--panel);border:1px solid var(--rule);border-radius:3px;overflow:hidden}.bars .fl{height:100%;background:var(--royal)}
+pre.rep{white-space:pre-wrap;background:var(--panel);border:1px solid var(--rule);border-radius:4px;padding:12px 14px;font:12px/1.55 ui-monospace,Menlo,Consolas,monospace;margin:6px 0}
+.email{border:1px solid var(--rule);border-radius:6px;padding:10px 14px;margin:8px 0}
+.email .h{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
+ul.rules{padding-left:18px}ul.rules li{margin:4px 0}
+@media(max-width:640px){td,th{padding:6px}}
+.board>tbody>tr>td{min-width:0}.board>tbody>tr>td:nth-child(4),.board>tbody>tr>td:nth-child(5){min-width:220px}
+.recon{width:auto;min-width:640px}.recon td,.recon th{min-width:0}
+.dl{margin:0 0 6px}.dl a{word-break:break-word}.pdf{display:inline-block;font-size:10px;font-weight:700;color:var(--bg);background:var(--royal);border-radius:3px;padding:0 4px;margin-right:6px;vertical-align:1px}
+.miss{color:var(--bad);font-weight:600;font-size:13px}
+.btnlink{display:inline-block;font-size:11px;font-weight:600;color:var(--bg);background:var(--royal);border-radius:3px;padding:1px 8px;text-decoration:none;white-space:nowrap}
+table.dense{font-size:12.5px}table.dense th{padding:5px 8px;font-size:11px}table.dense td{padding:4px 8px;vertical-align:middle}table.dense tbody tr[data-loc]{cursor:pointer}table.dense tbody tr[data-loc]:hover{background:var(--panel)}table.dense tr.tot td{font-weight:600;background:var(--panel)}
+.tolink{border:0;background:none;padding:6px 0;font-weight:700;color:var(--royal);cursor:pointer;min-height:36px}
+.recon td.ns,.recon th.ns{background:var(--tint)}
+.pv{width:96px;font:13px var(--ui);color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:4px;padding:5px 7px}
+.ck{display:inline-block;font-size:10px;font-weight:700;border-radius:3px;padding:0 5px;margin-left:6px;vertical-align:1px;border:1px solid currentColor;cursor:help}.ck.PASS{color:var(--good)}.ck.REVIEW{color:var(--watch)}.ck.BAD{color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.v{font-weight:600}.v.good{color:var(--good)}.v.watch{color:var(--watch)}.v.bad{color:var(--bad)}.lk{font-weight:600;font-size:12px}.btnlink:hover{opacity:.9}
+</style>
+<div class="wrap">
+<div class="top"><div><h1>Super Highway: TO Paperwork</h1><div class="sub" id="sub"></div></div>
+<div class="bar"><label class="small mute"><input type="checkbox" id="fg"> Show RoadTex lanes</label><button id="th">Light / dark</button></div></div>
+<div class="hls" id="tiles"></div>
+<div class="tabs" id="tabs"></div>
+<div class="bar" style="margin-top:14px"><input id="q" type="search" placeholder="Search TO, site, document" autocomplete="off" style="flex:1;min-width:240px;padding:8px 10px;border:1px solid var(--line,#ccc);border-radius:8px;background:var(--card,transparent);color:inherit;font:inherit"></div>
+<div class="bar" id="filters" style="margin-top:10px"></div>
+<div id="view"></div>
+</div>
+<script>
+let D = /*DATA*/null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const NA = why => `<span class="na" title="${esc(why)}">NA</span>`;
+const md = s => { if(!s) return ''; const p=String(s).slice(0,10).split('-'); return p.length===3? `${+p[1]}/${+p[2]}` : s; };
+function fetchData(){ if(D){render();return;} $('#view').innerHTML='<div class="empty">Loading...</div>'; fetch('shw.json').then(r=>r.json()).then(j=>{D=j;render();}).catch(e=>{console.error('load failed',e);$('#view').innerHTML='<div class="empty">Could not load the data. Refresh to try again.</div>';}); }
+
+let q='', tab='missing', fg=false, fLoc='all', fSlot='all', fAge='all', fSet='open', fWin='30';
+const OPEN=new Set(), EDITS={};   // expanded TO rows; push values typed by the viewer
+try { tab = localStorage.getItem('shw.tab3') || 'missing'; } catch(e) {}
+if (!['missing','onfile','complete','src'].includes(tab)) tab='missing';
+const SLOTS = ['Packing list','Receipt'];   // required; BOL is shown but not counted
+// search bar: every word must appear somewhere on the TO (TO #, origin, destination, document names, sources, dates)
+const hay = t => (t._h ??= [t.to,t.origin,t.dest,t.origin+' to '+t.dest,t.delivered,...t.slots.flatMap(x=>[x.slot,x.loc,x.doc&&x.doc.name,x.doc&&x.doc.src,x.doc&&x.doc.date])].filter(Boolean).join(' ').toLowerCase());
+const qOk = h => !q || q.toLowerCase().split(/\s+/).filter(Boolean).every(w => h.includes(w));
+const sets = () => (D.docsets||[]).filter(t => (fg || t.scope) && qOk(hay(t)));
+const inWin = x => !x.due || (Date.parse(D.asof)-Date.parse(x.due))/864e5 <= +fWin;
+const slotsOf = t => t.slots.filter(x => x.required && inWin(x));
+const bolOf = t => t.slots.find(x => x.slot==='BOL');
+const where = d => d.wms ? 'WMS export' : d.folder ? 'TO folder' : d.drive ? 'Drive' : d.wise ? 'WISE' : d.evista ? 'e-Vista' : /mail\.google/.test(d.url||'') ? 'Email' : 'Report';
+const pct = (a,b) => b ? Math.round(100*a/b)+'%' : NA('Nothing due in this window');
+const med = a => { if(!a.length) return null; const s=[...a].sort((x,y)=>x-y); return s[Math.floor((s.length-1)/2)]; };
+const ageBucket = x => x.have ? (x.lag==null ? 'nodate' : x.lag===0 ? 'same' : x.lag<=2 ? 'l12' : 'l3') : ((x.open??0)<1 ? 'm01' : x.open<=5 ? 'm25' : 'm5');
+const AGE = {all:'Any timing', same:'On file, same day', l12:'On file, 1 to 2 bd late', l3:'On file, 3+ bd late', m01:'Not due yet (under 24 business hours)', m25:'Missing, 1 to 5 bd', m5:'Missing, over 5 bd'};
+const smatch = x => (fLoc==='all'||x.loc===fLoc) && (fSlot==='all'||x.slot===fSlot) && (fAge==='all'||ageBucket(x)===fAge) && inWin(x);
+const folders = () => Object.entries(D.folders||{}).map(([k,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(k)}</a>`).join(' · ');
+
+const portal = x => x.have && x.doc && (x.doc.wise || x.doc.evista) && !x.doc.drive;
+const cls = x => !x.have ? ((x.open||0)<1 ? 'notdue' : 'missing')   // SLA: 24 business hours (team 12/18)
+  : (portal(x)||x.lag==null) ? 'nodate' : x.lag<=1 ? 'ontime' : 'late';
+const bd = v => v==null ? 'NA' : v===0 ? 'Same day' : v+' bd';
+
+// Derek 12/7: one button per site opens a Gmail draft asking for that site's missing documents. Never names another partner, no sending instructions.
+const codeOf = loc => (D.siteCodes||{})[loc] || loc.toUpperCase().replace(/[^A-Z]/g,'');
+const siteOR = loc => ((D.outreach||{}).sites||{})[codeOf(loc)] || null;
+const ALWAYS_CC = ['logistics@davidprotein.com'];
+function draftUrl(loc){
+  const M = allSlots().filter(x=>x.loc===loc && !x.have && cls(x)==='missing').sort((a,b)=>(b.open||0)-(a.open||0));
+  if(!M.length) return null;
+  const o = siteOR(loc) || {}; const c = {code:codeOf(loc), to:o.to||[], cc:(o.cc||[]).filter(x=>!ALWAYS_CC.includes(x))};
+  const pl=M.filter(x=>x.slot==='Packing list').length, rc=M.length-pl;
+  const what=[pl?`${pl} packing list${pl>1?'s':''}`:'', rc?`${rc} receipt sheet${rc>1?'s':''}`:''].filter(Boolean).join(' and ');
+  const lines=M.map(x=>`${x.t.to}: ${x.slot==='Packing list'?'packing list or signed BOL, truck left your site':'signed receipt sheet, truck arrived at your site'} ${md(x.due)}`).join('\n');
+  const body=`Hi team,\n\nWe are missing ${what} from your site:\n\n${lines}\n\nCould you send those over when you get a chance?\n\nThank you,`;
+  const q=new URLSearchParams({view:'cm',fs:'1',to:c.to.join(','),cc:c.cc.concat(ALWAYS_CC).join(','),su:`DP DOCS | ACTION NEEDED | ${c.code} | ${M.length} document${M.length>1?'s':''}`,body});
+  return 'https://mail.google.com/mail/?'+[...q].map(([k,v])=>k+'='+encodeURIComponent(v)).join('&');
+}
+const reqBtn = loc => { const o=siteOR(loc);
+  if (o && o.open && o.thread_id) return `<a class="lk" href="https://mail.google.com/mail/#all/${esc(o.thread_id)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Thread</a> <span class="mute">${md(o.first_sent)}${o.touches>1?` · ${o.touches-1} f/u`:''}</span>`;
+  const u=draftUrl(loc); return u?`<a class="btnlink" href="${esc(u)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Draft</a>${o&&o.to&&o.to.length?'':' <span class="mute">no contact</span>'}`:'<span class="mute">·</span>'; };
+function allSlots(){ return sets().flatMap(t => slotsOf(t).map(x => ({...x, t}))); }
+
+function renderTop(){
+  // tiles follow the location / document filters, so every toggle moves the headline numbers too
+  const fx = x => (fLoc==='all'||x.loc===fLoc) && (fSlot==='all'||x.slot===fSlot);
+  const S = allSlots().filter(fx), have = S.filter(x=>x.have), miss = S.filter(x=>!x.have);
+  const T = sets().filter(t=>slotsOf(t).some(fx)), done = T.filter(t=>slotsOf(t).filter(fx).every(x=>x.have));
+  const lags = have.map(x=>x.lag).filter(v=>v!=null), late = miss.filter(x=>(x.open||0)>=1);
+  $('#sub').innerHTML = `As of ${esc(D.asof)} · last ${D.windowDays||30} days · ${folders()}`;
+  const card=(k,v,s,go)=>`<button class="hl" data-go="${go}"><div class="row"><span>${k}</span></div><div class="val">${v}</div><div class="sup">${s}</div></button>`;
+  const on=S.filter(x=>cls(x)==='ontime').length, timed=S.filter(x=>['ontime','late','missing'].includes(cls(x))).length, pd=S.filter(x=>cls(x)==='missing');
+  $('#tiles').innerHTML = card('Completeness'+(fLoc!=='all'?' · '+esc(fLoc):''), S.length?Math.round(100*have.length/S.length)+'%':'NA', `${have.length} of ${S.length} documents on file`,'complete')
+    + card('On time', timed?Math.round(100*on/timed)+'%':'NA', `${on} of ${timed} received within 24 business hours of the truck moving (SLA)`,'complete')
+    + card('Missing, past due', pd.length, pd.length?`oldest ${Math.max(...pd.map(x=>x.open||0))} business days`:'none','missing')
+    + card('Complete TO sets', pct(done.length,T.length), `${done.length} of ${T.length} delivered TOs with both documents`,'onfile');
+  const tabs=[['missing','Missing: action board',miss.length],['onfile','Documents by TO',sets().filter(t=>slotsOf(t).some(fx)&&!archived(t)).length],['complete','Completeness and timing',''],['src','Sources and rules','']];
+  $('#tabs').innerHTML = tabs.map(([k,l,n])=>`<button class="tab ${tab===k?'on':''}" data-t="${k}">${l}${n!==''?`<span class="n">${n}</span>`:''}</button>`).join('');
+}
+function save(){ try{localStorage.setItem('shw.tab3',tab)}catch(e){} }
+
+function filters(){
+  if(tab==='src'){ $('#filters').innerHTML=''; return; }
+  const locs=[...new Set(allSlots().map(x=>x.loc))].sort();
+  const opt=(v,l,cur)=>`<option value="${esc(v)}" ${cur===v?'selected':''}>${esc(l)}</option>`;
+  $('#filters').innerHTML = `<select id="fWin">${opt('7','Delivered in the last 7 days',fWin)}${opt('30','Last 30 days',fWin)}</select>
+   <select id="fLoc">${opt('all','All locations',fLoc)}${locs.map(l=>opt(l,l,fLoc)).join('')}</select>
+   <select id="fSlot">${opt('all','Shipping and receiving records',fSlot)}${opt('Packing list','Shipping record only',fSlot)}${opt('Receipt','Receiving record only',fSlot)}</select>
+   ${tab==='onfile'?`<select id="fSet">${opt('open','All open shipments (not archived)',fSet)}${opt('ready','Ready for approval',fSet)}${opt('flagged','Needs a closer look first (quantities, documents)',fSet)}${opt('pending','Open, pending delivery (no IF/IR due yet)',fSet)}${opt('incomplete','Documents missing',fSet)}${opt('archived','Archived',fSet)}${opt('all','Everything',fSet)}</select>`:''}
+   <select id="fAge">${Object.entries(AGE).filter(([k])=>tab!=='missing'||k==='all'||k[0]==='m').map(([k,l])=>opt(k,l,fAge)).join('')}</select>`;
+}
+
+// Document check (OCR vs NetSuite): PASS / REVIEW / BAD per filed document, reason on hover
+const CKL = {PASS:'Checked', REVIEW:'Review', BAD:'Bad document'};
+const ckBadge = d => d && d.check ? `<span class="ck ${esc(d.check.v)}" title="${esc(d.check.why)}">${CKL[d.check.v]||esc(d.check.v)}</span>` : '';
+function docLink(x){
+  const d=x.doc, u=d.drive||d.url, w=where(d);
+  return `<div class="dl"><span class="pdf" title="Where it is">${w}</span><a href="${esc(u)}" target="_blank" rel="noopener">${esc(d.name)}</a>${ckBadge(d)}<div class="small mute">${esc(d.src||'')}${x.lag==null?'':x.lag===0?' · same day as delivery':` · ${x.lag} bd after delivery`}${d.folder?` · <a href="${esc(d.folder)}" target="_blank" rel="noopener">open TO folder</a>`:''}</div></div>`;
+}
+function missCell(x){
+  return `<div><span class="miss">Missing</span><div class="small mute">${x.open==null?'No delivery date':`${x.open} bd since truck ${x.event==='departed'?'left':'arrived'} ${md(x.due)} (${esc((x.dueSrc||'').toLowerCase())})`}</div><div class="small">Expected from <b>${esc(x.loc)}</b></div></div>`;
+}
+function cell(t, slot){
+  const x = slotsOf(t).find(s=>s.slot===slot);
+  if(!x) return `<span class="mute small">${slot==='Packing list'?'Not tracked for this origin':'Not due'}</span>`;
+  const dim = smatch(x) ? '' : ' style="opacity:.45"';
+  return `<div${dim}>${x.have?docLink(x):missCell(x)}</div>`;
+}
+const lane = t => `${esc(t.origin)} → ${esc(t.dest)}`;
+
+function viewMissing(){
+  const M = allSlots().filter(x=>!x.have && smatch(x));
+  if(!M.length) return `<div class="empty">Nothing missing for these filters.</div>`;
+  const byLoc = {}; M.forEach(x=>(byLoc[x.loc]=byLoc[x.loc]||[]).push(x));
+  const order = Object.keys(byLoc).sort((a,b)=>byLoc[b].length-byLoc[a].length);
+  return `<div class="scroll"><table><thead><tr><th>TO</th><th>Lane</th><th>Missing</th><th class="num">Bd since truck moved</th><th>Delivered</th><th>Already on file for this TO</th><th>Request</th></tr></thead><tbody>${
+  order.map(l=>{
+    const g={}; byLoc[l].forEach(x=>{(g[x.t.to]=g[x.t.to]||{t:x.t,xs:[]}).xs.push(x);});   // one row per TO per location
+    const G=Object.values(g).sort((a,b)=>Math.max(...b.xs.map(x=>x.open||0))-Math.max(...a.xs.map(x=>x.open||0)));
+    return `<tr><td colspan="7" class="grp">${esc(l)} · ${byLoc[l].length} documents on ${G.length} TOs</td></tr>` + G.map(({t,xs})=>{
+      const open=Math.max(...xs.map(x=>x.open||0)), x=xs[0];
+      const others = slotsOf(t).filter(s=>s.have).map(s=>`<a href="${esc(s.doc.drive||s.doc.url)}" target="_blank" rel="noopener">${esc(s.slot)}</a>`).join(' · ') || '<span class="mute small">None</span>';
+      const dr=(D.drafts||{})[t.to];
+      return `<tr><td class="nw"><b>${esc(t.to)}</b></td><td class="nw">${lane(t)}</td><td class="nw"><span class="st ${open>5?'bad':open>1?'watch':'idle'}"><span class="dot"></span>${xs.map(x=>esc(x.slot)).join(' + ')}</span></td><td class="num">${x.open==null?NA('No move date'):open}</td><td class="nw small">${md(x.due)} · ${esc(x.dueSrc||'')}</td><td class="small">${others}</td><td class="small">${dr?`<a href="${esc(dr.url)}" target="_blank" rel="noopener">Gmail draft</a>`:'<span class="mute">None drafted</span>'}</td></tr>`;}).join('');
+  }).join('')}</tbody></table></div>`;
+}
+
+// Documents by TO = the operating view (Derek 12/9: no extra tabs). One line per TO; click a TO for the document check
+// and NetSuite next to the packing list, BOL and receipt, with the values to push. Pushes are approvals stored in the
+// page's shared db (pushes/<TO>); Claude posts them to NetSuite and marks them pushed.
+const R = t => t.recon || {ns:{if:[],ir:[]},lines:[],flags:[],need:{if:false,ir:false},done:false};
+const PUSH = to => PUSHES[to] || null;
+const isDone = t => R(t).done || (PUSH(t.to)||{}).status === 'pushed';
+// Archive (team 12/18): one week after IF/IR (and any IA) are in NetSuite AND every document is on file, Shipping Invoice included.
+// A closed TO alone is never archived. Shipping invoices are not collected yet, so nothing archives until they are.
+const hasInvoice = t => (t.slots||[]).some(x => x.slot==='Shipping invoice' && x.have);
+const archived = t => isDone(t) && t.slots.filter(x=>x.required).every(x=>x.have) && hasInvoice(t) && (Date.parse(D.asof)-Date.parse(R(t).doneAt||D.asof))/864e5 >= 7;
+const closerLook = t => flagged(t) || R(t).lines.some(l => l.ship && l.recv && !l.tie);
+const flagged = t => R(t).flags.some(f => f.v !== 'PASS');
+const hasNum = v => /^[\d,.]+/.test(v||'');
+// ready = something to create, the document that backs it was read and matches, and nothing on the TO is flagged
+const ready = t => { const r=R(t); if(r.autoApprove) return true; if(isDone(t) || flagged(t) || !r.lines.length) return false;
+  const ifOk = r.need.if && r.lines.every(l => hasNum(l.pl) || hasNum(l.bol) || hasNum(l.wms_out)), irOk = r.need.ir && r.lines.every(l => hasNum(l.rc) || hasNum(l.wms_in));
+  return ifOk || irOk; };
+const nsCell = t => { const n=R(t).ns, p=PUSH(t.to)||{}; if(n.closed && !n.if.length && !p.ifNo && !p.irNo) return '<span class="mute small">Closed in NetSuite</span>';
+  const ifs=[...new Set([...n.if, ...(p.ifNo?[p.ifNo]:[])])], irs=[...new Set([...n.ir, ...(p.irNo?[p.irNo]:[])])];
+  const f = ifs.length ? `<span class="v good">${esc(ifs.join(', '))}</span>` : '<span class="v bad">No IF</span>';
+  const r = irs.length ? `<span class="v good">${esc(irs.join(', '))}</span>` : '<span class="v bad">No IR</span>';
+  return `<span class="small">${f} · ${r}</span>`; };
+const pushCell = t => { const p=PUSH(t.to);
+  if(p && p.status==='pushed') return p.note ? `<span class="small v watch">${esc(p.note)}</span>` : '';
+  if(p && p.status==='approved') return `<span class="small v watch">Approved: posting to NetSuite…</span>`;
+  if(p && p.status==='held') return `<span class="small v bad">Held: ${esc(p.reason||'')}</span>`;
+  if(R(t).autoApprove) return `<span class="small v good">Ties out: ready to approve</span>`;
+  if(isDone(t)) return '<span class="small mute">Done</span>';
+  if(ready(t)) return `<span class="small v good">Ready to push</span>`;
+  if(flagged(t)) return `<span class="small v bad">Check flags</span>`;
+  return '<span class="small mute">Waiting on documents</span>'; };
+const CKT = {PASS:'good', REVIEW:'watch', BAD:'bad'};
+// Shipping record = packing list, else the WMS export (Excel) of what left; receiving record = receipt sheet, else WMS received
+const recCell = (l, k, dr) => { const v = l[k], wv = l['wms_'+dr];
+  if (hasNum(v) || !wv) return valCell(v);
+  const w = (l.wsrc||{})[dr]||{};
+  return `<span title="${esc(w.src||'')} ${esc(md(w.date))}${w.raw?' · '+esc(w.raw):''}${(w.lots||[]).length?' · lots '+esc(w.lots.join(', ')):''}">${valCell(wv)}</span><div class="mute" style="font-size:10px">WMS export</div>`; };
+const valCell = v => !v ? '<span class="mute">·</span>' : /^(n\/c|not read)$/.test(v) ? `<span class="mute">${esc(v)}</span>` : v==='wrong doc' ? '<span class="v bad">wrong doc</span>' : esc(v);
+function emailUrl(t, f){
+  // Exception email in Sam's structure (Derek 12/9). Never names another site, never gives sending instructions.
+  const slot = (f.slot||'').split('/')[0], s = t.slots.find(x=>x.slot===slot) || {}, o = siteOR(s.loc||'') || {};
+  const wrong = /^Wrong load/.test(f.why), when = (s.event==='departed'||slot!=='Receipt') ? 'left' : 'arrived at';
+  const docw = slot==='Receipt' ? 'receipt sheet' : 'packing list';
+  const su = wrong ? `DP DOCS | ${codeOf(s.loc||'')} | ${t.to} ${docw}` : `Discrepancy on ${t.to} ${docw} (David Protein)`;
+  const shipped = R(t).lines.map(l=>`${l.item}: ${l.pl||l.bol||l.if||l.to}`).join('\n');
+  const body = wrong
+    ? `Hi team,\n\nThe ${docw} we have for ${t.to} shows a different TO. Could you send the ${docw} for ${t.to}, truck ${when} your site ${md(s.due)}?\n\nThank you,`
+    : `Hi team,\n\nI'm reconciling ${t.to} and the ${docw} doesn't line up with what shipped. Before we correct anything, I need to find out whether the product is different or whether it was keyed wrong.\n\nShipped:\n${shipped}\n\nOn the ${docw}: ${f.why}\n\nCould your team check the pallet tags and case labels and send photos? If the labels match what shipped, please correct the ${docw} and send the corrected copy on this email.\n\nThank you,`;
+  const qs=new URLSearchParams({view:'cm',fs:'1',to:(o.to||[]).join(','),cc:(o.cc||[]).filter(x=>!ALWAYS_CC.includes(x)).concat(ALWAYS_CC).join(','),su,body});
+  return 'https://mail.google.com/mail/?'+[...qs].map(([k,v])=>k+'='+encodeURIComponent(v)).join('&');
+}
+function detail(t){
+  const r=R(t), p=PUSH(t.to);
+  const flags = r.flags.length ? r.flags.map(f=>`<div class="small" style="margin:3px 0"><span class="v ${CKT[f.v]||''}">${f.v==='PASS'?'Passed':f.v==='BAD'?'Bad document':'Review'}</span> · ${esc(f.slot)} · ${f.drive?`<a href="${esc(f.drive)}" target="_blank" rel="noopener">${esc(f.doc)}</a>`:esc(f.doc)} · ${esc(f.why)}${f.v!=='PASS'&&f.kind!=='wms'?` · <a href="${esc(emailUrl(t,f))}" target="_blank" rel="noopener">Draft email to the site</a>`:''}</div>`).join('') : '<div class="small mute">Nothing read yet.</div>';
+  // NetSuite upload section = Sam's if-ir-reports skill / TO IF/IR SOP comparison table (12/15): parent, PM#, spec, NS TO,
+  // shipper, receiver, proposed IF and IR qty + date, lot, next step. Post only what ties; the Issuer approves.
+  const P = r.plan || {lines:[],holds:[]};
+  const q = v => v==null ? '<span class="mute">·</span>' : Number(v).toLocaleString('en-US',{maximumFractionDigits:2});
+  const src = v => v ? `<div class="mute" style="font-size:10px">${esc(/^WMS/.test(v)?'WMS report':v)}</div>` : '';
+  const dl = x => x.delta==null ? '<span class="mute">·</span>' : x.delta===0 ? '<span class="v good">0%</span>' : `<span class="v ${Math.abs(x.delta)<=3?'watch':'bad'}">${x.delta>0?'+':''}${x.delta}%</span>`;
+  const lines = P.lines.map((x,i)=>`<tr><td><b>${esc(x.item)}</b><div class="mute" style="font-size:10px">${x.parent?'PM '+esc(x.parent):''}${x.spec?' · Spec '+esc(x.spec)+(x.specId?' (#'+esc(x.specId)+')':''):''}</div></td>
+    <td class="num ns">${q(x.to)}</td><td class="num">${q(x.ship)}${src(x.shipSrc)}</td><td class="num">${q(x.recv)}${src(x.recvSrc)}</td><td class="num">${dl(x)}</td>
+    <td><input class="pv" data-k="${esc(t.to)}|${i}" value="${esc(EDITS[t.to+'|'+i] ?? (x.ifQty==null?'':x.ifQty))}" aria-label="IF quantity for ${esc(x.item)}" ${CANEDIT&&!r.ns.if.length?'':'disabled'}>${r.ns.if.length?'<div class="mute" style="font-size:10px">IF in NS</div>':''}</td>
+    <td class="num">${q(x.irQty)}</td><td class="small">${esc(x.lot||'')}<div class="mute" style="font-size:10px">${esc(x.lotRule||'')}</div></td>
+    <td class="small">${x.post?'<span class="v good">Post</span>':'<span class="v watch">Hold</span>'}${(x.actions||[]).map(a=>`<div>${esc(a)}</div>`).join('')}</td></tr>`).join('');
+  const head = `<div class="small" style="margin:4px 0">IF date <b>${P.ifDate?md(P.ifDate):'<span class="v bad">unknown</span>'}</b> <span class="mute">${esc(P.ifDateSrc||'')}</span> · IR date <b>${P.irDate?md(P.irDate):'<span class="v bad">unknown</span>'}</b> <span class="mute">${esc(P.irDateSrc||'')}</span>${r.ns.if.length?` · NS IF <b>${esc(r.ns.if.join(', '))}</b>`:''}${r.ns.ir.length?` · NS IR <b>${esc(r.ns.ir.join(', '))}</b>`:''}</div>${(P.holds||[]).map(h=>`<div class="small v bad">${esc(h)}</div>`).join('')}`;
+  const kinds = [r.need.if?'IF':null, r.need.ir?'IR':null].filter(Boolean);
+  const btns = !DB ? '<span class="small mute">Push needs the page opened in Claude.</span>'
+    : !CANEDIT ? '<span class="small mute">Only editors of this page can approve a push.</span>'
+    : p && p.status==='approved' ? `<span class="small v watch">Approved ${esc(md(p.at))}: ${esc((p.kinds||[]).join(' + '))}. Not in NetSuite yet.</span> <button data-cancel="${esc(t.to)}">Cancel</button>`
+    : p && p.status==='pushed' ? `<span class="small">In NetSuite: ${[p.ifNo,p.irNo].filter(Boolean).map(x=>`<span class="v good">${esc(x)}</span>`).join(' · ')||'<span class="v good">posted</span>'}</span>`
+    : p && p.status==='held' ? `<span class="small v bad">Held: ${esc(p.reason||'')}</span>`
+    : kinds.length ? `<button class="on" data-push="${esc(t.to)}" data-kinds="${kinds.join('+')}">Approve for NS: create ${kinds.join(' + ')}</button>${r.ns.if.length?` <span class="small mute">IF already in NetSuite (${esc(r.ns.if.join(', '))}): not posted again</span>`:''}`
+    : `<span class="small mute">Already in NetSuite${r.ns.if.length||r.ns.ir.length?': '+esc([...r.ns.if,...r.ns.ir].join(', ')):''}. Nothing to post; differences go to an IA at the receiver.</span>`;
+  return `<tr class="det"><td colspan="6" style="background:var(--panel)"><div style="display:flex;flex-direction:column;gap:10px;padding:4px 2px">
+   <div><div class="grp" style="padding-top:0">Document check</div>${flags}${(()=>{const b=bolOf(t);return b&&b.have?`<div class="small" style="margin-top:4px">BOL: ${docLink(b)}</div>`:'';})()}</div>
+   <div><div class="grp" style="padding-top:0">NetSuite upload (Sam's IF/IR skill)${r.autoApprove&&!p?' · <span class="v good">Ties out on every line: ready to approve</span>':''}</div>${head}
+   <div class="scroll"><table class="dense recon"><thead><tr><th>Item</th><th class="num ns">NS TO</th><th class="num">Shipper</th><th class="num">Receiver</th><th class="num">Δ</th><th>IF qty</th><th class="num">IR qty</th><th>Lot</th><th>Next step</th></tr></thead><tbody>${lines||'<tr><td colspan="9" class="mute">No NetSuite lines in this build.</td></tr>'}</tbody></table></div></div>
+   <div class="bar">${btns}</div></div></td></tr>`;
+}
+function viewPending(){
+  const U=(D.upcoming||[]).filter(u=>(fg||u.scope) && qOk([u.to,u.origin,u.dest,u.status,u.load].join(' ').toLowerCase()) && (fLoc==='all'||u.origin===fLoc||u.dest===fLoc));
+  return `<p class="small mute" style="margin:12px 0 6px">${U.length} TOs booked or in transit · paperwork and IF/IR not due until the truck moves</p>
+  <div class="scroll"><table class="board"><thead><tr><th>TO</th><th>Lane</th><th>Owlery</th><th>Pickup</th><th>Delivery</th><th>Waiting on</th></tr></thead><tbody>${
+  U.map(u=>`<tr><td class="nw"><b>${esc(u.to)}</b></td><td class="nw">${esc(u.origin||'')} → ${esc(u.dest||'')}</td><td class="nw small">${esc(u.status||'')}${u.load?' · '+esc(u.load):''}</td><td class="nw">${md(u.schedPU)}</td><td class="nw">${md(u.schedDL)||'<span class="mute">·</span>'}</td><td class="small">${u.inTransit?'Delivery':u.schedPU?'Pickup':'<span class="v watch">Booking details</span>'}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function viewOnfile(){
+  if (fSet==='pending') return viewPending();
+  const keep = t => fSet==='all' || (fSet==='open' && !archived(t)) || (fSet==='ready' && ready(t)) || (fSet==='flagged' && closerLook(t)) || (fSet==='incomplete' && !slotsOf(t).every(x=>x.have)) || (fSet==='archived' && archived(t));
+  const T = sets().filter(t=>slotsOf(t).some(smatch)).filter(keep)
+    .sort((a,b)=>Math.max(...slotsOf(b).map(x=>Date.parse(x.due)||0))-Math.max(...slotsOf(a).map(x=>Date.parse(x.due)||0)));
+  const hidden = fSet==='open' ? sets().filter(t=>slotsOf(t).some(smatch)&&archived(t)).length : 0;
+  const tie = fSet==='ready' ? T.filter(t=>R(t).autoApprove && !PUSH(t.to) && (R(t).need.if||R(t).need.ir)) : [];
+  return `<p class="small mute" style="margin:12px 0 6px">${T.length} TOs${hidden?` · ${hidden} archived`:''}${tie.length&&DB&&CANEDIT?` · <button class="on" data-bulk="${esc(tie.map(t=>t.to).join(','))}">Approve all ${tie.length} that tie out</button>`:''}</p>
+  <div class="scroll"><table class="board"><thead><tr><th>TO</th><th>Lane</th><th>Delivered</th><th>Shipping record</th><th>Receiving record</th><th>NetSuite and next step</th></tr></thead><tbody>${
+  T.slice(0,500).map(t=>`<tr><td class="nw"><button class="tolink" data-open="${esc(t.to)}" aria-expanded="${OPEN.has(t.to)}">${esc(t.to)} ${OPEN.has(t.to)?'▴':'▾'}</button></td><td class="nw">${lane(t)}</td><td class="nw">${md(t.delivered)}</td><td>${cell(t,'Packing list')}</td><td>${cell(t,'Receipt')}</td><td>${nsCell(t)}<div>${pushCell(t)}</div></td></tr>${OPEN.has(t.to)?detail(t):''}`).join('')}</tbody></table></div>`;
+}
+
+function viewComplete(){
+  // First principles (Derek 12/7): every truck creates two documents (packing list owed by the site it leaves, receipt sheet by the site it arrives at).
+  // Completeness = on file / owed. On time = arrived within 1 bd of the truck moving (emailed/Drive docs only; portal docs have no send date).
+  const S = allSlots().filter(x=>(fSlot==='all'||x.slot===fSlot));
+  const K = ['ontime','late','missing','nodate','notdue'];
+  const roll = L => { const o={n:L.length}; K.forEach(k=>o[k]=L.filter(x=>cls(x)===k).length);
+    o.have=o.ontime+o.late+o.nodate; o.timed=o.ontime+o.late+o.missing;
+    const lg=L.filter(x=>cls(x)==='ontime'||cls(x)==='late').map(x=>x.lag); o.avg=lg.length?lg.reduce((a,b)=>a+b,0)/lg.length:null; return o; };
+  const NOTSITE=/^(RM Palmer|\d+ .*Rd|Unknown|Envision|Nellson ANJ|Mount Franklin)/i; /* retired sites removed (team 12/18) */ const locs=[...new Set(S.map(x=>x.loc))].filter(l=>!NOTSITE.test(l));
+  const R=locs.map(l=>({l,...roll(S.filter(x=>x.loc===l)),pl:roll(S.filter(x=>x.loc===l&&x.slot==='Packing list')),rc:roll(S.filter(x=>x.loc===l&&x.slot==='Receipt'))}))
+    .sort((a,b)=>a.l.localeCompare(b.l));   // alphabetical (team 12/18)
+  const A=roll(S.filter(x=>!NOTSITE.test(x.loc)));
+  const pc=(a,b)=>b?Math.round(100*a/b):null;
+  const tone=(v,g,o)=>v==null?'':v>=g?'good':v>=o?'watch':'bad';
+  const cell=(v,g,o,sub)=>v==null?'<span class="mute">·</span>':`<span class="v ${tone(v,g,o)}">${v}%</span>${sub?`<span class="mute"> ${sub}</span>`:''}`;
+  const avg=v=>v==null?'<span class="mute">·</span>':`<span class="v ${v*24<=24?'good':v*24<=48?'watch':'bad'}">${Math.round(v*24)}h</span>`;   // business days x 24 = business hours
+  const split=r=>!r.n?'<span class="mute">·</span>':`${r.have}/${r.n}${r.missing?` <span class="v bad">−${r.missing}</span>`:''}`;
+  return `<p class="small mute" style="margin:12px 0 6px">Avg time to receive = business hours from the truck moving (pickup for packing lists, delivery for receipts) to the document arriving. SLA 24 hours; after 24 business hours a missing document is requested.</p>
+  <div class="scroll"><table class="dense"><thead><tr><th>Site</th><th class="num">Missing</th><th class="num" title="Average time from the truck moving to the document arriving, in business hours. SLA: 24 hours.">Avg time to receive</th><th class="num">Complete</th><th class="num">On time</th><th class="num">Packing lists</th><th class="num">Receipt sheets</th><th>Request</th></tr></thead><tbody>
+  <tr class="tot"><td>All sites</td><td class="num">${A.missing}</td><td class="num">${avg(A.avg)}</td><td class="num">${cell(pc(A.have,A.n),90,60,`${A.have}/${A.n}`)}</td><td class="num">${cell(pc(A.ontime,A.timed),80,50,`${A.ontime}/${A.timed}`)}</td><td class="num"></td><td class="num"></td><td></td></tr>${
+  R.map(r=>`<tr data-loc="${esc(r.l)}"><td class="nw"><b>${esc(r.l)}</b></td><td class="num">${r.missing?`<b class="v bad">${r.missing}</b>`:'<span class="mute">0</span>'}</td><td class="num">${avg(r.avg)}</td><td class="num">${cell(pc(r.have,r.n),90,60)}</td><td class="num">${cell(pc(r.ontime,r.timed),80,50)}</td><td class="num nw">${split(r.pl)}</td><td class="num nw">${split(r.rc)}</td><td class="nw">${r.missing?reqBtn(r.l):'<span class="mute">·</span>'}</td></tr>`).join('')}
+  </tbody></table></div>`;
+}
+
+function viewSrc(){
+  const S=D.src||{};
+  return `<h2>Where documents come from</h2><ul class="rules small">
+  <li><b>Freight inbox:</b> the Apps Script collector files every partner packing list, receipt sheet, POD and BOL into a Drive folder per truck (TOs/TO####). One file goes to one TO: TO in the file name, else the file's own PO/LT number, else the single TO in the subject, else matched in order when the subject lists as many TOs as there are files.</li>
+  <li><b>UNIS WISE:</b> BOL and packing list per shipped order, receiving tally sheet per receipt, read through the WISE portal.</li>
+  <li><b>Summit e-Vista:</b> receipt sheet (RC-#####.pdf) and packing slip (PS03, plus the OR-##### scan) from each receipt's and order's time block in e-Vista (Receipts or Orders, then the Confirm link). Linked, not copied: sign in to e-Vista to open them.</li>
+  <li><b>Movement dates (when a document is due):</b> UNIS and Summit WMS reports first; Owlery actual pickup and delivery for sites without a WMS feed. Owlery ${esc((S.owlery||{}).label||'')}.</li></ul>
+  <h2>Rules</h2><ul class="rules small">
+  <li>Every delivered TO needs its packing list (from the origin) and its receipt sheet or POD (from the destination). A BOL that is not Owlery's auto-generated one (Assemblers BOL emails, signed scans, WISE BOLs) counts as the packing list. Turkey Hill outbound is not tracked.</li><li>Timing starts at delivery: the destination's WMS receipt date, else Owlery's actual delivery.</li>
+  <li>Owlery's own BOL and packing list (generated before the truck moves) are not counted; signed copies sent back are.</li>
+  <li>Standard: paperwork within one hour of departure or arrival, Logistics list copied. Turkey Hill inbound: 48 hours.</li>
+  <li>Window: TOs that moved in the last ${D.windowDays||30} days, plus booked TOs still to come. Real TOs only (TO + number). RealCold and ColdTrack lanes, Hershey outbound TOs, and Core X and First Logistics TOs are excluded; RoadTex is hidden unless switched on.</li>
+  <li><b>Document check:</b> every filed document is read and compared with its NetSuite transfer order: the TO printed on it, the lots on the IF / IR, the quantity per item, and the item codes. Bad = names another TO, or a quantity printed in NetSuite's unit is off by more than 10%. Review = 2 to 10% off, an item not on the TO, or no TO or lot readable. Cases and pallets against pounds are not compared.</li>
+  <li><b>WMS export (Excel):</b> when the WISE or e-Vista paperwork cannot be pulled, the UNIS nightly report (Drive) and Summit inventory history (Gmail) give the shipped and received quantities and lots. Lines pushed from them say "WMS export". A WMS quantity more than 2% off NetSuite is flagged.</li>
+  <li><b>NetSuite upload (Sam's if-ir-reports skill, TO IF/IR SOP):</b> each TO shows the SOP comparison table (parent, PM#, spec, NS TO, shipper, receiver, Δ%, proposed IF and IR qty, lot, next step) with the IF date (shipper report, else pickup/BOL date) and IR date (the receiver's own receipt; a POD or Owlery Delivered is not a receipt). IF at the shipped qty, IR at the IF qty, receiver difference = IA at the receiving location (Issuer saves with Lauren); 3% or less usually a unit-of-measure misalignment. Only lines that tie post. Open a TO under Documents by TO, check or edit the values, and approve. Approving saves the values; nothing posts to NetSuite until Claude runs the push. Duplicate guard: a TO or line already fulfilled or received in NetSuite cannot be approved or posted again (checked on the board and live in NetSuite right before each post), which creates the IF or IR from the TO with those quantities (and lots) and marks the line pushed. Done in NetSuite (IF and IR posted, everything received, no flagged document) is hidden by default.</li>
+  <li>NA means there is no data for it, never zero.</li></ul>`;
+}
+
+function render(){
+  renderTop(); filters();
+  const V={missing:viewMissing,onfile:viewOnfile,complete:viewComplete,src:viewSrc}[tab]||viewMissing;
+  $('#view').innerHTML = V();
+}
+// One set of listeners on the page (not re-bound on every render), so every filter, tab and tile always responds.
+document.addEventListener('click', e => {
+  const go = e.target.closest('[data-go]'), t = e.target.closest('[data-t]'), l = e.target.closest('[data-loc]');
+  const op = e.target.closest('[data-open]'), pu = e.target.closest('[data-push]'), ca = e.target.closest('[data-cancel]');
+  if (op) { const k=op.dataset.open; OPEN.has(k)?OPEN.delete(k):OPEN.add(k); render(); return; }
+  if (pu) { approvePush(pu.dataset.push, pu.dataset.kinds); return; }
+  const bk = e.target.closest('[data-bulk]');
+  if (bk) { (async()=>{ for (const to of bk.dataset.bulk.split(',')) { const t=(D.docsets||[]).find(x=>x.to===to); const r=R(t); await approvePush(to, [r.need.if?'IF':null,r.need.ir?'IR':null].filter(Boolean).join('+')); } })(); return; }
+  if (ca) { cancelPush(ca.dataset.cancel); return; }
+  if (go) { tab = go.dataset.go; save(); render(); }
+  else if (t) { tab = t.dataset.t; save(); render(); }
+  else if (l) { fLoc = l.dataset.loc; tab = 'missing'; save(); render(); }
+});
+document.addEventListener('input', e => { if (e.target.classList && e.target.classList.contains('pv')) { EDITS[e.target.dataset.k] = e.target.value; return; } if (e.target.id === 'q') { q = e.target.value.trim(); if (D) render(); } });
+document.addEventListener('change', e => {
+  const id = e.target.id, v = e.target.value;
+  if (id === 'fg') { fg = e.target.checked; }
+  else if (id === 'fWin') fWin = v; else if (id === 'fLoc') fLoc = v; else if (id === 'fSlot') fSlot = v;
+  else if (id === 'fSet') fSet = v; else if (id === 'fAge') fAge = v; else return;
+  if (D) render();
+});
+$('#th').onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';};
+// Push approvals live in the page's shared db: pushes/<TO> = {to, kinds, lines, by, at, status}. Editors approve;
+// Claude reads approved pushes, posts them to NetSuite and sets status "pushed" with the IF / IR number.
+let DB=null, CANEDIT=false, ME=null, PUSHES={};
+async function approvePush(to, kinds){
+  const t=(D.docsets||[]).find(x=>x.to===to); if(!t||!DB) return;
+  // Duplicate guard (Derek 12/18): never approve what NetSuite already has, never approve twice. The push run re-checks NetSuite live.
+  const cur=PUSH(to); if(cur && (cur.status==='approved'||cur.status==='pushed')) return;
+  const rr=R(t); kinds=String(kinds||'').split('+').filter(k=>(k==='IF'&&!rr.ns.if.length&&rr.need.if)||(k==='IR'&&!rr.ns.ir.length&&rr.need.ir)).join('+');
+  if(!kinds) return;
+  const P=R(t).plan||{lines:[]};
+  const lines=P.lines.map((l,i)=>({item:l.item, parent:l.parent||null, specId:l.specId||null, lot:l.lot||null, post:!!l.post,
+    ifQty:String(EDITS[to+'|'+i] ?? (l.ifQty??'')), irQty:l.irQty==null?null:String(EDITS[to+'|'+i] ?? l.irQty), actions:l.actions||[]}));
+  const doc={to, kinds: kinds==='UPDATE'?['UPDATE']:kinds.split('+'), lines, ifDate:P.ifDate||null, irDate:P.irDate||null, memoIF:P.memoIF||null, memoIR:P.memoIR||null,
+    holds:P.holds||[], tieout:!!R(t).tieout, by: ME, at: new Date().toISOString(), status:'approved', nsIF:R(t).ns.if, nsIR:R(t).ns.ir};
+  try { await DB.doc('pushes/'+to).set(doc); PUSHES[to]=doc; render(); firePush(to); } catch(e){ console.error('approve failed', e); alert('Could not save the approval. Try again.'); }
+}
+// Approve -> the "Super Highway NetSuite push" scheduled task runs right away (Claude posts approved TOs with Sam's rules
+// and the live duplicate guard, then writes the IF/IR numbers back here). Several approvals in a row = one run.
+const PUSH_TRIGGER='trig_01B27U5iz2EVjg1p89Bjt8j2'; let fireTimer=null, fireTOs=new Set();
+function firePush(to){ fireTOs.add(to); clearTimeout(fireTimer); fireTimer=setTimeout(async()=>{ const list=[...fireTOs]; fireTOs.clear();
+  try { const mcp=await claude.use('mcp'); if(!mcp) return; await mcp.callTool('Claude Code Remote','fire_trigger',{trigger_id:PUSH_TRIGGER, text:'Approved on the board: '+list.join(', ')}); }
+  catch(e){ console.warn('push run not started; it stays approved for the next run', e); } }, 4000); }
+async function cancelPush(to){ if(!DB) return; try { await DB.doc('pushes/'+to).update({status:'cancelled'}); } catch(e){ console.error(e); } }
+(async()=>{
+  if(!window.claude || !window.claude.use) return;
+  try {
+    const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]);
+    if(user){ CANEDIT = await user.canEdit(); ME = await user.id(); }
+    DB = db;
+    if(DB) DB.collection('pushes').onSnapshot(s=>{ const m={}; s.docs.forEach(d=>{ const v=d.data(); if(v && v.status!=='cancelled') m[d.id]=v; }); PUSHES=m; if(D) render(); }, e=>console.warn('pushes feed stopped', e));
+    if(D) render();
+  } catch(e){ console.warn(e); }
+})();
+fetchData();
+</script>

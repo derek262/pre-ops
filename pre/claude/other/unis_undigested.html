@@ -1,0 +1,147 @@
+<title>UNIS Undigested TOs</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one headline, five state tiles that double as filters, one grouped table. Priority order = what Derek can act on first. */
+:root{
+  --bg:#ffffff; --panel:#f2f6fa; --ink:#0A1C2B; --muted:#53687c; --line:#d9e3ee;
+  --royal:#0D2C71; --sky:#48A8EE; --warn:#a85d00; --bad:#b3261e; --ok:#16794c;
+  --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0A1C2B; --panel:#0f2740; --ink:#ffffff; --muted:#9db3c8; --line:#1d3a57;
+  --royal:#48A8EE; --sky:#48A8EE; --warn:#f0a53c; --bad:#ff8a80; --ok:#5fd0a0; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0A1C2B; --panel:#0f2740; --ink:#ffffff; --muted:#9db3c8; --line:#1d3a57;
+  --royal:#48A8EE; --sky:#48A8EE; --warn:#f0a53c; --bad:#ff8a80; --ok:#5fd0a0; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.45;
+  padding-block:32px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+header{display:flex;flex-direction:column;gap:6px}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.1;font-weight:600;margin:0;color:var(--royal);text-wrap:balance}
+.sub{color:var(--muted);max-width:68ch;margin:0}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;background:var(--panel);padding:14px 14px 12px;display:flex;flex-direction:column;gap:4px;border-top:3px solid var(--line)}
+.tile:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.tile[aria-pressed="true"]{border-top-color:var(--sky);background:var(--bg);box-shadow:inset 0 0 0 1px var(--sky)}
+.tile .n{font-size:34px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.tile .l{font-size:12px;color:var(--muted)}
+.tile.t-ready .n{color:var(--ok)} .tile.t-blocked .n{color:var(--bad)} .tile.t-recv .n{color:var(--royal)} .tile.t-wait .n{color:var(--warn)}
+.tile.t-all .n{color:var(--ink)}
+.gh{display:flex;align-items:baseline;gap:10px;margin:0 0 8px}
+.gh h2{font-size:15px;margin:0;font-weight:600}
+.gh span{color:var(--muted);font-size:12px}
+.sec{display:flex;flex-direction:column}
+.scroll{overflow-x:auto;border-top:1px solid var(--ink)}
+table{border-collapse:collapse;width:100%;min-width:900px;table-layout:fixed}
+th{font-family:var(--mono);font-weight:500;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.to{font-family:var(--mono);font-weight:500;overflow-wrap:anywhere}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;font-size:11.5px;padding:2px 9px;border-radius:999px;background:var(--panel);white-space:nowrap}
+.bar{display:flex;align-items:center;gap:8px}
+.bar i{min-width:36px;flex:1;height:6px;background:var(--line);position:relative;display:block}
+.bar i b{position:absolute;inset:0 auto 0 0;background:var(--royal);display:block}
+.bar span{font-variant-numeric:tabular-nums;font-size:12px;color:var(--muted);white-space:nowrap}
+.hrs{font-variant-numeric:tabular-nums;white-space:nowrap}
+.over{color:var(--bad);font-weight:500}
+.note{max-width:46ch;color:var(--ink)}
+.empty{color:var(--muted)}
+.foot{font-size:12px;color:var(--muted);max-width:80ch}
+@media (max-width:760px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:no-preference){.tile{transition:background .15s}}
+.views{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.seg{all:unset;box-sizing:border-box;cursor:pointer;font-family:var(--mono);font-size:12px;letter-spacing:.04em;padding:6px 14px;border-radius:999px;background:var(--panel);color:var(--muted)}
+.seg b{font-weight:500;margin-left:4px}
+.seg[aria-pressed="true"]{background:var(--royal);color:var(--bg)}
+.seg:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+</style>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">UNIS Chicago inbound · as of Nov 2, 9:11 AM</div>
+    <div id="views" class="views"></div>
+    <h1 id="headline"></h1>
+    <p class="sub" id="sub"></p>
+  </header>
+  <div class="tiles" id="tiles" role="group" aria-label="Filter by state"></div>
+  <div id="groups" class="wrap" style="gap:26px"></div>
+  <p class="foot">Hours run from the earlier of In Yard and Received Start to the UNIS received time, or to 9:11 AM today when still open. UNIS SLA is 24 hours. Source: UNIS Inbound Inquiry export, open NetSuite transfer orders into UNIS - Chicago, and NetSuite purchase order status.</p>
+</div>
+<script>
+const DATA=[{"to": "TO2794", "ns": "Partially Fulfilled", "ship": "9/25", "drop": "10/02", "unis": "Force Closed", "arr": "Oct 01 16:55", "hrs": 7.1, "comp": true, "exp": 125, "rcv": 123, "lines": 11, "done": 10, "g": "blocked", "note": "Last line (Chocolate 1,198.8 lb) short 444 lb at First Logistics (lot FC2088)."}, {"to": "TO2908", "ns": "Pending Receipt", "ship": "10/2", "drop": "10/5", "unis": "Force Closed", "arr": "Oct 28 10:22", "hrs": 1.8, "comp": true, "exp": 660, "rcv": 1096, "lines": 3, "done": 3, "g": "call", "note": "UNIS numbers look wrong (collagen 475,200 lb). Confirm with UNIS before the IR."}, {"to": "TO2918", "ns": "Pending Fulfillment", "ship": "10/5", "drop": "10/6", "unis": "No receipt", "arr": null, "hrs": null, "comp": false, "exp": null, "rcv": null, "lines": null, "done": null, "g": "late", "note": "No UNIS receipt in file. Past NetSuite dropoff date."}, {"to": "TO3055", "ns": "Pending Fulfillment", "ship": "10/15", "drop": "10/16", "unis": "Imported", "arr": null, "hrs": null, "comp": false, "exp": 800, "rcv": 0, "lines": 1, "done": 0, "g": "late", "note": "Not at UNIS yet. Past NetSuite dropoff date."}, {"to": "TO3059", "ns": "Pending Fulfillment", "ship": "10/16", "drop": "10/19", "unis": "In Progress", "arr": "Oct 27 08:18", "hrs": 144.9, "comp": false, "exp": 160, "rcv": 0, "lines": 1, "done": 0, "g": "recv", "note": "Arrived 10/27, nothing received yet."}, {"to": "TO3060", "ns": "Partially Fulfilled", "ship": "10/22", "drop": "10/22", "unis": "Force Closed", "arr": "Oct 16 13:47", "hrs": 146.3, "comp": true, "exp": 520, "rcv": 478, "lines": 1, "done": 0, "g": "blocked", "note": "7,240 lb Maltitol left to move. Lot BS1010 has 0 at First Logistics."}, {"to": "TO3107", "ns": "Pending Fulfillment", "ship": "10/20", "drop": "10/21", "unis": "In Progress", "arr": "Oct 22 14:09", "hrs": 259.0, "comp": false, "exp": 2150, "rcv": 58, "lines": 14, "done": 1, "g": "recv", "note": "14 lines, 1 complete. UNIS still working it."}, {"to": "TO3168", "ns": "Pending Fulfillment", "ship": "10/27", "drop": "10/30", "unis": "In Progress", "arr": "Nov 02 07:00", "hrs": 2.2, "comp": false, "exp": 7, "rcv": 0, "lines": 1, "done": 0, "g": "recv", "note": "Arrived today, 7 cs expected."}, {"to": "TO3170", "ns": "Pending Fulfillment", "ship": "10/27", "drop": "10/30", "unis": "Imported", "arr": null, "hrs": null, "comp": false, "exp": 722, "rcv": 0, "lines": 20, "done": 0, "g": "late", "note": "Not at UNIS yet. Past NetSuite dropoff date."}, {"to": "TO3179", "ns": "Pending Fulfillment", "ship": "10/23", "drop": "10/23", "unis": "Closed", "arr": "Oct 23 10:41", "hrs": 4.3, "comp": true, "exp": 4, "rcv": 4, "lines": 1, "done": 1, "g": "blocked", "note": "EPG-C 8,000 lb from Assemblers. Lot FS2039 has no stock anywhere."}, {"to": "TO3238", "ns": "Pending Fulfillment", "ship": "10/30", "drop": "11/2", "unis": "Imported", "arr": null, "hrs": null, "comp": false, "exp": 784, "rcv": 0, "lines": 4, "done": 0, "g": "soon", "note": "Due now or later. Nothing at UNIS yet."}, {"to": "TO3239", "ns": "Pending Fulfillment", "ship": "10/30", "drop": "11/2", "unis": "Imported", "arr": null, "hrs": null, "comp": false, "exp": 781, "rcv": 0, "lines": 6, "done": 0, "g": "soon", "note": "Due now or later. Nothing at UNIS yet."}, {"to": "TO3240", "ns": "Pending Fulfillment", "ship": "10/30", "drop": "11/2", "unis": "Imported", "arr": "Nov 02 07:35", "hrs": 1.6, "comp": false, "exp": 75, "rcv": 0, "lines": 4, "done": 0, "g": "recv", "note": "Arrived today, UNIS still Imported."}, {"to": "TO3241", "ns": "Pending Fulfillment", "ship": "10/30", "drop": "11/2", "unis": "Imported", "arr": null, "hrs": null, "comp": false, "exp": 71, "rcv": 0, "lines": 5, "done": 0, "g": "soon", "note": "Due now or later. Nothing at UNIS yet."}, {"to": "TO3260", "ns": "Pending Fulfillment", "ship": "10/27", "drop": "10/30", "unis": "Force Closed", "arr": "Oct 30 07:50", "hrs": 8.4, "comp": true, "exp": 477, "rcv": 474, "lines": 3, "done": 2, "g": "ready", "note": "Edited. Fulfill, then Receive. Ace K line closed (UNIS received 0)."}, {"to": "TO3261", "ns": "Pending Fulfillment", "ship": "10/27", "drop": "10/27", "unis": "In Progress", "arr": "Oct 30 08:08", "hrs": 73.0, "comp": false, "exp": 769, "rcv": 646, "lines": 7, "done": 5, "g": "recv", "note": "5 of 7 lines complete. Fondant 1 of 98 cs, pints not in."}, {"to": "TO3262", "ns": "Pending Fulfillment", "ship": "10/27", "drop": "10/30", "unis": "Force Closed", "arr": "Oct 29 11:54", "hrs": 20.7, "comp": true, "exp": 1039, "rcv": 1035, "lines": 4, "done": 3, "g": "part", "note": "Citric Acid and MPI ready. Barsoft short 3,469 lb at First Logistics (lot PT5432). Modulator line closed."}, {"to": "TO3263", "ns": "Pending Fulfillment", "ship": "10/28", "drop": "10/28", "unis": "Imported", "arr": null, "hrs": null, "comp": false, "exp": 320, "rcv": 0, "lines": 4, "done": 0, "g": "late", "note": "Not at UNIS yet. Past NetSuite dropoff date."}, {"to": "TO3264", "ns": "Pending Fulfillment", "ship": "10/28", "drop": "10/30", "unis": "Closed", "arr": "Oct 29 14:21", "hrs": 18.2, "comp": true, "exp": 319, "rcv": 319, "lines": 3, "done": 3, "g": "part", "note": "Maltitol and Cocoa ready. Caseinate short 10,707 lb at First Logistics (lot PT5434)."}, {"to": "TO3265", "ns": "Pending Fulfillment", "ship": "10/28", "drop": "10/28", "unis": "Imported", "arr": null, "hrs": null, "comp": false, "exp": 366, "rcv": 0, "lines": 3, "done": 0, "g": "late", "note": "Not at UNIS yet. Past NetSuite dropoff date."}, {"to": "TO3266", "ns": "Pending Fulfillment", "ship": "10/29", "drop": "10/29", "unis": "No receipt", "arr": null, "hrs": null, "comp": false, "exp": null, "rcv": null, "lines": null, "done": null, "g": "late", "note": "Not at UNIS yet. Past NetSuite dropoff date."}, {"to": "TO3267", "ns": "Pending Fulfillment", "ship": "10/29", "drop": "10/29", "unis": "No receipt", "arr": null, "hrs": null, "comp": false, "exp": null, "rcv": null, "lines": null, "done": null, "g": "late", "note": "Not at UNIS yet. Past NetSuite dropoff date."}, {"to": "TO3268", "ns": "Pending Fulfillment", "ship": "10/29", "drop": "10/29", "unis": "No receipt", "arr": null, "hrs": null, "comp": false, "exp": null, "rcv": null, "lines": null, "done": null, "g": "late", "note": "Not at UNIS yet. Past NetSuite dropoff date."}, {"to": "TO3269", "ns": "Pending Fulfillment", "ship": "10/30", "drop": "10/30", "unis": "Imported", "arr": null, "hrs": null, "comp": false, "exp": 431, "rcv": 0, "lines": 6, "done": 0, "g": "late", "note": "Not at UNIS yet. Past NetSuite dropoff date."}, {"to": "TO3270", "ns": "Pending Fulfillment", "ship": "10/30", "drop": "10/30", "unis": "In Progress", "arr": "Oct 30 15:01", "hrs": 66.2, "comp": false, "exp": 72, "rcv": 25, "lines": 5, "done": 3, "g": "recv", "note": "3 of 5 lines complete. 25 of 72 cs in."}, {"to": "TO3271", "ns": "Pending Fulfillment", "ship": "11/2", "drop": "11/2", "unis": "No receipt", "arr": null, "hrs": null, "comp": false, "exp": null, "rcv": null, "lines": null, "done": null, "g": "soon", "note": "Due now or later. Nothing at UNIS yet."}, {"to": "TO3314", "ns": "Pending Fulfillment", "ship": "10/30", "drop": "11/3", "unis": "Imported", "arr": null, "hrs": null, "comp": false, "exp": 109, "rcv": 0, "lines": 5, "done": 0, "g": "soon", "note": "Due now or later. Nothing at UNIS yet."}, {"to": "TO3315", "ns": "Pending Fulfillment", "ship": "10/30", "drop": "11/3", "unis": "Cancelled", "arr": null, "hrs": null, "comp": false, "exp": 7, "rcv": 0, "lines": 1, "done": 0, "g": "call", "note": "Cancelled at UNIS, open in NetSuite. Close it or ask why."}, {"to": "TO8040", "ns": "Pending Fulfillment", "ship": "11/2", "drop": "11/2", "unis": "No receipt", "arr": null, "hrs": null, "comp": false, "exp": null, "rcv": null, "lines": null, "done": null, "g": "soon", "note": "Due now or later. Nothing at UNIS yet."}, {"to": "TO8041", "ns": "Pending Fulfillment", "ship": "11/2", "drop": "11/2", "unis": "No receipt", "arr": null, "hrs": null, "comp": false, "exp": null, "rcv": null, "lines": null, "done": null, "g": "soon", "note": "Due now or later. Nothing at UNIS yet."}];
+const PO=[
+{po:'LT2185-1',vendor:'Louis Dreyfus',ns:'Pending Bill',unis:'Imported',appt:'10/07',exp:15,rcv:0,item:'Glycerin',g:'stale',note:'NetSuite shows it received. UNIS never logged it. Confirm where it landed and close the UNIS receipt.'},
+{po:'LT2185-2',vendor:'Louis Dreyfus',ns:'Pending Bill',unis:'Imported',appt:null,exp:15,rcv:0,item:'Glycerin',g:'stale',note:'NetSuite shows it received. UNIS never logged it. Confirm where it landed and close the UNIS receipt.'},
+{po:'LT4605 & LT4539',vendor:'Firmenich',ns:'Pending Bill',unis:'Imported',appt:null,exp:16,rcv:0,item:'514679 SPM',g:'stale',note:'Both POs received in NetSuite. UNIS receipt still Imported.'},
+{po:'LT4838',vendor:'Gillco Products',ns:'Pending Bill',unis:'Imported',appt:null,exp:68,rcv:0,item:'100000211',g:'stale',note:'Received in NetSuite. UNIS receipt still Imported.'},
+{po:'LT4222-6',vendor:'Genu-In',ns:'Pending Receipt',unis:'In Progress',appt:'10/30',exp:1200,rcv:1196,item:'Genu-In Life',g:'recv',note:'1,196 of 1,200 cs at UNIS since 10/30. Wait for UNIS to close, then receive in NetSuite.'},
+{po:'LT4659',vendor:'Firmenich',ns:'Pending Receipt',unis:'In Progress',appt:'10/27',exp:2,rcv:52,uom:'PT',item:'050024 5251T',g:'recv',note:'UNIS shows 52 PT received against 2 PT expected. Check the count and unit with UNIS. NetSuite due date 10/27.'},
+{po:'LT4625',vendor:'Cargill',ns:'Pending Receipt',unis:'Imported',appt:'10/12',exp:50,rcv:0,item:'100126855',g:'late',note:'Appointment passed, nothing received. ABF LTL. Ask Cargill or ABF where it is.'},
+{po:'LT4869',vendor:'Carton Packaging & Print',ns:'Pending Receipt',unis:'Imported',appt:'10/21',exp:7500,rcv:0,item:'Z1015656-1',g:'late',note:'Appointment passed, nothing received. System Freight. Needed for packaging, check the run.'},
+{po:'LT4919 & LT4879',vendor:'Tastepoint by IFF',ns:'Pending Receipt',unis:'Imported',appt:'11/02',exp:72,rcv:0,item:'SC1422239',g:'sched',note:'Appointment today at 12:00. NetSuite due 11/2.'},
+{po:'LT4668-4',vendor:'Louis Dreyfus',ns:'Pending Receipt',unis:'Imported',appt:'11/05',exp:15,rcv:0,item:'Glycerin',g:'sched',note:'Appointment 11/5.'},
+{po:'LT4957',vendor:'Anderson Advanced Ingredients',ns:'Pending Receipt',unis:'Imported',appt:'11/06',exp:14,rcv:0,item:'Allulose liquid (tote)',g:'sched',note:'Appointment 11/6. NetSuite due date was 10/30.'},
+{po:'LT4545',vendor:'Flavor Insights',ns:'Pending Receipt',unis:'Imported',appt:null,exp:20,rcv:0,item:'A19-016485',g:'noappt',note:'No appointment at UNIS. PO open since 9/4.'},
+{po:'LT4925',vendor:'McCormick',ns:'Pending Receipt',unis:'Imported',appt:null,exp:28,rcv:0,item:'F27813',g:'noappt',note:'No appointment at UNIS. PO open since 10/12.'},
+{po:'LT4750',vendor:'Cargill',ns:'Pending Receipt',unis:'Imported',appt:null,exp:180,rcv:0,item:'Erythritol',g:'noappt',note:'No appointment. NetSuite due 11/11.'},
+{po:'LT4766',vendor:'Cargill',ns:'Pending Receipt',unis:'Imported',appt:null,exp:1560,rcv:0,item:'Erythritol',g:'noappt',note:'No appointment. NetSuite due 11/11.'},
+{po:'LT4668-5',vendor:'Louis Dreyfus',ns:'Pending Receipt',unis:'Imported',appt:null,exp:15,rcv:0,item:'Glycerin',g:'noappt',note:'No appointment at UNIS.'},
+{po:'LT4668-6',vendor:'Louis Dreyfus',ns:'Pending Receipt',unis:'Imported',appt:null,exp:15,rcv:0,item:'Glycerin',g:'noappt',note:'No appointment at UNIS.'},
+{po:'LT2194-2',vendor:'Louis Dreyfus',ns:'Pending Receipt',unis:'Imported',appt:null,exp:15,rcv:0,item:'Glycerin',g:'noappt',note:'No appointment at UNIS. PO from May.'},
+{po:'LT2194-3',vendor:'Louis Dreyfus',ns:'Pending Receipt',unis:'Imported',appt:null,exp:8,rcv:0,item:'Glycerin',g:'noappt',note:'No appointment at UNIS. PO from May.'}
+];
+const SLA=24, asOf=new Date(2026,10,2);
+function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function dpast(d){const [m,dd]=d.split('/').map(Number);return Math.round((asOf-new Date(2026,m-1,dd))/864e5)}
+function bar(r,unit){if(r.exp==null)return '<span class="empty">No receipt</span>';const p=Math.min(100,Math.round(100*r.rcv/Math.max(r.exp,1)));return `<div class="bar"><i><b style="width:${p}%"></b></i><span>${r.rcv.toLocaleString()} / ${r.exp.toLocaleString()} ${unit||'cs'}</span></div>`}
+const VIEWS={
+ to:{label:'Transfer orders',data:DATA,
+  heads:['TO','NetSuite','UNIS','Received','At UNIS','Ship / Dropoff','What it needs'],cols:[74,150,100,190,100,120,0],
+  groups:[
+   {k:'ready',title:'Ready to fulfill and receive',desc:'Edited to what UNIS received. Click Fulfill, then Receive.'},
+   {k:'part',title:'Part ready',desc:'Good lines are prepped. One line each is short at the source warehouse.'},
+   {k:'blocked',title:'Blocked at source',desc:'UNIS received it. NetSuite has no stock at the source to fulfill against.'},
+   {k:'call',title:'Needs your call',desc:'Not safe to edit without a decision.'},
+   {k:'recv',title:'Still receiving at UNIS',desc:'Arrived at UNIS, not closed out. Hours open against the 24-hour SLA.'},
+   {k:'late',title:'Past dropoff date, not at UNIS',desc:'NetSuite dropoff date has passed and UNIS has no arrival logged.'},
+   {k:'soon',title:'Due now or later',desc:'Nothing expected yet.'}],
+  tiles:[{id:'all',label:'Not fully digested',cls:'t-all',keys:null},{id:'ready',label:'Ready to fulfill and receive',cls:'t-ready',keys:['ready']},{id:'blocked',label:'Blocked or part ready',cls:'t-blocked',keys:['part','blocked']},{id:'recv',label:'Still receiving at UNIS',cls:'t-recv',keys:['recv']},{id:'wait',label:'Late, due or needs a call',cls:'t-wait',keys:['call','late','soon']}],
+  row(r){let h='<span class="empty">—</span>';if(r.hrs!=null){h=`<span class="hrs ${r.hrs>SLA?'over':''}">${r.hrs.toFixed(1)} h${r.comp?'':' open'}</span>`}
+   let dd=`${r.ship} / ${r.drop}`;if(r.g==='late')dd+=`<br><span class="over">${dpast(r.drop)} d past dropoff</span>`;
+   return `<td class="to">${r.to}</td><td><span class="chip">${esc(r.ns)}</span></td><td>${esc(r.unis)}</td><td>${bar(r)}</td><td class="num">${h}</td><td>${dd}</td><td class="note">${esc(r.note)}</td>`},
+  headline(){const o=DATA.filter(r=>r.hrs>SLA&&!r.comp&&r.g==='recv').length,c=k=>DATA.filter(r=>k.includes(r.g)).length;
+   return [`${DATA.length} UNIS transfer orders are not fully digested`,`${c(['ready'])} is ready to fulfill and receive. ${c(['part','blocked'])} have stock gaps at First Logistics or Assemblers. ${c(['recv'])} are still being received at UNIS, ${o} of them past the 24-hour SLA.`]}},
+ po:{label:'Purchase orders',data:PO,
+  heads:['PO','Vendor','NetSuite','UNIS','Appointment','Received','What it needs'],cols:[120,160,120,100,110,190,0],
+  groups:[
+   {k:'stale',title:'Received in NetSuite, never closed at UNIS',desc:'NetSuite is Pending Bill. UNIS still shows Imported. Clean up one side.'},
+   {k:'recv',title:'Still receiving at UNIS',desc:'On the dock or partly received.'},
+   {k:'late',title:'Appointment passed, nothing received',desc:'UNIS had an appointment and no receipt.'},
+   {k:'sched',title:'Appointment ahead',desc:'Scheduled at UNIS, not yet arrived.'},
+   {k:'noappt',title:'No appointment at UNIS',desc:'Imported but no delivery appointment booked.'}],
+  tiles:[{id:'all',label:'Not received at UNIS',cls:'t-all',keys:null},{id:'stale',label:'Received in NS, open at UNIS',cls:'t-recv',keys:['stale']},{id:'late',label:'Appointment passed',cls:'t-blocked',keys:['late']},{id:'recv',label:'Still receiving',cls:'t-ready',keys:['recv']},{id:'wait',label:'Scheduled or unbooked',cls:'t-wait',keys:['sched','noappt']}],
+  row(r){let a='<span class="empty">None</span>';if(r.appt){const d=dpast(r.appt);a=r.appt+(d>0?`<br><span class="over">${d} d ago</span>`:d===0?'<br>today':'')}
+   return `<td class="to">${esc(r.po)}</td><td>${esc(r.vendor)}<br><span class="empty">${esc(r.item)}</span></td><td><span class="chip">${esc(r.ns)}</span></td><td>${esc(r.unis)}</td><td>${a}</td><td>${bar(r,r.uom)}</td><td class="note">${esc(r.note)}</td>`},
+  headline(){const c=k=>PO.filter(r=>k.includes(r.g)).length;
+   return [`${PO.length} purchase orders are not received at UNIS`,`${c(['stale'])} already show received in NetSuite, so UNIS is the stale side. ${c(['late'])} missed their appointment. ${c(['noappt'])} have no appointment booked. ${c(['recv'])} are still being received.`]}}
+};
+let view='to',sel='all';
+function render(){
+  const V=VIEWS[view],t=V.tiles.find(x=>x.id===sel)||V.tiles[0];
+  const [h,s]=V.headline();
+  document.getElementById('headline').textContent=h;document.getElementById('sub').textContent=s;
+  document.getElementById('views').innerHTML=Object.keys(VIEWS).map(k=>`<button class="seg" id="seg-${k}" data-v="${k}" aria-pressed="${k===view}">${VIEWS[k].label} <b>${VIEWS[k].data.length}</b></button>`).join('');
+  document.querySelectorAll('.seg').forEach(b=>b.onclick=()=>{view=b.dataset.v;sel='all';render()});
+  const cnt=k=>V.data.filter(r=>!k||k.includes(r.g)).length;
+  document.getElementById('tiles').innerHTML=V.tiles.map(x=>`<button class="tile ${x.cls}" id="tile-${x.id}" data-id="${x.id}" aria-pressed="${x.id===t.id}"><span class="n">${cnt(x.keys)}</span><span class="l">${x.label}</span></button>`).join('');
+  document.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{sel=b.dataset.id;render()});
+  const cg='<colgroup>'+V.cols.map(w=>w?`<col style="width:${w}px">`:'<col>').join('')+'</colgroup>';
+  document.getElementById('groups').innerHTML=V.groups.filter(g=>!t.keys||t.keys.includes(g.k)).map(g=>{
+    const rows=V.data.filter(r=>r.g===g.k);if(!rows.length)return '';
+    return `<section class="sec"><div class="gh"><h2>${g.title}</h2><span>${rows.length} · ${g.desc}</span></div><div class="scroll"><table>${cg}<thead><tr>${V.heads.map((x,i)=>`<th${x==='At UNIS'?' class="num"':''}>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${V.row(r)}</tr>`).join('')}</tbody></table></div></section>`}).join('');
+}
+render();
+</script>
