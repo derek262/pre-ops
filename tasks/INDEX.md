@@ -15,4 +15,15 @@ list_triggers returns prompts inline only, so they cannot be copied by script. P
 | trig_01BV9mbjUsB863sXBz7bcS1p | Owlery daily loads check-in | 13:29 daily | no (device absent) |
 | trig_01Uxjw1M8DUcnKk1qHbs8BXB | Super Highway night document pull | 23:13 daily | no (replaced) |
 
-Pages read: 2 of 3; remaining page not indexed.
+
+Added from Derek's screenshot of the scheduled-tasks screen (12/20). Times there are ET; the table above is CT. Prompts still not captured.
+
+| name | schedule | project | scope |
+|---|---|---|---|
+| Super Highway NetSuite push | Manual, fired by TO Paperwork Board approvals | Netsuite | in (posts to NetSuite) |
+| Warehouse Inventory Movement Forecasting, email drafts | Mon 7:00 ET | Weekly and monthly forecasting | in |
+| NetSuite Close-Out, refresh dashboard + Slack post | Mon 4:57 PM ET | not shown | in (TO Close-Out Tracker) |
+| PRE Dashboard daily refresh (old, device-bound) | Weekdays 9:35 CT | PRE | retired, replaced by the cloud task |
+| Inbox triage labels, 9:30 and 5pm | Daily | none | Derek's call |
+| derek-dashboard-followup-sweep (Code) | every 3 days | none | Derek's call |
+| Q1 2027 Bid Desk email intake | Hourly, paused | Freight | out (Q1 freight excluded) |
