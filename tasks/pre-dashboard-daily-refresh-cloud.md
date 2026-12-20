@@ -1,0 +1,16 @@
+---
+name: PRE Dashboard | Daily refresh (cloud) | Weekdays 9:35am CT
+schedule: CRON_TZ=America/Chicago 35 9 * * 1-5
+status: active
+source: scheduled task prompt, pasted by Derek 12/20
+---
+Refresh Derek Schmaeling's (David Protein) Inventory Movement Dashboard, cloud only. Work unattended; do not ask questions. You have no memory of prior chats. Today = America/Chicago date (bash: TZ=America/Chicago date +%F).
+
+This replaces the old device-bound task "PRE Dashboard | Daily refresh | Weekdays 9:35am CT", which auto-disabled because Derek's old computer is absent. Do NOT use device_bash, device_stage_files, device_commit_files or any folder on Derek's computer; everything runs in this cloud session.
+
+1. Projects tool: project_read claude/dashboard_daily_refresh.md and follow it exactly, in the cloud-only mode its first section describes (SCRIPT AND STATE LOCATION; DO NOT REGRESS; CHANGE LOG RULE; the daily pipeline steps 1 to 5; pipeline learnings). Scripts and carried-forward state are PRE project docs: claude/refresh_dashboard.py, ship_signals.py, trk_refresh.py, dock_refresh.py, docs_from_index.py, dashboard_guard.py, wh_forecast_patch.py, runmap.json, ns_update_cloud.py, and the newest claude/ship_state/ship_<date>.json, asmbrec_<date>.json and nulogy_<date>.json (use list via project_info). project_read each, save to disk, run in this session. Base = a FRESH read of the live artifact https://claude.ai/artifact/BTHXaTha2T4wqWrq4ZaaLB right before publishing.
+2. Data: Owlery 6am PO/TO Shipment Report CSVs from Gmail (david-protein plus epogee attachments, merged before refresh_dashboard.py), NetSuite through the MCP connector only (never the browser), UNIS and Summit nightly files from Drive, ASMB REC# receipt emails from Gmail. If the Owlery_MCP connector is available (load-search), also refresh the OWLAPI block from it per claude/owlery_api.md as far as its fields allow; if it cannot fill a field, carry the previous OWLAPI forward and name its as-of.
+3. Run the Playwright checks and dashboard_guard.py with the live file list (exit 1 = do not publish). Publish in patch mode only (publish_files with index.html), never mode replace. Then project_write the new claude/ship_state/ship_<date>.json and asmbrec_<date>.json and update last_daily_refresh and last_result in claude/dashboard_daily_refresh.md (read it first; edits only).
+4. Slack: do NOT post to run threads (step 6b is retired; only the noon run-threads task posts there). Post to the #david-logistics change log thread (C0BFCTWP60P, thread_ts 1796406489.989659) only when the CHANGE LOG RULE counts the change as significant, in the format in the doc. Skip step 6c if shw.json is stale; just name it.
+5. FAIL-SAFE: if NetSuite is disconnected, a row-count check fails, the Owlery CSV is missing, the guard fails, or Playwright fails, do not publish and do not overwrite last_daily_refresh; send a PushNotification (load via ToolSearch) titled "Dashboard NOT updated" with the exact reason.
+Never send email, never enter passwords, never count anything as shipped or received unless NetSuite, Owlery, UNIS, Summit or an ASMB receipt shows it. Finish with a three-line summary: what refreshed, what was carried or stale (name as-of dates), and any gaps.

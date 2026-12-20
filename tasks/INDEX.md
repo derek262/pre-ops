@@ -27,3 +27,8 @@ Added from Derek's screenshot of the scheduled-tasks screen (12/20). Times there
 | Inbox triage labels, 9:30 and 5pm | Daily | none | Derek's call |
 | derek-dashboard-followup-sweep (Code) | every 3 days | none | Derek's call |
 | Q1 2027 Bid Desk email intake | Hourly, paused | Freight | out (Q1 freight excluded) |
+
+## Captured 12/20 (prompts in `tasks/<slug>.md`, copied by script from Derek's paste)
+warehouse-forecast-email-drafts, super-highway-board-refresh, pre-dashboard-daily-refresh-cloud, short-watch-po-followups, pre-dashboard-not-updated-flag, pre-run-threads-noon-update, super-highway-paperwork-followups, super-highway-netsuite-push. Retired but kept for reference: owlery-daily-loads-checkin, super-highway-night-document-pull, pre-dashboard-daily-refresh-old.
+
+Still not captured: PRE Run threads monitor + self-improve, NetSuite Close-Out (Mon 4:57 PM ET), FLI KPIs weekly post (paused; prompt is in the repo notes only).
