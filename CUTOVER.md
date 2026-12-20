@@ -6,7 +6,7 @@ Nothing in claude.ai has been turned off. Every ported task runs in **shadow** m
 
 | Task | Port | Parity so far (`state/parity.json`) | Blocker before live |
 |---|---|---|---|
-| PRE Dashboard daily refresh (IMD v1) | `tasks/pre-dashboard-daily-refresh-cloud.md` | 12/20 shadow: refresh OK, guard OK, 0 mismatches (vs 12/18 live: date drift only) | Steps not ported yet, carried from the base page: ship signals (UNIS/Summit Drive, ASMB REC# emails → `ship.json`), `post_refresh.py` restores (doc missing, gap_loop), OWNERS_TBL / `e` merge, RMLAG, GENEVA, EXT.docs, Playwright checks |
+| PRE Dashboard daily refresh (IMD v1) | `tasks/pre-dashboard-daily-refresh-cloud.md` | 12/20 shadow: refresh OK, guard OK, 0 mismatches (vs 12/18 live: date drift only) | Ported 12/20: ship signals (`ship_merge.py`, replay 12/17→12/18 = live, 140/140 TOs) and OWNERS_TBL + `e` (`owners.py`). Still carried from the base page: `post_refresh.py` restores (doc missing, gap_loop), RMLAG, GENEVA, EXT.docs, Playwright checks |
 | NetSuite Close-Out (tracker) | `tasks/netsuite-closeout.md` | 12/20 shadow: gate 814 = 814, guard OK, 0 mismatches | claude.ai prompt never captured; Slack channel and format unknown (draft to DM until confirmed) |
 | PRE Dashboard not-updated flag | `tasks/pre-dashboard-not-updated-flag.md` | none (Sunday) | Needs daily refresh cut over first (reads `state/last_daily_refresh.json`) |
 | Short watch / PO follow-ups | `tasks/short-watch-po-followups.md` | none (Sunday) | — |

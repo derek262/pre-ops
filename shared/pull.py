@@ -99,7 +99,7 @@ def _rows_from(obj):
             return None
         return obj
     if isinstance(obj, dict):
-        for k in ('data', 'rows', 'results', 'loads', 'items', 'records'):
+        for k in ('data', 'rows', 'results', 'loads', 'items', 'records', 'threads'):
             if isinstance(obj.get(k), list):
                 return obj[k]
         if isinstance(obj.get('data'), dict):  # Owlery: {status, data:{totalCount, loads:[..]}}

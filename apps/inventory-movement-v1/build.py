@@ -102,10 +102,40 @@ def owlapi():
     run(os.path.join(PRE, 'owlery_api_apply.py'), cur, p, A.date + ' CT', cur)
 
 
+def ship():
+    """Ship signals (dashboard_daily_refresh.md step 3a): carry the last state/ship_state files forward, overlay every UNIS
+    nightly since the last run in date order, Summit + asmbrec on the last pass (ship_merge.py; replay 12/17->12/18 = live)."""
+    import glob, re
+    st = os.path.join(ROOT, 'state/ship_state')
+    prev = lambda pat: ([f for f in sorted(glob.glob(os.path.join(st, pat))) if re.search(r'(\d{4}-\d{2}-\d{2})', f).group(1) < A.date] or [None])[-1]
+    u = sorted(pull.load('drive.unis_nightly', A.date), key=lambda r: r['title']); ups = []
+    for i, r in enumerate(u):
+        f = os.path.join(W, f'unis_{i}.json'); json.dump(r, open(f, 'w')); ups.append(f)
+    sm = sorted(pull.load('drive.summit_history', A.date), key=lambda r: r['title'])[-1]
+    smp = os.path.join(W, 'summit.json'); json.dump(sm, open(smp, 'w'))
+    th = os.path.join(W, 'threads.json'); json.dump(pull.load('gmail.asmb_receipts', A.date), open(th, 'w'))
+    so, ao = os.path.join(A.out, f'ship_{A.date}.json'), os.path.join(A.out, f'asmbrec_{A.date}.json')
+    args = [os.path.join(ROOT, 'apps/inventory-movement-v1/ship_merge.py'), '--unis', *ups, '--summit', smp, '--threads', th,
+            '--out-ship', so, '--out-asmbrec', ao]
+    for flag, pat in (('--prev', 'ship_*.json'), ('--asmbrec-prev', 'asmbrec_*.json')):
+        f = prev(pat)
+        if f: args += [flag, f]
+    subprocess.run([sys.executable, *args], check=True, cwd=W)
+    shutil.copy(so, os.path.join(W, 'ship.json'))
+    report['ship_state'] = {'prev': prev('ship_*.json'), 'tos': len(json.load(open(so)))}
+
+
+def owners():
+    p = os.path.join(W, 'headers_owners.json'); json.dump(pull.load('ns.to_headers', A.date), open(p, 'w'))
+    run(os.path.join(ROOT, 'apps/inventory-movement-v1/owners.py'), cur, p, A.date, cur)
+
+
+step('SHIP (ship_merge.py: UNIS nightly, Summit, ASMB REC#)', ['drive.unis_nightly', 'drive.summit_history', 'gmail.asmb_receipts'], ship)
 step('SNAP+NS+NSD (refresh_dashboard.py)', ['owlery.shipment_csv', 'ns.to_headers', 'ns.to_lines', 'ns.ifir_docs'], snap_and_ns)
 step('DOCK (dock_refresh.py)', ['ns.dock_open_tos', 'ns.dock_open_pos'], dock)
 step('TRK (trk_refresh.py)', ['ns.trk_detail', 'ns.trk_backlog', 'ns.trk_excl_ids'], trk)
 step('OWLAPI (owlery_api_apply.py via shared.adapters)', ['owlery.loads'], owlapi)
+step('OWNERS_TBL + NS e (owners.py)', ['ns.to_headers'], owners)
 shutil.copy(cur, os.path.join(A.out, 'index.html'))
 if A.files:
     shutil.copy(A.files, os.path.join(A.out, 'files.txt'))

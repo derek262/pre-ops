@@ -1,4 +1,25 @@
 {
+ "drive.summit_history": {
+  "expected": null,
+  "gate": "ok",
+  "pulled_at": "2026-12-20T19:30:34Z",
+  "rows": 1,
+  "sha256": "377771f70f73414dd08e20e33bf89442669d3832127fff872e6921ca57164b91"
+ },
+ "drive.unis_nightly": {
+  "expected": null,
+  "gate": "ok",
+  "pulled_at": "2026-12-20T19:30:34Z",
+  "rows": 2,
+  "sha256": "949673e54d0459789921b233437315b30a848183a8efd65dfda14e0c9c6ce0cb"
+ },
+ "gmail.asmb_receipts": {
+  "expected": null,
+  "gate": "ok",
+  "pulled_at": "2026-12-20T19:30:34Z",
+  "rows": 20,
+  "sha256": "ea34e3af6b69e6636dedf1c5f3eea42dd2dfa6b5ede640a202c381893826af22"
+ },
  "ns.dock_open_pos": {
   "expected": 153,
   "gate": "ok",

@@ -42,7 +42,9 @@ SPEC = {
 - Steps 1-3 of the claude.ai prompt become: fresh read of the live artifact (read_file paths ["index.html"] + list_files
   into out/imd-v1/files.txt), then `python3 apps/inventory-movement-v1/build.py --date <today> --base <fresh index.html>
   --out out/imd-v1 --files out/imd-v1/files.txt`. Steps the build reports as "carried" are named in the summary with the
-  block's as-of; they are never filled by hand. Then the Playwright checks of pre/claude/dashboard_daily_refresh.md step 4.
+  block's as-of; they are never filled by hand. The build writes out/imd-v1/ship_<today>.json and asmbrec_<today>.json
+  (drive.unis_nightly must hold EVERY UNIS nightly since the last ship_state file, one --page per workbook); once the task
+  is live, copy both into state/ship_state/ and commit them with the state commit. Then the Playwright checks of pre/claude/dashboard_daily_refresh.md step 4.
 - Guard = pre/claude/dashboard_guard.py via tools/publish_gate.py inventory-movement-v1 (v1's own guard).
 - last_daily_refresh / last_result: write state/last_daily_refresh.json (not the PRE doc).""",
    parity='`python3 tools/parity.py record --date <today> --app inventory-movement-v1 --port out/imd-v1 --live <fresh index.html>` (SNAP, NS, NSD, DOCK, OWLAPI, TRK_B, TRK_D)'),

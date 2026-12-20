@@ -49,3 +49,33 @@ def write_csv(rows, path, head=None):
         if head:
             w.writerow(head)
         w.writerows(rows)
+
+
+def asmbrec_from_threads(threads, tos=None):
+    """ASMB receipt emails -> {TO: 'YYYY-MM-DD'} (earliest message date per TO), as the claude.ai refresh builds
+    asmbrec: subject 'Linus tech REC#<n> PO#TO<n>'. Only the TO right after 'PO#' counts (so 'TO35891086903' trailing
+    text and LT PO receipts are ignored); 'Recall:' messages are skipped; when tos is given, unknown TOs are dropped.
+    Dates are the message's America/Chicago date."""
+    import re, datetime as dt
+    try:
+        from zoneinfo import ZoneInfo
+        ct = ZoneInfo('America/Chicago')
+    except Exception:
+        ct = dt.timezone(dt.timedelta(hours=-6))
+    if isinstance(threads, dict):
+        threads = threads.get('threads', [])
+    out = {}
+    for t in threads:
+        for m in t.get('messages', []):
+            subj = m.get('subject') or ''
+            if subj.lower().startswith('recall') or 'REC' not in subj.upper():
+                continue
+            mm = re.search(r'PO\s*#\s*(TO\d+)\b', subj, re.I)
+            if not mm:
+                continue
+            to = mm.group(1).upper()
+            if tos is not None and to not in tos:
+                continue
+            d = dt.datetime.fromisoformat(m['date'].replace('Z', '+00:00')).astimezone(ct).date().isoformat()
+            out[to] = min(d, out.get(to) or d)
+    return out
