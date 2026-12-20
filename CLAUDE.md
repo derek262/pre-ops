@@ -19,6 +19,7 @@ One source of truth for skills, PRE docs and scripts, scheduled-task prompts and
 
 ## Standing rules (Derek; these win over any older text in a skill)
 - Lead with the answer. No recap of steps. Extras get one line at most.
+- End-of-work messages to Derek (Derek 12/20) use three sections in this order: "What you still need to do" (his actions, numbered, shortest first), "What I need your input on" (decisions only he can make, each with my recommendation), "What I can do to make you better" (improvements I can take on, each with the payoff). Leave a section out when it is empty.
 - Never count anything as shipped or received unless NetSuite shows it (IF/IR) or Derek says so. Open POs and ETAs are risk, not coverage.
 - NetSuite only through the MCP connector, never the browser.
 - Never send email or post outside Derek's DM without his explicit yes. Draft first. The Super Highway follow-ups are the one approved exception.
