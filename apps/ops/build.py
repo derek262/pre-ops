@@ -70,6 +70,7 @@ def main(a):
     backlog = {r[0]: {'since': mdy(r[1]), 'days': r[2]} for r in B['TRK']['B']}
     loads = B['OWLAPI']['loads']; extdocs = B['EXT'].get('docs', {})
 
+    lane = {r['tranid']: r for r in pull.load('ns.dock_open_tos', today)}  # NetSuite header lane for every open TO
     ids = set(B['NS']) | set(hdr) | set(B['NSD'])
     tos = {}
     for t in ids:
@@ -77,10 +78,11 @@ def main(a):
         dr = dock.get(t, [])
         out = next((r for r in dr if r['dir'] == 'out'), None); inn = next((r for r in dr if r['dir'] == 'in'), None)
         ld = loads.get(t)
+        ln = lane.get(t, {})
         rec = {'id': t, 's': ns.get('s'), 'owner': ns.get('e') or h.get('emp'), 'run': ns.get('r'), 'memo': H.unescape(h['memo']) if h.get('memo') else None,
-               'created': mdy(h.get('trandate')), 'from': (out or inn or {}).get('frm'), 'to': (out or inn or {}).get('to'),
-               'pal': (out or inn or {}).get('pal'), 'ship': iso(nd.get('ship')) or iso((out or {}).get('d')),
-               'drop': iso(nd.get('drop')) or iso((inn or {}).get('d')), 'sites': sorted({r['wh'] for r in dr}),
+               'created': mdy(h.get('trandate')), 'from': (out or inn or {}).get('frm') or ln.get('from_loc'), 'to': (out or inn or {}).get('to') or ln.get('to_loc'),
+               'pal': (out or inn or {}).get('pal') or ln.get('pal'), 'ship': iso(nd.get('ship')) or iso((out or {}).get('d')) or mdy(ln.get('ship_d')),
+               'drop': iso(nd.get('drop')) or iso((inn or {}).get('d')) or mdy(ln.get('drop_d')), 'sites': sorted({r['wh'] for r in dr}),
                'lines': lines.get(t) or [[x[0], x[1], None] for x in nd.get('lines', [])],
                'docs': sorted(docs.get(t, []), key=lambda d: d['date'] or ''), 'wh': ship.get(t) or nd.get('wh') or None,
                'load': ld and {'no': ld.get('load'), 'status': ld.get('status'), 'carrier': ld.get('carrier'),

@@ -14,17 +14,32 @@ Every artifact is a lens on the same objects. One record per TO, built once per 
 - Run: the production run the TO feeds (RULES.runs, runmap)
 Runs, warehouses, lanes and people are rollups of TO records, never separate copies.
 
-## One surface, no tabs
-There is no tab bar and no list of pages. The app is one screen that changes with what you are looking at:
-- **Left: the work queue.** One ranked list of what needs action now, from every source at once: a run at risk, a TO not shipped, a truck without an appointment, missing BOL/POD, an IF/IR overdue, a warehouse over capacity next week, a Work Board task due. Each item says why it is there and what to do.
-- **Centre: the thing you picked.** Pick a queue item, a search result or any name on screen, and the centre shows that object with everything about it in one place:
-  - a **run**: coverage per material, every inbound TO with its truck, docs and receipt, the OTIF, and the email to send;
-  - a **TO**: NetSuite lines and IF/IR, the load and tracking, the dock appointment, the paperwork state with the push/pull action, the close-out step, the owner;
-  - a **warehouse**: pallets in and out this week and month, the forecast, and the TOs and trucks behind each number;
-  - a **person**: their open TOs, the oldest ones, and what is blocked on them.
-  Every number links to the records behind it, which open in the same centre pane. Nothing opens another app.
-- **Top: one search and one filter bar** (run, site, owner, date). The filters apply to the queue and the centre at once.
-The old dashboards become data and logic inside this surface: Super Highway is the paperwork state on every TO, the Close-Out Tracker is the close-out step and its queue items, UNIS week/month and the forecast are the warehouse object, and the Work Board is tasks in the same queue linked to their runs and TOs.
+## Layout A: master page + tabs (Derek 12/20, picked from A/B/C)
+- **Design goal:** an operating system for the network (the Foundry idea). One set of objects (run, TO, load, material, warehouse, carrier, document, person) that every view reads, actions on those objects, and a master page that is the common operating picture.
+- **Mass visualization, first principles:** every area answers its core question as a chart first, list second. A run is ready when its materials are at the co-man by drop-dead. So Home shows, in order:
+  1. Production runs timeline: each TO at its drop date against drop-dead and build.
+  2. Raw material coverage per run.
+  3. IF/IR to post, by age.
+  4. Trucks by day.
+  5. Network lanes heat matrix.
+  6. Pallets by warehouse.
+  7. Open TOs by owner.
+  8. Needs action.
+
+  Every mark is clickable and lands on the same TO, run or lane. Every chart has hover detail and a "Show as table" view. Status colors are used only for state.
+- **Tab order and contents follow Inventory Movement v2** (Summary, Raw materials, Trucks, Warehouses, Scorecard, Logistics, Rules). Paperwork comes after Warehouses. Final order:
+  - Home
+  - Raw materials
+  - Trucks & IF/IR
+  - Warehouses
+  - Paperwork
+  - Scorecard
+  - Runs & checklist
+  - Rules & data
+- **Inside each tab:** it leads with "Needs action here", then what v2 put first in that tab, then the module sections.
+- **Record pages** (run, TO, site, person) group every module's sections into sub-tabs by area. A record is the same page wherever you click it.
+- **No side queue rail.** The queue lives on Home and on each tab's "Needs action here". Tab badges count urgent items.
+- **A new feature** goes into a tab or Home as a chart or section, never a new artifact.
 
 ## Build order (each step ships behind the guard, patch publish)
 1. `ops/data/TO.json`: one joined TO feed from the shared pulls, registered in v2's feed registry; parity against the current blocks.

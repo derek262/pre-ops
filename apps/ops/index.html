@@ -28,9 +28,7 @@ a{color:var(--royal)}
 .tools input{flex:1 1 220px}.tools select{flex:0 1 150px;min-width:0;font-size:15px}.top .fr{color:#c9d6ea;font-size:13px}
 .btn{min-height:40px;border-radius:8px;border:1px solid var(--royal);background:var(--royal);color:var(--bg);padding:6px 14px;cursor:pointer;font-weight:600}.btn.ghost{background:transparent;color:var(--royal)}
 input[type=text],input[type=number],input[type=date],textarea,.c select{font-size:16px;min-height:40px;border:1px solid var(--rule);border-radius:8px;padding:6px 10px;background:var(--bg)}
-.app{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);flex:1;min-height:0}
-body[data-layout=A] .app,body[data-layout=C] .app{grid-template-columns:minmax(0,1fr)}
-body[data-layout=A] .q,body[data-layout=C] .q{display:none}
+.app{display:grid;grid-template-columns:minmax(0,1fr);flex:1;min-height:0}
 .tabs{display:flex;gap:2px;overflow-x:auto;background:var(--bar);padding:0 max(16px,2vw);border-top:1px solid #23438c;flex:none}
 .tabs button{flex:none;background:none;border:0;color:#c9d6ea;padding:12px 16px;font-weight:600;cursor:pointer;border-bottom:3px solid transparent;min-height:46px}
 .tabs button[aria-current=page]{color:#fff;border-bottom-color:var(--sky)}
@@ -104,7 +102,24 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .empty{padding:40px 6px;color:var(--mute)}
 .load{padding:30px;color:var(--mute)}
 :focus-visible{outline:3px solid var(--sky);outline-offset:2px}
-@media(max-width:900px){html,body{height:auto}.app{display:block;height:auto}body[data-layout=B] .q{max-height:420px}.q{border-right:0;border-bottom:1px solid var(--rule);max-height:none}.c{overflow:visible}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.viz svg{width:100%;height:auto;display:block}.viz text{font:12px Inter,sans-serif;fill:var(--mute)}.viz .rl{font-size:13px;font-weight:600;fill:var(--ink)}
+.viz .grid{stroke:var(--rule);stroke-width:1}.viz .track{stroke:var(--rule);stroke-width:1}.viz .ref{stroke:var(--mute);stroke-width:1.5;stroke-dasharray:6 4}
+.viz .today{stroke:var(--royal);stroke-width:1.5}.viz .today-t{fill:var(--royal);font-weight:600}.viz .bld{fill:var(--royal);stroke:var(--bg);stroke-width:2}
+.viz .dot circle+circle{stroke:var(--bg);stroke-width:2}.viz .dot circle.late{stroke:var(--bad);stroke-width:2.5}.viz .dot,.viz .row{cursor:pointer}.viz .dot:hover circle+circle{r:7}.viz .row:hover .rl{fill:var(--royal);text-decoration:underline}
+.legend b{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}.k-bld{background:var(--royal);transform:rotate(45deg) scale(.75)}.k-ref{border-left:2px dashed var(--mute);width:2px!important}.k-late{border:2.5px solid var(--bad);border-radius:50%}
+#tip{position:fixed;z-index:50;display:none;max-width:340px;white-space:pre-line;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4;padding:8px 10px;border-radius:8px;pointer-events:none;box-shadow:0 4px 16px #0003}
+.tv{margin-top:8px;font-size:13px}.tv summary{cursor:pointer;color:var(--royal);min-height:32px;display:flex;align-items:center}
+.mrows{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.mrow{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:4px 0;cursor:pointer;text-align:left;min-height:32px}.mrow:hover .ml{color:var(--royal);text-decoration:underline}
+.mrow .ml{flex:0 0 200px;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mrow .hb{flex:1;display:flex;gap:2px;height:18px;min-width:0}.mrow .hb i{border-radius:4px;min-width:3px}.mrow .mv{flex:0 0 44px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.cols{display:flex;gap:10px;align-items:flex-end;height:180px}.col{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;background:none;border:0;border-radius:8px;cursor:pointer;padding:4px 0}.col[aria-pressed=true]{background:var(--tint)}
+.cv{font-weight:600;font-size:14px;min-height:20px;font-variant-numeric:tabular-nums}.cb,.cb2{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px}.cb i{width:min(24px,70%);border-radius:4px 4px 0 0;min-height:2px}.cl{font-size:12px;color:var(--mute);margin-top:4px}
+.days2{display:flex;gap:4px;height:170px;align-items:stretch}.dd{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0}.dd.wk{background:var(--panel);border-radius:6px}.cb2 i{width:min(10px,40%);border-radius:3px 3px 0 0;min-height:0}
+table.heat{border-collapse:separate;border-spacing:2px;font-size:13px}table.heat th{font-weight:600;color:var(--mute);text-align:left;padding:4px 6px;white-space:nowrap}table.heat td{padding:0}
+table.heat td button{width:56px;height:36px;border:0;border-radius:4px;cursor:pointer;font-weight:600;font-variant-numeric:tabular-nums}table.heat td button[aria-pressed=true]{outline:2px solid var(--ink)}
+.kpi{background:none;border:0;text-align:left;cursor:pointer;padding:0}.kpi:hover span{color:var(--royal);text-decoration:underline}
+@media(max-width:600px){.mrow .ml{flex-basis:120px}.days2{height:140px}.cols{height:150px}}
+@media(max-width:900px){html,body{height:auto}.app{display:block;height:auto}.q{border-right:0;border-bottom:1px solid var(--rule);max-height:none}.c{overflow:visible}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
@@ -118,17 +133,10 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <input id="search" type="search" placeholder="Find a TO, run, site, person or material" aria-label="Search" autocomplete="off">
     <select id="fOwner" aria-label="Owner"><option value="">Everyone</option></select>
     <select id="fSite" aria-label="Site"><option value="">All sites</option></select>
-    <div class="lay" id="lay" role="group" aria-label="Layout preview"><span>Layout</span><button data-lay="A">A</button><button data-lay="B">B</button><button data-lay="C">C</button></div>
   </div>
 </header>
 <nav class="tabs" id="tabs" aria-label="Areas"></nav>
 <div class="app">
-  <aside class="q" aria-label="Work queue">
-    <h2 id="qh">Needs action</h2>
-    <div class="sub" id="qs"></div>
-    <div class="chips" id="qk" role="group" aria-label="Queue filter"></div>
-    <div id="ql"></div>
-  </aside>
   <main class="c" id="main"><div class="load" id="prog">Loading data…</div></main>
 </div>
 <script>
@@ -188,9 +196,112 @@ function sections(kind, arg) {
     catch (e) { console.error(m.name, e); return {o: 99, h: `<section><p class="note">${esc(m.name)}: could not draw (${esc(e.message)})</p></section>`}; }
   }).filter(Boolean).sort((a, b) => a.o - b.o).map(x => x.h).join('');
 }
-// ---------- areas (tabs) and layouts A/B/C (preview picker until Derek picks) ----------
+// ---------- visual layer (inline SVG/HTML, no libraries; status colors only for state) ----------
+const VZ = {};
+const addD = (d, n) => { const x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() + n); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
+const dBetween = (a, b) => Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 864e5);
+const toState = x => ['RC','CL'].includes(x.s) ? 'g' : x.s === 'PR' ? 's' : x.ship && x.ship <= D.asof ? 'x' : 'w';
+const STN = {g: 'Received', s: 'Shipped, in transit', w: 'Not shipped yet', x: 'Past ship date'};
+const SCOL = {g: 'var(--good)', s: 'var(--sky)', w: 'var(--watch)', x: 'var(--bad)'};
+const tbl = (head, rows) => `<details class="tv"><summary>Show as table</summary><div class="scroll"><table class="stack"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`;
+const openTOs = () => Object.values(D.tos).filter(x => ['PF','PR'].includes(x.s) && inScope(x.id));
+
+// 1. Production runs: every TO placed at its drop date against the run's drop-dead and build dates
+function vTimeline(runs) {
+  if (!runs.length) return '<p class="note">No runs in view.</p>';
+  const lo = addD(D.asof, -14), hiRun = runs.reduce((m, r) => r.build > m ? r.build : m, addD(D.asof, 21)), hi = addD(hiRun > addD(D.asof, 60) ? addD(D.asof, 60) : hiRun, 5);
+  const L = 200, W = 1000, R = 16, rh = 40, top = 26, H = top + runs.length * rh + 8, span = Math.max(1, dBetween(lo, hi));
+  const x = d => L + (W - L - R) * Math.min(1, Math.max(0, dBetween(lo, d) / span));
+  let g = '';
+  for (let d = lo; d <= hi; d = addD(d, 7)) g += `<line x1="${x(d)}" x2="${x(d)}" y1="${top - 6}" y2="${H}" class="grid"/>${Math.abs(dBetween(d, D.asof)) > 2 ? `<text x="${x(d)}" y="14" class="ax" text-anchor="middle">${fd(d)}</text>` : ''}`;
+  const rows = [], tab = [];
+  runs.forEach((r, i) => {
+    const y = top + i * rh + rh / 2, c = runHealth(r);
+    rows.push(`<g class="row" data-go="run-${esc(slug(r.id))}" data-tip="${esc(`${r.id} · ${r.coman}\nDrop-dead ${fd(r.dropDead)} · builds ${fd(r.build)}\n${c.g} received · ${c.s} in transit · ${c.w} not shipped · ${c.x} past ship date`)}"><rect x="0" y="${y - rh / 2 + 2}" width="${L - 8}" height="${rh - 4}" fill="transparent"/>
+      <text x="0" y="${y - 2}" class="rl">${esc(r.id.length > 24 ? r.id.slice(0, 23) + '…' : r.id)}</text><text x="0" y="${y + 13}" class="ax">${esc(r.coman)} · ${r.tos.length} TOs${c.x ? ' · ' + c.x + ' late' : ''}</text></g>
+      <line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" class="track"/>`);
+    if (r.dropDead) rows.push(`<line x1="${x(r.dropDead)}" x2="${x(r.dropDead)}" y1="${y - 14}" y2="${y + 14}" class="ref" data-tip="Drop-dead ${fd(r.dropDead)}"/>`);
+    if (r.build) rows.push(`<path d="M${x(r.build)} ${y - 8}l8 8-8 8-8-8z" class="bld" data-tip="${esc(r.id)} builds ${fd(r.build)}"/>`);
+    const seen = {};
+    for (const t of r.tos) { const o = D.tos[t]; if (!o) continue; const d = o.drop || o.ship; if (!d) continue;
+      const k = toState(o), px = x(d), n = seen[Math.round(px / 6)] = (seen[Math.round(px / 6)] || 0) + 1, py = y + (n % 2 ? -1 : 1) * Math.floor(n / 2) * 6;
+      const late = r.dropDead && d > r.dropDead && k !== 'g';
+      rows.push(`<g class="dot" data-go="to-${esc(slug(t))}" data-tip="${esc(`${t} · ${STN[k]}\n${o.from || '?'} → ${o.to || '?'}\nShip ${fd(o.ship) || '?'} · drop ${fd(o.drop) || '?'}${late ? '\nLands after the drop-dead date' : ''}`)}"><circle cx="${px}" cy="${py}" r="11" fill="transparent"/><circle cx="${px}" cy="${py}" r="5.5" fill="${SCOL[k]}" class="${late ? 'late' : ''}"/></g>`);
+      tab.push([runLink(r.id), toLink(t), STN[k], fd(o.ship), fd(o.drop), late ? 'after drop-dead' : '']); }
+  });
+  const tx = x(D.asof);
+  return `${LEG}<div class="legend" style="margin-top:4px"><span><b class="k-bld"></b>Build date</span><span><b class="k-ref"></b>Drop-dead date</span><span><b class="k-late"></b>Lands after drop-dead</span></div>
+  <div class="scroll viz"><svg viewBox="0 0 ${W} ${H}" style="min-width:760px" role="img" aria-label="Production runs timeline">${g}<line x1="${tx}" x2="${tx}" y1="${top - 6}" y2="${H}" class="today"/><text x="${tx}" y="14" class="ax today-t" text-anchor="middle">Today ${fd(D.asof)}</text>${rows.join('')}</svg></div>
+  ${tbl(['Run', 'TO', 'State', 'Ship', 'Drop', 'Risk'], tab)}`;
+}
+
+// 2. Raw materials: share of each run's materials already at the co-man (NetSuite receipts), covered by transit, or not covered
+function vMaterials(runs) {
+  const rs = runs.filter(r => (r.mats || []).length);
+  if (!rs.length) return '<p class="note">No material plan loaded for these runs.</p>';
+  const tab = [];
+  const rows = rs.map(r => { const c = {g: 0, s: 0, x: 0}, miss = [];
+    for (const m of r.mats) { if (!m.need) continue; const k = m.rc >= m.need * 0.999 ? 'g' : m.rc + m.transit >= m.need * 0.999 ? 's' : 'x'; c[k]++; if (k === 'x') miss.push(m.m); tab.push([runLink(r.id), esc(m.m), n0(m.need), n0(m.rc), n0(m.transit), k === 'g' ? 'At co-man' : k === 's' ? 'In transit' : 'Not covered']); }
+    const n = c.g + c.s + c.x || 1;
+    return `<button class="mrow" data-go="run-${esc(slug(r.id))}" data-sub-to="materials" data-tip="${esc(`${r.id}\n${c.g} at the co-man · ${c.s} covered in transit · ${c.x} not covered${miss.length ? '\nNot covered: ' + miss.slice(0, 6).join(', ') + (miss.length > 6 ? ' +' + (miss.length - 6) : '') : ''}`)}">
+      <span class="ml">${esc(r.id)}</span><span class="hb">${['g','s','x'].map(k => c[k] ? `<i style="flex:${c[k]};background:${k === 'x' ? 'var(--bad)' : SCOL[k]}"></i>` : '').join('')}</span><span class="mv">${Math.round(c.g / n * 100)}%</span></button>`; });
+  return `<div class="legend"><span><i class="g"></i>At the co-man (NetSuite receipt)</span><span><i class="s"></i>Covered by stock in transit</span><span><i class="x"></i>Not covered yet</span></div>
+  <div class="mrows">${rows.join('')}</div><p class="note">Percent = materials fully received at the co-man. Open POs and ETAs are not counted as coverage.</p>${tbl(['Run', 'Material', 'Need', 'Received', 'In transit', 'State'], tab)}`;
+}
+
+// 3. IF/IR to post: delivered TOs without an IR, by days waiting
+const AGE = [['0-2', 0, 2], ['3-5', 3, 5], ['6-10', 6, 10], ['11-20', 11, 20], ['21+', 21, 1e9]];
+function vAging() {
+  const list = Object.values(D.tos).filter(x => x.closeout && inScope(x.id));
+  if (!list.length) return '<p class="note">Nothing waiting on an IF/IR.</p>';
+  const b = AGE.map(([l, a, z]) => ({l, t: list.filter(x => x.closeout.days >= a && x.closeout.days <= z).sort((p, q) => q.closeout.days - p.closeout.days)}));
+  const sel = VZ.age && b.find(x => x.l === VZ.age) || [...b].reverse().find(x => x.t.length), mx = Math.max(...b.map(x => x.t.length), 1);
+  return `<div class="cols" role="group" aria-label="Days waiting for IF/IR">${b.map(x => `<button class="col" data-vz="age" data-v="${x.l}" aria-pressed="${x === sel}" data-tip="${x.t.length} TOs delivered ${x.l} days ago without IF/IR"><span class="cv">${x.t.length}</span><span class="cb"><i style="height:${x.t.length / mx * 100}%;background:${x.l === '0-2' ? 'var(--watch)' : 'var(--bad)'}"></i></span><span class="cl">${x.l} days</span></button>`).join('')}</div>
+  ${sel ? `<p class="lbl" style="margin-top:10px">${sel.l} days · ${sel.t.length} TOs: ${sel.t.slice(0, 30).map(x => toLink(x.id) + ` <span class="note">${x.closeout.days}d</span>`).join(' · ')}${sel.t.length > 30 ? ' …' : ''}</p>` : ''}
+  ${tbl(['TO', 'Delivered', 'Days waiting', 'Owner'], list.sort((p, q) => q.closeout.days - p.closeout.days).map(x => [toLink(x.id), fd(x.closeout.since), x.closeout.days, esc(x.owner || '')]))}`;
+}
+
+// 4. Trucks by day: open TOs shipping and delivering each day, next 14 days
+function vDays() {
+  const days = days14(), o = openTOs(), sh = d => o.filter(x => x.ship === d && x.s === 'PF'), dr = d => o.filter(x => x.drop === d);
+  const mx = Math.max(1, ...days.map(d => Math.max(sh(d).length, dr(d).length)));
+  return `<div class="legend"><span><i style="background:var(--royal)"></i>Ships (still pending fulfillment)</span><span><i style="background:var(--sky)"></i>Delivers</span></div>
+  <div class="days2">${days.map(d => { const a = sh(d), z = dr(d), wk = [0, 6].includes(new Date(d + 'T12:00:00').getDay());
+    return `<div class="dd${wk ? ' wk' : ''}" data-tip="${esc(`${fd(d)}\nShips: ${a.map(x => x.id).join(', ') || 'none'}\nDelivers: ${z.map(x => x.id).join(', ') || 'none'}`)}"><span class="cv">${a.length + z.length || ''}</span><span class="cb2"><i style="height:${a.length / mx * 100}%;background:var(--royal)"></i><i style="height:${z.length / mx * 100}%;background:var(--sky)"></i></span><span class="cl">${new Date(d + 'T12:00:00').getDate()}</span></div>`; }).join('')}</div>
+  <p class="note">Days from ${fd(days[0])}; weekends shaded. Hover a day for its TOs.</p>
+  ${tbl(['Day', 'Ships', 'Delivers'], days.map(d => [fd(d), sh(d).map(x => toLink(x.id)).join(' ') || '–', dr(d).map(x => toLink(x.id)).join(' ') || '–']))}`;
+}
+
+// 5. Network lanes: open TOs from each origin to each destination
+function vLanes() {
+  const o = openTOs().filter(x => x.from && x.to); if (!o.length) return '<p class="note">No open lanes.</p>';
+  const top = (k, n) => { const c = {}; for (const x of o) c[x[k]] = (c[x[k]] || 0) + 1; const s = Object.entries(c).sort((a, b) => b[1] - a[1]).map(e => e[0]); return s.length > n ? [...s.slice(0, n - 1), 'Other'] : s; };
+  const F = top('from', 7), T = top('to', 7), key = (v, A) => A.includes(v) ? v : 'Other';
+  const cell = {}; for (const x of o) { const k = key(x.from, F) + '|' + key(x.to, T); (cell[k] ||= []).push(x); }
+  const mx = Math.max(...Object.values(cell).map(v => v.length)), sel = VZ.lane && cell[VZ.lane] ? VZ.lane : null;
+  const short = s => s.replace(/ - .*| \(.*\)/, '').slice(0, 16);
+  return `<div class="scroll"><table class="heat"><thead><tr><th>From \\ To</th>${T.map(t => `<th title="${esc(t)}">${esc(short(t))}</th>`).join('')}</tr></thead><tbody>${F.map(f => `<tr><th title="${esc(f)}">${esc(short(f))}</th>${T.map(t => { const v = cell[f + '|' + t] || [], p = v.length / mx, pal = v.reduce((a, x) => a + (+x.pal || 0), 0);
+    return `<td>${v.length ? `<button data-vz="lane" data-v="${esc(f + '|' + t)}" aria-pressed="${sel === f + '|' + t}" style="background:color-mix(in srgb,var(--royal) ${Math.round(12 + p * 80)}%,var(--bg));color:${p > .45 ? '#fff' : 'var(--ink)'}" data-tip="${esc(`${f} → ${t}\n${v.length} open TOs${pal ? ' · ' + n0(pal) + ' pallets' : ''}`)}">${v.length}</button>` : ''}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>
+  <p class="lbl" style="margin-top:8px">${sel ? `${esc(sel.replace('|', ' → '))}: ${cell[sel].map(x => toLink(x.id) + ' ' + stTag(x.s)).join(' · ')}` : 'Darker = more open TOs on the lane. Click a cell for its TOs.'}</p>`;
+}
+
+// 6. Open TOs by owner
+function vOwners() {
+  const ps = D.people.filter(p => !st.owner || p.p === st.owner).sort((a, b) => b.open - a.open), mx = Math.max(1, ...ps.map(p => p.open));
+  return `<div class="legend"><span><i class="w"></i>Pending fulfillment</span><span><i class="s"></i>Pending receipt</span></div><div class="mrows">${ps.map(p => `<button class="mrow" data-go="person-${esc(slug(p.p))}" data-tip="${esc(`${p.p}\n${p.pf} pending fulfillment · ${p.pr} pending receipt\nOldest ${p.oldest} days`)}"><span class="ml">${esc(p.p)}</span><span class="hb" style="width:${p.open / mx * 100}%;flex:none;max-width:calc(100% - 230px)">${p.pf ? `<i style="flex:${p.pf};background:var(--watch)"></i>` : ''}${p.pr ? `<i style="flex:${p.pr};background:var(--sky)"></i>` : ''}</span><span class="mv">${p.open}</span></button>`).join('')}</div>`;
+}
+
+// hover tooltip shared by every chart
+(() => { const tip = document.createElement('div'); tip.id = 'tip'; tip.setAttribute('role', 'tooltip'); document.body.appendChild(tip);
+  const on = (el, ev) => { tip.textContent = el.dataset.tip; tip.style.display = 'block'; const r = tip.getBoundingClientRect(); let lx = ev.clientX + 14, ly = ev.clientY + 14;
+    if (lx + r.width > innerWidth - 8) lx = ev.clientX - r.width - 14; if (ly + r.height > innerHeight - 8) ly = ev.clientY - r.height - 14; tip.style.left = Math.max(8, lx) + 'px'; tip.style.top = Math.max(8, ly) + 'px'; };
+  document.addEventListener('mousemove', e => { const el = e.target.closest && e.target.closest('[data-tip]'); el ? on(el, e) : tip.style.display = 'none'; });
+  document.addEventListener('focusin', e => { const el = e.target.closest && e.target.closest('[data-tip]'); if (el) { const r = el.getBoundingClientRect(); on(el, {clientX: r.left, clientY: r.bottom}); } });
+  document.addEventListener('focusout', () => tip.style.display = 'none'); })();
+
+// ---------- areas (tabs), ordered like Inventory Movement v2 ----------
 const AREA_OF = {logistics: 'runs', trucks: 'trucks', materials: 'materials', warehouses: 'warehouses', superhighway: 'paperwork', scorecard: 'scorecard', backend: 'rules'};
-const AREAS = [['home', 'Home'], ['runs', 'Runs'], ['trucks', 'Trucks & IF/IR'], ['materials', 'Materials'], ['warehouses', 'Warehouses'], ['paperwork', 'Paperwork'], ['scorecard', 'Scorecard'], ['rules', 'Rules & data']];
+const AREAS = [['home', 'Home'], ['materials', 'Raw materials'], ['trucks', 'Trucks & IF/IR'], ['warehouses', 'Warehouses'], ['paperwork', 'Paperwork'], ['scorecard', 'Scorecard'], ['runs', 'Runs & checklist'], ['rules', 'Rules & data']];
 const SUBL = {summary: 'Summary', runs: 'Checklist & boards', trucks: 'Trucks', materials: 'Materials', warehouses: 'Warehouse', paperwork: 'Paperwork', scorecard: 'Scorecard', rules: 'Rules'};
 const GROUP_AREA = {runs: 'runs', trucks: 'trucks', receipts: 'trucks', paperwork: 'paperwork', other: 'rules'};
 const OBJ_AREA = {run: 'runs', board: 'runs', to: 'trucks', load: 'trucks', trucks: 'trucks', material: 'materials', materials: 'materials', site: 'warehouses', wh: 'warehouses', dock: 'warehouses',
@@ -214,57 +325,41 @@ function areaSections(area) {  // each module's 'overview' sections now live on 
 const TAB_EMBED = {trucks: [['trucks', 'open']], materials: [['materials', 'network']]};
 function runCard(r) { const c = runHealth(r);
   return `<button class="run" data-go="run-${esc(slug(r.id))}"><h4>${esc(r.id)}</h4><div class="d">${esc(r.coman)} · builds ${fd(r.build)} · ${r.days > 1 ? r.days + ' days out' : r.days === 1 ? 'tomorrow' : r.days === 0 ? 'today' : 'building'}</div>${seg(c)}<div class="d">${r.tos.length} TOs${c.x ? ` · <b style="color:var(--bad)">${c.x} late</b>` : ''}</div></button>`; }
+const liveRuns = () => D.runs.filter(r => r.days >= -3 && (!st.owner && !st.site || r.tos.some(inScope)));
+const sec = (t, h, note) => `<section><h3>${t}</h3>${h}${note ? `<p class="note">${note}</p>` : ''}</section>`;
+const siteGrid = () => { const d = days14(); return `<div class="grid2">${Object.keys(D.sites).filter(s => !st.site || s === st.site).map(s => siteMini(s, d)).join('')}</div><p class="note">From NetSuite TO ship and drop dates. <span style="color:var(--royal)">■</span> in · <span style="color:var(--watch)">■</span> out.</p>`; };
+// tab content follows Inventory Movement v2: what v2 put first in each tab comes first here
 function tabView(area) {
   const L = Object.fromEntries(AREAS)[area], q = areaQ(area);
+  const embed = () => (TAB_EMBED[area] || []).map(([t, k]) => { if (!OBJECTS[t]) return ''; try { return OBJECTS[t].render(k) + sections(t, k); } catch (e) { console.error(e); return ''; } }).join('');
   let h = `<h2>${esc(L)}</h2>`;
-  if (q.length) h += `<section data-area="${area}"><h3>Needs action here (${q.length})</h3><div class="grid2">${qCards(q.slice(0, 6))}</div>${q.length > 6 ? `<p class="note">${q.length - 6} more in the queue.</p>` : ''}</section>`;
-  if (area === 'runs') h += `<section><h3>All runs by build date</h3>${LEG}<div class="runs" style="margin-top:10px">${D.runs.map(runCard).join('')}</div></section>`;
-  if (area === 'warehouses') { const d = days14(); h += `<section><h3>Pallets moving, next 14 days</h3><div class="grid2">${Object.keys(D.sites).filter(s => !st.site || s === st.site).map(s => siteMini(s, d)).join('')}</div></section>`; }
-  if (area === 'rules') h += '<p class="lede">How the app decides, what changed, and the data behind it.</p>' + sections('settings', null);
-  h += areaSections(area);
-  for (const [t, k] of TAB_EMBED[area] || []) if (OBJECTS[t]) { try { h += OBJECTS[t].render(k) + sections(t, k); } catch (e) { console.error(e); } }
+  if (q.length) h += `<section><h3>Needs action here (${q.length})</h3><div class="grid2">${qCards(q.slice(0, 6))}</div>${q.length > 6 ? `<details class="tv"><summary>${q.length - 6} more</summary><div class="grid2">${qCards(q.slice(6))}</div></details>` : ''}</section>`;
+  if (area === 'materials') h += sec('Raw materials at the co-man, by run', vMaterials(liveRuns())) + areaSections(area) + embed();
+  else if (area === 'trucks') h += sec('Trucks by day', vDays()) + embed() + sec('NetSuite: IFs and IRs to post', vAging(), 'Delivered with no IF/IR in NetSuite, by days waiting. Click a bar for its TOs.') + sec('Network lanes, open TOs', vLanes()) + areaSections(area);
+  else if (area === 'warehouses') h += areaSections(area) + sec('Pallets moving by warehouse, next 14 days', siteGrid());
+  else if (area === 'runs') h += sec('Production runs: every TO against drop-dead and build', vTimeline(D.runs.filter(r => r.days >= -14))) + areaSections(area) + sec('All runs by build date', `${LEG}<div class="runs" style="margin-top:10px">${D.runs.map(runCard).join('')}</div>`);
+  else if (area === 'rules') h += '<p class="lede">How the app decides, what changed, and the data behind it.</p>' + sections('settings', null) + areaSections(area);
+  else h += areaSections(area) + embed();
   return h;
 }
-function sumKPIs() {
-  const open = Object.entries(D.tos).filter(([t, x]) => ['PF','PR'].includes(x.s) && inScope(t));
-  const late = open.filter(([, x]) => x.s === 'PF' && x.ship && x.ship <= D.asof).length;
+// Home = v2 Summary: production runs, raw materials, IF/IR to post, trucks by day, then the network
+function home() {
+  const live = liveRuns(), open = openTOs(), q = queue();
+  const late = open.filter(x => x.s === 'PF' && x.ship && x.ship <= D.asof).length, noir = Object.values(D.tos).filter(x => x.closeout && inScope(x.id)).length;
+  const lateDD = live.reduce((a, r) => a + r.tos.filter(t => { const o = D.tos[t]; return o && r.dropDead && (o.drop || o.ship) > r.dropDead && toState(o) !== 'g'; }).length, 0);
   const sc = OPS.feed('scorecard'), pr = sc && sc.cats && sc.cats.pr && sc.cats.pr.mtd;
-  let pin = 0, pout = 0; for (const s in D.sites) if (!st.site || s === st.site) for (const d of days14().slice(0, 7)) { pin += D.sites[s].in[d] || 0; pout += D.sites[s].out[d] || 0; }
-  return {open: open.length, late, pr, pin, pout};
-}
-function homeA() { const q = queue(); return overview() + `<section><h3>Needs action (${q.length})</h3><div class="grid2">${qCards(q.slice(0, 10))}</div></section>`; }
-function homeB() {
-  const k = sumKPIs(), live = D.runs.filter(r => r.days >= -3);
-  const tq = areaQ('trucks'), rq = tq.filter(i => kindOf(i) === 'receipts'), trk = tq.filter(i => kindOf(i) === 'trucks');
-  const mat = allQ().filter(i => /\bmaterials?\b/i.test(i.title) && !/checklist/i.test(i.title) && qIn(i));
-  const T = (area, title, big, lbl, cls, items) => `<div class="tile"><h4><span>${esc(title)}</span><button class="lk" data-tab="${area}">Open →</button></h4><div class="big ${cls}">${big}</div><div class="lbl">${lbl}</div>${items ? qList(items, 3) : ''}</div>`;
-  const pct = k.pr && k.pr.pct != null ? k.pr.pct : null;
-  return `<h2>${k.late ? `${k.late} TOs past ship date · ${rq.length} deliveries waiting on NetSuite` : 'Network on track'}</h2>
-  <p class="lede">The operating picture: the most important thing in every area, read from one set of records. Open an area for the full detail; every TO, run and site opens the same page wherever you click it.</p>
-  <div class="tiles">
-   ${T('runs', 'Runs', live.length, `live runs · ${live.filter(r => runHealth(r).x).length} with late TOs`, '', areaQ('runs'))}
-   ${T('trucks', 'Trucks', trk.length, 'unbooked trucks or missed pickups', trk.length ? 'bad' : 'good', trk)}
-   ${T('trucks', 'IF / IR owed', rq.length, 'delivered, no IF/IR in NetSuite', rq.length ? 'bad' : 'good', rq)}
-   ${T('paperwork', 'Paperwork', areaQ('paperwork').length, 'TOs with missing or aging documents', '', areaQ('paperwork'))}
-   ${T('materials', 'Materials', mat.length, 'items flagged on material', mat.length ? 'bad' : 'good', mat)}
-   ${T('warehouses', 'Warehouses', n0(k.pin) + ' / ' + n0(k.pout), 'pallets in / out, next 7 days', '', null)}
-   ${T('scorecard', 'Scorecard', pct != null ? pct + '%' : '—', pct != null ? 'production-run trucks on time, month to date' : 'scorecard not built', pct != null && pct < 90 ? 'bad' : 'good', null)}
-  </div>
-  <section><h3>Live runs</h3>${LEG}<div class="runs" style="margin-top:10px">${live.map(runCard).join('')}</div></section>
-  <section><h3>Pallets moving, next 14 days</h3><div class="grid2">${Object.keys(D.sites).filter(s => !st.site || s === st.site).map(s => siteMini(s, days14())).join('')}</div></section>`;
-}
-function homeC() {
-  const live = D.runs.filter(r => r.days >= -3), k = sumKPIs(), all = allQ().filter(qIn);
-  const runOf = i => i.kind === 'run' ? i.obj : D.tos[i.obj]?.run;
-  const net = all.filter(i => !live.some(r => r.id === runOf(i)));
-  const B = (n, l) => `<span class="badge ${n ? 'hot' : 'ok'}">${n} ${l}</span>`;
-  return `<h2>${live.length} live runs · ${k.late} TOs past ship date</h2>
-  <p class="lede">Every live run with everything that affects it: trucks, IF/IR, paperwork and run alerts, each a click from its detail.</p>
-  <div class="grid2">${live.map(r => { const c = runHealth(r), q = all.filter(i => runOf(i) === r.id), cnt = g => q.filter(i => kindOf(i) === g).length;
-    return `<div class="rcard"><h3 style="font-size:20px;margin:0">${runLink(r.id)}</h3><div class="note">${esc(r.coman)} · builds ${fd(r.build)}</div>${seg(c)}
-      <div class="badges">${B(c.x, 'late TOs')}${B(cnt('trucks'), 'truck issues')}${B(cnt('receipts'), 'IF/IR owed')}${B(cnt('paperwork'), 'paperwork')}${B(cnt('runs'), 'run alerts')}</div>${qList(q, 4)}</div>`; }).join('')}</div>
-  <section style="margin-top:26px"><h3>Not tied to a live run (${net.length})</h3><div class="grid2">${qCards(net.slice(0, 8))}</div>${net.length > 8 ? `<p class="note">${net.length - 8} more under the area tabs.</p>` : ''}</section>
-  <section><h3>Pallets moving, next 14 days</h3><div class="grid2">${Object.keys(D.sites).filter(s => !st.site || s === st.site).map(s => siteMini(s, days14())).join('')}</div></section>`;
+  const K = (v, l, cls, go) => `<button class="kpi ${cls || ''}" ${go}><b>${v}</b><span>${l}</span></button>`;
+  return `<h2>${late ? `${late} open TOs past ship date · ${noir} deliveries waiting on NetSuite` : 'Network on track'}</h2>
+  <p class="lede">One picture of the network from one set of records. Click any dot, bar or cell to open that TO, run or lane.</p>
+  <div class="kpis">${K(open.length, 'open TOs', '', 'data-tab="trucks"')}${K(late, 'past ship date, not fulfilled', late ? 'bad' : 'good', 'data-tab="trucks"')}${K(lateDD, 'land after drop-dead', lateDD ? 'bad' : 'good', 'data-tab="runs"')}${K(noir, 'delivered, no IF/IR', noir ? 'bad' : 'good', 'data-tab="trucks"')}${K(live.length, 'live runs', '', 'data-tab="runs"')}${pr && pr.pct != null ? K(pr.pct + '%', 'run trucks on time, MTD', pr.pct < 90 ? 'bad' : 'good', 'data-tab="scorecard"') : ''}</div>
+  ${sec('Production runs', vTimeline(live))}
+  ${sec('Raw materials at the co-man', vMaterials(live))}
+  <div class="grid2">${sec('NetSuite: IFs and IRs to post', vAging())}${sec('Trucks by day', vDays())}</div>
+  ${sec('Network lanes, open TOs', vLanes())}
+  ${sec('Pallets moving by warehouse, next 14 days', siteGrid())}
+  ${sec('Open TOs by owner', vOwners())}
+  ${sec(`Needs action (${q.length})`, `<div class="grid2" id="acts">${qCards(q.slice(0, 10))}</div>${q.length > 10 ? `<p class="note">${q.length - 10} more under the tabs; tab badges count the urgent ones.</p>` : ''}`)}
+  <p class="note">Sources as of: ${Object.entries(D.sources).map(([k, v]) => esc(k) + ' ' + esc(v || 'not pulled')).join(' · ')}. Shipped and received count only when NetSuite shows it.</p>`;
 }
 function subTabs(kind) {  // object pages: one sub-tab per area that has something to say about this object
   const m = $('main'), have = [...new Set([...m.querySelectorAll(':scope > [data-area]')].map(e => e.dataset.area))].filter(a => a !== 'summary');
@@ -278,7 +373,7 @@ function subTabs(kind) {  // object pages: one sub-tab per area that has somethi
   apply(cur);
   bar.addEventListener('click', e => { const b = e.target.closest('[data-sub]'); if (b) { SUB[kind] = b.dataset.sub; apply(b.dataset.sub); } });
 }
-function applyLayout() { const L = st.layout || 'B'; document.body.dataset.layout = L; for (const b of document.querySelectorAll('[data-lay]')) b.setAttribute('aria-pressed', b.dataset.lay === L); }
+
 function after(kind, arg) { for (const n of ORDER) { const m = MODS[n]; try { m.after && m.after(kind, arg, $('main')); } catch (e) { console.error(n, e); } } }
 
 const st = { owner: '', site: '' };
@@ -307,6 +402,7 @@ function queue() {
     (i.kind === 'run' ? (!st.owner && !st.site) || D.runs.find(r => r.id === i.obj)?.tos.some(inScope) : i.kind === 'to' ? inScope(i.obj) : true));
 }
 function drawQueue() {
+  if (!$('ql')) return;
   const all = allQ().filter(i => i.kind === 'run' ? true : i.kind === 'to' ? inScope(i.obj) : true);
   $('qk').innerHTML = KINDS.filter(([k]) => k === 'all' || all.some(i => kindOf(i) === k)).map(([k, l]) => `<button class="chip" data-k="${k}" aria-pressed="${KIND === k}">${l} ${k === 'all' ? all.length : all.filter(i => kindOf(i) === k).length}</button>`).join('');
   const q = queue();
@@ -347,7 +443,7 @@ function show(id, push = true) {
     drawQueue(); m.scrollTop = 0; return;
   }
   let core;
-  try { core = !o ? ({A: homeA, B: homeB, C: homeC}[st.layout] || homeB)() : kind === 'to' ? toView(arg) : kind === 'run' ? runView(arg) : kind === 'site' ? siteView(arg) : kind === 'person' ? personView(arg)
+  try { core = !o ? home() : kind === 'to' ? toView(arg) : kind === 'run' ? runView(arg) : kind === 'site' ? siteView(arg) : kind === 'person' ? personView(arg)
     : kind === 'settings' ? '<h2>Rules, audit and backend</h2><p class="lede">How the app decides, what changed, and the data behind it.</p>' : OBJECTS[kind].render(arg); }
   catch (e) { console.error(e); core = `<p class="note">Could not draw this view: ${esc(e.message)}</p>`; }
   m.innerHTML = o ? `<div class="crumb"><button data-go="">← Home</button><span>${esc(LBL[kind] || (OBJECTS[kind] || {}).label || kind)}</span></div><div data-area="summary">${core}</div>` + sections(kind, arg) : core;
@@ -368,29 +464,6 @@ function runHealth(r) {
 const seg = c => { const n = c.g + c.s + c.w + c.x || 1; return `<div class="seg">${['g','s','w','x'].map(k => c[k] ? `<i class="${k}" style="width:${c[k] / n * 100}%"></i>` : '').join('')}</div>`; };
 const LEG = `<div class="legend"><span><i class="g"></i>Received</span><span><i class="s"></i>Shipped, in transit</span><span><i class="w"></i>Not shipped yet</span><span><i class="x"></i>Past ship date</span></div>`;
 
-function overview() {
-  const q = queue(), live = D.runs.filter(r => r.days >= -3);
-  const open = Object.entries(D.tos).filter(([t, x]) => ['PF','PR'].includes(x.s) && inScope(t));
-  const late = open.filter(([, x]) => x.s === 'PF' && x.ship && x.ship <= D.asof).length;
-  const noir = D.queue.filter(i => / no (IF\/)?IR/.test(i.title) && inScope(i.obj)).length;
-  const days14 = [...Array(14)].map((_, i) => { const d = new Date(D.asof + 'T12:00:00'); d.setDate(d.getDate() + i); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); });
-  const sites = Object.keys(D.sites).filter(s => !st.site || s === st.site);
-  return `<h2>${late ? `${late} open TO${late === 1 ? '' : 's'} past ship date, ${noir} deliveries waiting on NetSuite` : 'Network on track'}</h2>
-  <p class="lede">Everything below is the same records the queue reads: pick any run, site, owner or TO to open it here.</p>
-  <div class="kpis">
-    <div class="kpi"><b>${open.length}</b><span>open TOs</span></div>
-    <div class="kpi bad"><b>${late}</b><span>past ship date, not fulfilled</span></div>
-    <div class="kpi"><b>${noir}</b><span>delivered, no IR</span></div>
-    <div class="kpi"><b>${live.length}</b><span>live runs</span></div>
-  </div>
-  <section><h3>Runs by build date</h3>${LEG}<div class="runs" style="margin-top:10px">${live.map(r => { const c = runHealth(r);
-    return `<button class="run" data-go="run-${esc(slug(r.id))}"><h4>${esc(r.id)}</h4><div class="d">${esc(r.coman)} · builds ${fd(r.build)} · ${r.days > 1 ? r.days + ' days out' : r.days === 1 ? 'tomorrow' : r.days === 0 ? 'today' : 'building'}</div>${seg(c)}<div class="d">${r.tos.length} TOs${c.x ? ` · <b style="color:var(--bad)">${c.x} late</b>` : ''}</div></button>`; }).join('')}</div></section>
-  <section><h3>Pallets moving, next 14 days</h3><div class="grid2">${sites.map(s => siteMini(s, days14)).join('')}</div>
-  <p class="note">From NetSuite TO ship and drop dates (dock plan). <span style="color:var(--royal)">■</span> in, <span style="color:var(--watch)">■</span> out.</p></section>
-  <section><h3>Open TOs by owner</h3><div class="scroll"><table class="stack"><thead><tr><th>Owner</th><th class="n">Open</th><th class="n">Pending fulfillment</th><th class="n">Pending receipt</th><th class="n">Oldest (days)</th><th>Runs</th></tr></thead><tbody>
-  ${D.people.filter(p => !st.owner || p.p === st.owner).map(p => `<tr><td>${personLink(p.p)}</td><td class="n">${p.open}</td><td class="n">${p.pf}</td><td class="n">${p.pr}</td><td class="n">${p.oldest}</td><td>${esc(Object.entries(p.runs).map(([k, v]) => k + ' ' + v).join(', '))}</td></tr>`).join('')}</tbody></table></div></section>
-  <p class="note">Sources as of: ${Object.entries(D.sources).map(([k, v]) => esc(k) + ' ' + esc(v || 'not pulled')).join(' · ')}. Shipped and received count only when NetSuite shows it.</p>`;
-}
 function siteMini(s, days14) {
   const S = D.sites[s]; const mx = Math.max(1, ...days14.map(d => (S.in[d] || 0) + (S.out[d] || 0)));
   const tin = days14.reduce((a, d) => a + (S.in[d] || 0), 0), tout = days14.reduce((a, d) => a + (S.out[d] || 0), 0);
@@ -503,9 +576,9 @@ function searchView(s) {
 
 // ---------- wiring ----------
 document.addEventListener('click', e => {
-  const g = e.target.closest('[data-go]'); if (g) { $('search').value = ''; show(g.dataset.go); return; }
+  const g = e.target.closest('[data-go]'); if (g) { if (g.dataset.subTo) SUB[(idx[g.dataset.go] || [])[0]] = g.dataset.subTo; $('search').value = ''; show(g.dataset.go); return; }
   const tb = e.target.closest('[data-tab]'); if (tb) { $('search').value = ''; show(tb.dataset.tab === 'home' ? null : 'tab-' + tb.dataset.tab); return; }
-  const ly = e.target.closest('[data-lay]'); if (ly) { st.layout = ly.dataset.lay; save(); applyLayout(); show(CUR, false); return; }
+  const vz = e.target.closest('[data-vz]'); if (vz) { VZ[vz.dataset.vz] = VZ[vz.dataset.vz] === vz.dataset.v ? null : vz.dataset.v; const y = $('main').scrollTop, wy = scrollY; show(CUR, false); $('main').scrollTop = y; scrollTo(0, wy); return; }
   const k = e.target.closest('[data-k]'); if (k) { KIND = k.dataset.k; drawQueue(); return; }
   const a = e.target.closest('[data-mod][data-act]'); if (a && MODS[a.dataset.mod]?.on) { try { MODS[a.dataset.mod].on(a.dataset.act, a, e); } catch (err) { console.error(err); } }
 });
@@ -514,9 +587,8 @@ let tmr; $('search').addEventListener('input', e => { clearTimeout(tmr); tmr = s
 for (const [id, key] of [['fOwner', 'owner'], ['fSite', 'site']]) $(id).addEventListener('change', e => { st[key] = e.target.value; save(); show(CUR, false); });
 document.addEventListener('change', e => { const f = e.target.closest('[data-filter]'); if (f) { st[f.dataset.filter] = f.value; save(); show(CUR, false); return; }
   const a = e.target.closest('[data-mod][data-chg]'); if (a && MODS[a.dataset.mod]?.on) { try { MODS[a.dataset.mod].on(a.dataset.chg, a, e); } catch (err) { console.error(err); } } });
-applyLayout();
 addEventListener('hashchange', () => show(location.hash.slice(1) || null, false));
-addEventListener('claude:export', e => e.detail.setRows('#ql', queue().map(i => ({Item: i.title, Why: i.why, Action: i.act}))));
+addEventListener('claude:export', e => document.getElementById('acts') && e.detail.setRows('#acts', queue().map(i => ({Item: i.title, Why: i.why, Action: i.act}))));
 
 (async () => {
   try {

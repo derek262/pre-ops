@@ -87,7 +87,7 @@ def smoke(out, D):
     live = [r for r in D['runs'] if r['days'] >= -3] or D['runs']
     tos = list(D['tos'])
     pick = [t for t in ('TO3749', 'TO3594', 'TO8074') if t in D['tos']] + tos[:2]
-    routes = ['@A', '@C', '@B', '', 'settings'] + ['tab-' + a for a in ('runs', 'trucks', 'materials', 'warehouses', 'paperwork', 'scorecard', 'rules')] + ['run-' + sl(r['id']) for r in live[:3]] + ['to-' + sl(t) for t in pick] + \
+    routes = ['', 'settings'] + ['tab-' + a for a in ('runs', 'trucks', 'materials', 'warehouses', 'paperwork', 'scorecard', 'rules')] + ['run-' + sl(r['id']) for r in live[:3]] + ['to-' + sl(t) for t in pick] + \
              ['site-' + sl(s) for s in list(D['sites'])[:2]] + ['person-' + sl(D['people'][0]['p'])] + \
              [i['go'] for i in D['queue'] if i.get('go')][:5]
     with tempfile.NamedTemporaryFile('w', suffix='.js', delete=False) as f:
