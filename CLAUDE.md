@@ -28,3 +28,4 @@ One source of truth for skills, PRE docs and scripts, scheduled-task prompts and
 - When steps are for Derek to do himself, give a short numbered list of the next actions only.
 - A comment Derek gives once is a standing rule. Write it into the skill that owns it, in the same session, as a commit.
 - Copy files and data by script. Never retype a doc, a prompt or a JSON block.
+- Every artifact publish: build, then `python3 tools/publish_gate.py <app> <out dir>` (runs the app's guard; IMD v1 uses pre/claude/dashboard_guard.py, v2 uses tools/dashboard_guard.py), then publish_files in patch mode. The PreToolUse hook in .claude/settings.json blocks a publish without a passing guard record, mode replace, and publish_version/edit_version on any app. Never bypass it.

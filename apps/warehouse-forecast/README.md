@@ -24,7 +24,7 @@ python3 build_module.py <dataset_dir> <code_dir> <out_dir> "<Mon d, yyyy>" (buil
 
 ## Guard (mandatory before every publish)
 ```
-python3 tools/dashboard_guard.py <IMD out.html> --files files.txt (module is written into IMD) + Playwright checks in the task
+python3 pre/claude/dashboard_guard.py <IMD v1 out.html> --files files.txt (module is written into IMD v1) + Playwright checks in the task
 ```
 
 ## Publish

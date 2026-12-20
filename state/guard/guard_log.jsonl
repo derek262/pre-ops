@@ -1,0 +1,2 @@
+{"app": "shell", "out": "/home/user/pre-ops/apps/shell", "passed": true, "at": 1797793014.8563194, "tail": ["shell guard OK"], "slug": null}
+{"app": "shell", "out": "/home/user/pre-ops/apps/shell", "passed": true, "at": 1797793020.380343, "tail": ["shell guard OK"], "slug": null}

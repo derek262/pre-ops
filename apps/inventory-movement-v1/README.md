@@ -45,7 +45,7 @@ python3 apps/inventory-movement-v1/build.py --date <YYYY-MM-DD> --base <fresh re
 
 ## Guard (mandatory before every publish)
 ```
-python3 tools/dashboard_guard.py out/imd-v1/index.html --files out/imd-v1/files.txt
+python3 pre/claude/dashboard_guard.py out/imd-v1/index.html --files out/imd-v1/files.txt  (v1's own guard; identical to the live build/dashboard_guard.py.txt. tools/dashboard_guard.py is the v2 split-page guard and fails on v1 by design until the Shipments merge)
 ```
 
 ## Publish

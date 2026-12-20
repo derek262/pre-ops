@@ -3,104 +3,287 @@
   "apps": {
     "inventory-movement-v1": {
       "tab": "Inventory Movement v1",
-      "slug": "54a6e8ec-ac9e-474f-8393-5625537fb384", "url": "https://claude.ai/artifact/BTHXaTha2T4wqWrq4ZaaLB", "read": "org",
+      "slug": "54a6e8ec-ac9e-474f-8393-5625537fb384",
+      "url": "https://claude.ai/artifact/BTHXaTha2T4wqWrq4ZaaLB",
+      "read": "org",
       "dir": "apps/inventory-movement-v1",
-      "sources": ["apps/inventory-movement-v1/index.html", "apps/inventory-movement-v1/lg/engine-exit.html", "apps/inventory-movement-v1/x/*.json", "apps/inventory-movement-v1/build/*.py.txt",
-                  "pre/claude/refresh_dashboard.py", "pre/claude/ship_signals.py", "pre/claude/trk_refresh.py", "pre/claude/dock_refresh.py", "pre/claude/docs_from_index.py",
-                  "pre/claude/wh_forecast_patch.py", "pre/claude/snap_add_epogee.py", "pre/claude/owlery_api_apply.py", "pre/claude/runmap.json", "pre/claude/ship_state/"],
-      "pulls": ["ns.to_headers", "ns.to_lines", "ns.ifir_docs", "ns.dock_open_tos", "ns.dock_open_pos", "ns.trk_backlog", "ns.trk_detail", "ns.trk_summary", "ns.trk_excl_ids", "owlery.shipment_csv", "owlery.epogee_csv", "owlery.loads", "drive.unis_nightly", "drive.summit_history", "drive.freight_index", "gmail.asmb_receipts"],
+      "sources": [
+        "apps/inventory-movement-v1/index.html",
+        "apps/inventory-movement-v1/lg/engine-exit.html",
+        "apps/inventory-movement-v1/x/*.json",
+        "apps/inventory-movement-v1/build/*.py.txt",
+        "pre/claude/refresh_dashboard.py",
+        "pre/claude/ship_signals.py",
+        "pre/claude/trk_refresh.py",
+        "pre/claude/dock_refresh.py",
+        "pre/claude/docs_from_index.py",
+        "pre/claude/wh_forecast_patch.py",
+        "pre/claude/snap_add_epogee.py",
+        "pre/claude/owlery_api_apply.py",
+        "pre/claude/runmap.json",
+        "pre/claude/ship_state/"
+      ],
+      "pulls": [
+        "ns.to_headers",
+        "ns.to_lines",
+        "ns.ifir_docs",
+        "ns.dock_open_tos",
+        "ns.dock_open_pos",
+        "ns.trk_backlog",
+        "ns.trk_detail",
+        "ns.trk_summary",
+        "ns.trk_excl_ids",
+        "owlery.shipment_csv",
+        "owlery.epogee_csv",
+        "owlery.loads",
+        "drive.unis_nightly",
+        "drive.summit_history",
+        "drive.freight_index",
+        "gmail.asmb_receipts"
+      ],
       "build": "python3 apps/inventory-movement-v1/build.py --date <YYYY-MM-DD> --base <fresh read dir> --out out/imd-v1",
-      "guard": "python3 tools/dashboard_guard.py out/imd-v1/index.html --files out/imd-v1/files.txt",
-      "publish": {"mode": "patch", "files": ["index.html"]},
+      "guard": "python3 pre/claude/dashboard_guard.py out/imd-v1/index.html --files out/imd-v1/files.txt  (v1's own guard; identical to the live build/dashboard_guard.py.txt. tools/dashboard_guard.py is the v2 split-page guard and fails on v1 by design until the Shipments merge)",
+      "publish": {
+        "mode": "patch",
+        "files": [
+          "index.html"
+        ]
+      },
       "task": "tasks/pre-dashboard-daily-refresh-cloud.md",
-      "parity": ["SNAP", "NS", "NSD", "DOCK", "OWLAPI"]
+      "parity": [
+        "SNAP",
+        "NS",
+        "NSD",
+        "DOCK",
+        "OWLAPI"
+      ]
     },
     "inventory-movement-v2": {
       "tab": "Inventory Movement v2",
-      "slug": "66dda2e6-3a66-4bbc-ad52-e5194eedd601", "url": "https://claude.ai/artifact/DhjYq2rhSZ5ixdwoAsj8rU", "read": "owner",
+      "slug": "66dda2e6-3a66-4bbc-ad52-e5194eedd601",
+      "url": "https://claude.ai/artifact/DhjYq2rhSZ5ixdwoAsj8rU",
+      "read": "owner",
       "dir": "dashboards/inventory-movement-v2",
       "note": "Verified copy stays in dashboards/inventory-movement-v2 (not moved). Split page: index.html + data/*.json, joined and split by tools/imd_join.py / imd_split.py.",
-      "sources": ["dashboards/inventory-movement-v2/index.html", "dashboards/inventory-movement-v2/data/*.json", "dashboards/inventory-movement-v2/build/*.txt", "tools/imd_join.py", "tools/imd_split.py"],
-      "pulls": ["ns.to_headers", "ns.to_lines", "ns.ifir_docs", "ns.dock_open_tos", "ns.dock_open_pos", "owlery.shipment_csv", "owlery.loads", "drive.freight_index"],
+      "sources": [
+        "dashboards/inventory-movement-v2/index.html",
+        "dashboards/inventory-movement-v2/data/*.json",
+        "dashboards/inventory-movement-v2/build/*.txt",
+        "tools/imd_join.py",
+        "tools/imd_split.py"
+      ],
+      "pulls": [
+        "ns.to_headers",
+        "ns.to_lines",
+        "ns.ifir_docs",
+        "ns.dock_open_tos",
+        "ns.dock_open_pos",
+        "owlery.shipment_csv",
+        "owlery.loads",
+        "drive.freight_index"
+      ],
       "build": "python3 tools/imd_join.py <fresh read dir> joined.html; apply the v1 data refresh to joined.html; python3 tools/imd_split.py joined.html out/imd-v2 --registry <fresh read dir>/data/_registry.json",
       "guard": "python3 tools/dashboard_guard.py out/imd-v2/index.html --files out/imd-v2/files.txt",
-      "publish": {"mode": "patch", "files": ["data/*.json", "data/_manifest.json", "index.html (only if page code changed)"]},
+      "publish": {
+        "mode": "patch",
+        "files": [
+          "data/*.json",
+          "data/_manifest.json",
+          "index.html (only if page code changed)"
+        ]
+      },
       "task": null,
-      "parity": ["SNAP", "NS", "NSD", "DOCK"]
+      "parity": [
+        "SNAP",
+        "NS",
+        "NSD",
+        "DOCK"
+      ]
     },
     "super-highway": {
       "tab": "Super Highway",
-      "slug": "6e62b4ae-5b61-49b2-a490-8d2aff0e3eb7", "url": "https://claude.ai/artifact/EdbHQ7qRAdzcRkshiEeb8a", "read": "org",
+      "slug": "6e62b4ae-5b61-49b2-a490-8d2aff0e3eb7",
+      "url": "https://claude.ai/artifact/EdbHQ7qRAdzcRkshiEeb8a",
+      "read": "org",
       "dir": "apps/super-highway",
-      "sources": ["apps/super-highway/index.html", "apps/super-highway/shw.json", "pre/claude/super_highway/*.py", "pre/claude/super_highway/template.html", "pre/claude/super_highway/index_head.html", "pre/claude/super_highway/*.json", "pre/claude/super_highway/RUNBOOK.md", "pre/claude/super_highway/RUNBOOK_doc_check.md"],
-      "pulls": ["ns.to_headers", "ns.to_lines", "ns.ifir_docs", "owlery.shipment_csv", "drive.unis_nightly", "drive.freight_index", "gmail.summit_history"],
+      "sources": [
+        "apps/super-highway/index.html",
+        "apps/super-highway/shw.json",
+        "pre/claude/super_highway/*.py",
+        "pre/claude/super_highway/template.html",
+        "pre/claude/super_highway/index_head.html",
+        "pre/claude/super_highway/*.json",
+        "pre/claude/super_highway/RUNBOOK.md",
+        "pre/claude/super_highway/RUNBOOK_doc_check.md"
+      ],
+      "pulls": [
+        "ns.to_headers",
+        "ns.to_lines",
+        "ns.ifir_docs",
+        "owlery.shipment_csv",
+        "drive.unis_nightly",
+        "drive.freight_index",
+        "gmail.summit_history"
+      ],
       "build": "see tasks/super-highway-board-refresh.md steps 3-6 (build.py, doc_check.py, ns_truth.py, wms_qty.py, apply_checks.py from pre/claude/super_highway/)",
       "guard": "python3 tools/shw_guard.py out/shw/index.html out/shw/shw.json",
-      "publish": {"mode": "patch", "files": ["index.html", "shw.json"]},
+      "publish": {
+        "mode": "patch",
+        "files": [
+          "index.html",
+          "shw.json"
+        ]
+      },
       "task": "tasks/super-highway-board-refresh.md",
-      "parity": ["shw.rows", "shw.missing_past_due"]
+      "parity": [
+        "shw.rows",
+        "shw.missing_past_due"
+      ]
     },
     "unis-month-view": {
       "tab": "UNIS Month View",
-      "slug": "8a4e1e9e-d112-4e84-be6a-5a353a7beadd", "url": "https://claude.ai/artifact/J5Z7GbsRy94mWoPFC5vA8U", "read": "users",
+      "slug": "8a4e1e9e-d112-4e84-be6a-5a353a7beadd",
+      "url": "https://claude.ai/artifact/J5Z7GbsRy94mWoPFC5vA8U",
+      "read": "users",
       "dir": "apps/unis-month-view",
       "note": "Data-type artifact: the page comes from the type; content is the datasets collection (db) pointing at uploaded JSON blobs. Repo holds the page export and dataset docs.",
-      "sources": ["apps/unis-month-view/index.html", "apps/unis-month-view/datasets/*.json", "pre/claude/unis-engine/engine.py", "pre/context/UNIS-Forecast-Model-v2.md"],
-      "pulls": ["ns.unis_open_pos_tos", "owlery.shipment_csv", "drive.unis_nightly", "vasari.run_outs"],
+      "sources": [
+        "apps/unis-month-view/index.html",
+        "apps/unis-month-view/datasets/*.json",
+        "pre/claude/unis-engine/engine.py",
+        "pre/context/UNIS-Forecast-Model-v2.md"
+      ],
+      "pulls": [
+        "ns.unis_open_pos_tos",
+        "owlery.shipment_csv",
+        "drive.unis_nightly",
+        "vasari.run_outs"
+      ],
       "build": "tasks/warehouse-forecast-email-drafts.md STEP 3-4 (engine.py, export.py, why.py)",
       "guard": "python3 tools/dataset_guard.py <dataset dir>",
-      "publish": {"mode": "datasets", "files": []},
+      "publish": {
+        "mode": "datasets",
+        "files": []
+      },
       "task": "tasks/warehouse-forecast-email-drafts.md",
-      "parity": ["weeks.in_total", "weeks.out_total"]
+      "parity": [
+        "weeks.in_total",
+        "weeks.out_total"
+      ]
     },
     "unis-this-week": {
       "tab": "UNIS This Week",
-      "slug": "bc5a6909-c1a4-4314-9853-d052ffe3ceca", "url": "https://claude.ai/artifact/QG175VbZxBKmrgvgkrX7vH", "read": "owner",
+      "slug": "bc5a6909-c1a4-4314-9853-d052ffe3ceca",
+      "url": "https://claude.ai/artifact/QG175VbZxBKmrgvgkrX7vH",
+      "read": "owner",
       "dir": "apps/unis-this-week",
       "note": "Data-type artifact (same as UNIS Month View).",
-      "sources": ["apps/unis-this-week/index.html", "apps/unis-this-week/datasets/*.json"],
-      "pulls": ["ns.unis_open_pos_tos", "owlery.shipment_csv", "drive.unis_nightly"],
+      "sources": [
+        "apps/unis-this-week/index.html",
+        "apps/unis-this-week/datasets/*.json"
+      ],
+      "pulls": [
+        "ns.unis_open_pos_tos",
+        "owlery.shipment_csv",
+        "drive.unis_nightly"
+      ],
       "build": "tasks/warehouse-forecast-email-drafts.md STEP 4",
       "guard": "python3 tools/dataset_guard.py <dataset dir>",
-      "publish": {"mode": "datasets", "files": []},
+      "publish": {
+        "mode": "datasets",
+        "files": []
+      },
       "task": "tasks/warehouse-forecast-email-drafts.md",
-      "parity": ["weeks.in_total", "weeks.out_total"]
+      "parity": [
+        "weeks.in_total",
+        "weeks.out_total"
+      ]
     },
     "warehouse-forecast": {
       "tab": "Warehouse Forecast",
-      "slug": "83a2faea-d624-46d9-90b0-b38334181165", "url": "https://claude.ai/artifact/HFo12daycBFzBVkbX6nDMN", "read": "users",
+      "slug": "83a2faea-d624-46d9-90b0-b38334181165",
+      "url": "https://claude.ai/artifact/HFo12daycBFzBVkbX6nDMN",
+      "read": "users",
       "dir": "apps/warehouse-forecast",
       "note": "Warehouses-tab module preview; the same module is patched into IMD v1 by wh_forecast_patch.py. Engine docs still missing from the repo: claude/unis-engine/* except engine.py (see HANDOFF.md).",
-      "sources": ["pre/claude/unis-engine/engine.py", "pre/claude/wh_forecast_patch.py", ".claude/skills/warehouse-inventory-movement-forecasting/SKILL.md", "pre/context/UNIS-Forecast-Model-v2.md"],
-      "pulls": ["ns.unis_open_pos_tos", "owlery.shipment_csv", "drive.unis_nightly", "vasari.run_outs"],
+      "sources": [
+        "pre/claude/unis-engine/engine.py",
+        "pre/claude/wh_forecast_patch.py",
+        ".claude/skills/warehouse-inventory-movement-forecasting/SKILL.md",
+        "pre/context/UNIS-Forecast-Model-v2.md"
+      ],
+      "pulls": [
+        "ns.unis_open_pos_tos",
+        "owlery.shipment_csv",
+        "drive.unis_nightly",
+        "vasari.run_outs"
+      ],
       "build": "python3 build_module.py <dataset_dir> <code_dir> <out_dir> \"<Mon d, yyyy>\" (build_module.py not yet in repo)",
-      "guard": "python3 tools/dashboard_guard.py <IMD out.html> --files files.txt (module is written into IMD) + Playwright checks in the task",
-      "publish": {"mode": "patch", "files": ["index.html"]},
+      "guard": "python3 pre/claude/dashboard_guard.py <IMD v1 out.html> --files files.txt (module is written into IMD v1) + Playwright checks in the task",
+      "publish": {
+        "mode": "patch",
+        "files": [
+          "index.html"
+        ]
+      },
       "task": "tasks/warehouse-forecast-email-drafts.md",
-      "parity": ["forecast.pallets_in", "forecast.pallets_out"]
+      "parity": [
+        "forecast.pallets_in",
+        "forecast.pallets_out"
+      ]
     },
     "closeout-tracker": {
       "tab": "Close-Out Tracker",
-      "slug": "8d0c6bf6-031a-4cdd-9c5f-bea022e31829", "url": "https://claude.ai/artifact/JRChwgLCDPT9gByvusRX6p", "read": "org",
+      "slug": "8d0c6bf6-031a-4cdd-9c5f-bea022e31829",
+      "url": "https://claude.ai/artifact/JRChwgLCDPT9gByvusRX6p",
+      "read": "org",
       "dir": "apps/closeout-tracker",
-      "sources": ["apps/closeout-tracker/index.html", "apps/closeout-tracker/build/gen.py.txt", "apps/closeout-tracker/build/tpl.html.txt"],
-      "pulls": ["ns.trk_backlog", "ns.trk_detail", "ns.trk_summary", "ns.trk_excl_ids", "ns.trk_excl_backlog"],
+      "sources": [
+        "apps/closeout-tracker/index.html",
+        "apps/closeout-tracker/build/gen.py.txt",
+        "apps/closeout-tracker/build/tpl.html.txt"
+      ],
+      "pulls": [
+        "ns.trk_backlog",
+        "ns.trk_detail",
+        "ns.trk_summary",
+        "ns.trk_excl_ids",
+        "ns.trk_excl_backlog"
+      ],
       "build": "python3 apps/closeout-tracker/build.py --date <YYYY-MM-DD> --out out/closeout",
       "guard": "python3 tools/closeout_guard.py out/closeout/index.html",
-      "publish": {"mode": "patch", "files": ["index.html"]},
+      "publish": {
+        "mode": "patch",
+        "files": [
+          "index.html"
+        ]
+      },
       "task": "tasks/netsuite-closeout.md",
-      "parity": ["backlog_tos", "docs"]
+      "parity": [
+        "backlog_tos",
+        "docs"
+      ]
     },
     "work-board": {
       "tab": "Work Board",
-      "slug": "0d2d3dc1-c271-492b-9312-ec8dbfd96c67", "url": "https://claude.ai/artifact/2dNdFP3mFW77armVvU3vNJ", "read": "owner",
+      "slug": "0d2d3dc1-c271-492b-9312-ec8dbfd96c67",
+      "url": "https://claude.ai/artifact/2dNdFP3mFW77armVvU3vNJ",
+      "read": "owner",
       "dir": "apps/work-board",
       "note": "Interactive board (window.claude storage); edited by the /workboard skill in chat. No scheduled pull.",
-      "sources": ["apps/work-board/index.html", ".claude/skills/workboard/SKILL.md"],
+      "sources": [
+        "apps/work-board/index.html",
+        ".claude/skills/workboard/SKILL.md"
+      ],
       "pulls": [],
       "build": "none (page is the source)",
       "guard": "python3 tools/shell_guard.py --page apps/work-board/index.html",
-      "publish": {"mode": "patch", "files": ["index.html"]},
+      "publish": {
+        "mode": "patch",
+        "files": [
+          "index.html"
+        ]
+      },
       "task": null,
       "parity": []
     }

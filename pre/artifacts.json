@@ -356,5 +356,17 @@
     "url": null,
     "read": "type",
     "note": "artifact type id, not an artifact; used with describe_type"
+  },
+  "29a02b0d-aff5-4104-a56f-d55ae3e85f48": {
+    "title": "PRE Ops",
+    "slug": "29a02b0d-aff5-4104-a56f-d55ae3e85f48",
+    "url": "https://claude.ai/artifact/698LqkwdWQZ3MNdqgbjpf1",
+    "read": "owner"
+  },
+  "698LqkwdWQZ3MNdqgbjpf1": {
+    "title": "PRE Ops",
+    "slug": "29a02b0d-aff5-4104-a56f-d55ae3e85f48",
+    "url": "https://claude.ai/artifact/698LqkwdWQZ3MNdqgbjpf1",
+    "read": "owner"
   }
 }
