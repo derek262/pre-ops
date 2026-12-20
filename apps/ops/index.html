@@ -14,7 +14,7 @@
 --good:light-dark(#0b7a53,#3cc48a);--watch:light-dark(#c9740a,#f2a04a);--bad:light-dark(#c8102e,#ff6b7d);--idle:light-dark(#9aa9b8,#6f8499);--bar:light-dark(#0d2c71,#0d2c71)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
+html,body{height:100%}body{display:flex;flex-direction:column}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.1;margin:0}
 button,input,select{font:inherit;color:inherit}
@@ -25,11 +25,30 @@ a{color:var(--royal)}
 .top .fresh b{color:#fff;font-weight:600}.top .fresh .old b{color:#ffc56b}
 .tools{display:flex;gap:8px;flex:1 1 560px;flex-wrap:wrap}
 .tools input,.tools select{height:44px;border-radius:8px;border:0;padding:0 12px;font-size:16px;background:#fff;color:#0a1c2b}
-.tools input{flex:1 1 220px}.tools select{flex:0 1 170px}
-.gear{height:44px;border-radius:8px;border:1px solid #6d86bd;background:transparent;color:#fff;padding:0 12px;cursor:pointer}
+.tools input{flex:1 1 220px}.tools select{flex:0 1 150px;min-width:0;font-size:15px}.top .fr{color:#c9d6ea;font-size:13px}
 .btn{min-height:40px;border-radius:8px;border:1px solid var(--royal);background:var(--royal);color:var(--bg);padding:6px 14px;cursor:pointer;font-weight:600}.btn.ghost{background:transparent;color:var(--royal)}
 input[type=text],input[type=number],input[type=date],textarea,.c select{font-size:16px;min-height:40px;border:1px solid var(--rule);border-radius:8px;padding:6px 10px;background:var(--bg)}
-.app{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);height:calc(100% - 68px)}
+.app{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);flex:1;min-height:0}
+body[data-layout=A] .app,body[data-layout=C] .app{grid-template-columns:minmax(0,1fr)}
+body[data-layout=A] .q,body[data-layout=C] .q{display:none}
+.tabs{display:flex;gap:2px;overflow-x:auto;background:var(--bar);padding:0 max(16px,2vw);border-top:1px solid #23438c;flex:none}
+.tabs button{flex:none;background:none;border:0;color:#c9d6ea;padding:12px 16px;font-weight:600;cursor:pointer;border-bottom:3px solid transparent;min-height:46px}
+.tabs button[aria-current=page]{color:#fff;border-bottom-color:var(--sky)}
+.tabs button b{display:inline-block;min-width:20px;margin-left:6px;padding:0 6px;border-radius:9px;background:#c8102e;color:#fff;font-size:12px;line-height:18px}
+.lay{display:flex;align-items:center;gap:4px;color:#c9d6ea;font-size:13px}.lay span{margin-right:2px}.lay button{height:44px;min-width:40px;border-radius:8px;border:1px solid #6d86bd;background:transparent;color:#fff;cursor:pointer;font-weight:600}
+.lay button[aria-pressed=true]{background:#fff;color:#0d2c71}
+.subt{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px;border-bottom:1px solid var(--rule);padding-bottom:10px}
+.subt button{border:1px solid var(--rule);background:var(--bg);border-radius:999px;padding:6px 14px;min-height:38px;cursor:pointer;font-size:14px}
+.subt button[aria-pressed=true]{background:var(--royal);color:var(--bg);border-color:var(--royal)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px;margin:0 0 26px}
+.tile{border:1px solid var(--rule);border-radius:12px;padding:14px 16px;background:var(--bg);display:flex;flex-direction:column;gap:6px;min-width:0}
+.tile h4{margin:0;font-size:15px;display:flex;justify-content:space-between;gap:8px}.tile h4 .lk{font-size:13px}
+.tile .big{font:700 34px/1 "Inter Tight",Inter,sans-serif}.tile .big.bad{color:var(--bad)}.tile .big.good{color:var(--good)}
+.tile ul,.rcard ul{list-style:none;margin:4px 0 0;padding:0;font-size:13px}.tile li,.rcard li{padding:5px 0;border-top:1px solid var(--rule);overflow-wrap:anywhere}
+.lbl{font-size:13px;color:var(--mute)}
+.rcard{border:1px solid var(--rule);border-radius:12px;padding:16px;background:var(--bg);min-width:0}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.badge{font-size:12px;font-weight:600;border-radius:6px;padding:3px 8px;background:var(--panel);color:var(--mute)}.badge.hot{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}.badge.ok{background:color-mix(in srgb,var(--good) 14%,transparent);color:var(--good)}
 .q{border-right:1px solid var(--rule);background:var(--panel);overflow-y:auto;padding:14px 12px 40px}
 .q h2{font-size:20px;padding:4px 6px 2px}.q .sub{color:var(--mute);font-size:13px;padding:0 6px 10px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 6px 10px}
@@ -85,7 +104,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .empty{padding:40px 6px;color:var(--mute)}
 .load{padding:30px;color:var(--mute)}
 :focus-visible{outline:3px solid var(--sky);outline-offset:2px}
-@media(max-width:900px){html,body{height:auto}.app{display:block;height:auto}.q{border-right:0;border-bottom:1px solid var(--rule);max-height:none}.c{overflow:visible}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){html,body{height:auto}.app{display:block;height:auto}body[data-layout=B] .q{max-height:420px}.q{border-right:0;border-bottom:1px solid var(--rule);max-height:none}.c{overflow:visible}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
@@ -99,9 +118,10 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <input id="search" type="search" placeholder="Find a TO, run, site, person or material" aria-label="Search" autocomplete="off">
     <select id="fOwner" aria-label="Owner"><option value="">Everyone</option></select>
     <select id="fSite" aria-label="Site"><option value="">All sites</option></select>
-    <button id="gear" class="gear" type="button">Rules &amp; backend</button>
+    <div class="lay" id="lay" role="group" aria-label="Layout preview"><span>Layout</span><button data-lay="A">A</button><button data-lay="B">B</button><button data-lay="C">C</button></div>
   </div>
 </header>
+<nav class="tabs" id="tabs" aria-label="Areas"></nav>
 <div class="app">
   <aside class="q" aria-label="Work queue">
     <h2 id="qh">Needs action</h2>
@@ -164,10 +184,101 @@ function store(name) {
 }
 function sections(kind, arg) {
   return ORDER.map(n => MODS[n]).filter(m => m.sections && m.sections[kind]).map(m => {
-    try { const r = m.sections[kind](arg); return r ? {o: r.order ?? 50, h: `<section data-from="${esc(m.name)}"${r.id ? ` id="${esc(r.id)}"` : ''}>${r.title ? `<h3>${esc(r.title)}</h3>` : ''}${r.html}</section>`} : null; }
+    try { const r = m.sections[kind](arg); return r ? {o: r.order ?? 50, h: `<section data-from="${esc(m.name)}" data-area="${esc(AREA_OF[m.name] || 'summary')}"${r.id ? ` id="${esc(r.id)}"` : ''}>${r.title ? `<h3>${esc(r.title)}</h3>` : ''}${r.html}</section>`} : null; }
     catch (e) { console.error(m.name, e); return {o: 99, h: `<section><p class="note">${esc(m.name)}: could not draw (${esc(e.message)})</p></section>`}; }
   }).filter(Boolean).sort((a, b) => a.o - b.o).map(x => x.h).join('');
 }
+// ---------- areas (tabs) and layouts A/B/C (preview picker until Derek picks) ----------
+const AREA_OF = {logistics: 'runs', trucks: 'trucks', materials: 'materials', warehouses: 'warehouses', superhighway: 'paperwork', scorecard: 'scorecard', backend: 'rules'};
+const AREAS = [['home', 'Home'], ['runs', 'Runs'], ['trucks', 'Trucks & IF/IR'], ['materials', 'Materials'], ['warehouses', 'Warehouses'], ['paperwork', 'Paperwork'], ['scorecard', 'Scorecard'], ['rules', 'Rules & data']];
+const SUBL = {summary: 'Summary', runs: 'Checklist & boards', trucks: 'Trucks', materials: 'Materials', warehouses: 'Warehouse', paperwork: 'Paperwork', scorecard: 'Scorecard', rules: 'Rules'};
+const GROUP_AREA = {runs: 'runs', trucks: 'trucks', receipts: 'trucks', paperwork: 'paperwork', other: 'rules'};
+const OBJ_AREA = {run: 'runs', board: 'runs', to: 'trucks', load: 'trucks', trucks: 'trucks', material: 'materials', materials: 'materials', site: 'warehouses', wh: 'warehouses', dock: 'warehouses',
+  shto: 'paperwork', docsite: 'paperwork', carrier: 'scorecard', ship: 'scorecard', settings: 'rules', tms: 'rules', person: 'home'};
+const SUB = {};
+const qIn = i => i.kind === 'run' ? (!st.owner && !st.site) || D.runs.find(r => r.id === i.obj)?.tos.some(inScope) : i.kind === 'to' ? inScope(i.obj) : true;
+const areaQ = a => allQ().filter(i => GROUP_AREA[kindOf(i)] === a && qIn(i));
+const qGo = i => i.go || (i.kind === 'run' ? 'run-' : 'to-') + slug(i.obj);
+const qList = (items, n) => items.length ? `<ul>${items.slice(0, n).map(i => `<li><button class="lk" data-go="${esc(qGo(i))}">${esc(i.title)}</button><div class="lbl">${esc(i.why)}</div></li>`).join('')}</ul>` : '<p class="lbl">Nothing needs action.</p>';
+const qCards = items => items.map(i => `<button class="item ${i.sev >= 70 ? 'hi' : i.sev < 55 ? 'lo' : ''}" data-go="${esc(qGo(i))}"><b>${esc(i.title)}</b><span class="why">${esc(i.why)}</span><div class="act">${esc(i.act)}</div></button>`).join('');
+const days14 = () => [...Array(14)].map((_, i) => { const d = new Date(D.asof + 'T12:00:00'); d.setDate(d.getDate() + i); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); });
+function drawTabs(area) {
+  $('tabs').innerHTML = AREAS.map(([a, l]) => { const n = a === 'home' ? 0 : areaQ(a).filter(i => i.sev >= 65).length;
+    return `<button data-tab="${a}" aria-current="${a === area ? 'page' : 'false'}">${esc(l)}${n ? `<b>${n}</b>` : ''}</button>`; }).join('');
+}
+function areaSections(area) {  // each module's 'overview' sections now live on its area's tab
+  return ORDER.filter(n => AREA_OF[n] === area).map(n => MODS[n]).filter(m => m.sections && m.sections.overview).map(m => {
+    try { const r = m.sections.overview(null); return r ? `<section data-from="${esc(m.name)}" data-area="${area}"${r.id ? ` id="${esc(r.id)}"` : ''}>${r.title ? `<h3>${esc(r.title)}</h3>` : ''}${r.html}</section>` : ''; }
+    catch (e) { console.error(m.name, e); return ''; } }).join('');
+}
+const TAB_EMBED = {trucks: [['trucks', 'open']], materials: [['materials', 'network']]};
+function runCard(r) { const c = runHealth(r);
+  return `<button class="run" data-go="run-${esc(slug(r.id))}"><h4>${esc(r.id)}</h4><div class="d">${esc(r.coman)} · builds ${fd(r.build)} · ${r.days > 1 ? r.days + ' days out' : r.days === 1 ? 'tomorrow' : r.days === 0 ? 'today' : 'building'}</div>${seg(c)}<div class="d">${r.tos.length} TOs${c.x ? ` · <b style="color:var(--bad)">${c.x} late</b>` : ''}</div></button>`; }
+function tabView(area) {
+  const L = Object.fromEntries(AREAS)[area], q = areaQ(area);
+  let h = `<h2>${esc(L)}</h2>`;
+  if (q.length) h += `<section data-area="${area}"><h3>Needs action here (${q.length})</h3><div class="grid2">${qCards(q.slice(0, 6))}</div>${q.length > 6 ? `<p class="note">${q.length - 6} more in the queue.</p>` : ''}</section>`;
+  if (area === 'runs') h += `<section><h3>All runs by build date</h3>${LEG}<div class="runs" style="margin-top:10px">${D.runs.map(runCard).join('')}</div></section>`;
+  if (area === 'warehouses') { const d = days14(); h += `<section><h3>Pallets moving, next 14 days</h3><div class="grid2">${Object.keys(D.sites).filter(s => !st.site || s === st.site).map(s => siteMini(s, d)).join('')}</div></section>`; }
+  if (area === 'rules') h += '<p class="lede">How the app decides, what changed, and the data behind it.</p>' + sections('settings', null);
+  h += areaSections(area);
+  for (const [t, k] of TAB_EMBED[area] || []) if (OBJECTS[t]) { try { h += OBJECTS[t].render(k) + sections(t, k); } catch (e) { console.error(e); } }
+  return h;
+}
+function sumKPIs() {
+  const open = Object.entries(D.tos).filter(([t, x]) => ['PF','PR'].includes(x.s) && inScope(t));
+  const late = open.filter(([, x]) => x.s === 'PF' && x.ship && x.ship <= D.asof).length;
+  const sc = OPS.feed('scorecard'), pr = sc && sc.cats && sc.cats.pr && sc.cats.pr.mtd;
+  let pin = 0, pout = 0; for (const s in D.sites) if (!st.site || s === st.site) for (const d of days14().slice(0, 7)) { pin += D.sites[s].in[d] || 0; pout += D.sites[s].out[d] || 0; }
+  return {open: open.length, late, pr, pin, pout};
+}
+function homeA() { const q = queue(); return overview() + `<section><h3>Needs action (${q.length})</h3><div class="grid2">${qCards(q.slice(0, 10))}</div></section>`; }
+function homeB() {
+  const k = sumKPIs(), live = D.runs.filter(r => r.days >= -3);
+  const tq = areaQ('trucks'), rq = tq.filter(i => kindOf(i) === 'receipts'), trk = tq.filter(i => kindOf(i) === 'trucks');
+  const mat = allQ().filter(i => /\bmaterials?\b/i.test(i.title) && !/checklist/i.test(i.title) && qIn(i));
+  const T = (area, title, big, lbl, cls, items) => `<div class="tile"><h4><span>${esc(title)}</span><button class="lk" data-tab="${area}">Open →</button></h4><div class="big ${cls}">${big}</div><div class="lbl">${lbl}</div>${items ? qList(items, 3) : ''}</div>`;
+  const pct = k.pr && k.pr.pct != null ? k.pr.pct : null;
+  return `<h2>${k.late ? `${k.late} TOs past ship date · ${rq.length} deliveries waiting on NetSuite` : 'Network on track'}</h2>
+  <p class="lede">The operating picture: the most important thing in every area, read from one set of records. Open an area for the full detail; every TO, run and site opens the same page wherever you click it.</p>
+  <div class="tiles">
+   ${T('runs', 'Runs', live.length, `live runs · ${live.filter(r => runHealth(r).x).length} with late TOs`, '', areaQ('runs'))}
+   ${T('trucks', 'Trucks', trk.length, 'unbooked trucks or missed pickups', trk.length ? 'bad' : 'good', trk)}
+   ${T('trucks', 'IF / IR owed', rq.length, 'delivered, no IF/IR in NetSuite', rq.length ? 'bad' : 'good', rq)}
+   ${T('paperwork', 'Paperwork', areaQ('paperwork').length, 'TOs with missing or aging documents', '', areaQ('paperwork'))}
+   ${T('materials', 'Materials', mat.length, 'items flagged on material', mat.length ? 'bad' : 'good', mat)}
+   ${T('warehouses', 'Warehouses', n0(k.pin) + ' / ' + n0(k.pout), 'pallets in / out, next 7 days', '', null)}
+   ${T('scorecard', 'Scorecard', pct != null ? pct + '%' : '—', pct != null ? 'production-run trucks on time, month to date' : 'scorecard not built', pct != null && pct < 90 ? 'bad' : 'good', null)}
+  </div>
+  <section><h3>Live runs</h3>${LEG}<div class="runs" style="margin-top:10px">${live.map(runCard).join('')}</div></section>
+  <section><h3>Pallets moving, next 14 days</h3><div class="grid2">${Object.keys(D.sites).filter(s => !st.site || s === st.site).map(s => siteMini(s, days14())).join('')}</div></section>`;
+}
+function homeC() {
+  const live = D.runs.filter(r => r.days >= -3), k = sumKPIs(), all = allQ().filter(qIn);
+  const runOf = i => i.kind === 'run' ? i.obj : D.tos[i.obj]?.run;
+  const net = all.filter(i => !live.some(r => r.id === runOf(i)));
+  const B = (n, l) => `<span class="badge ${n ? 'hot' : 'ok'}">${n} ${l}</span>`;
+  return `<h2>${live.length} live runs · ${k.late} TOs past ship date</h2>
+  <p class="lede">Every live run with everything that affects it: trucks, IF/IR, paperwork and run alerts, each a click from its detail.</p>
+  <div class="grid2">${live.map(r => { const c = runHealth(r), q = all.filter(i => runOf(i) === r.id), cnt = g => q.filter(i => kindOf(i) === g).length;
+    return `<div class="rcard"><h3 style="font-size:20px;margin:0">${runLink(r.id)}</h3><div class="note">${esc(r.coman)} · builds ${fd(r.build)}</div>${seg(c)}
+      <div class="badges">${B(c.x, 'late TOs')}${B(cnt('trucks'), 'truck issues')}${B(cnt('receipts'), 'IF/IR owed')}${B(cnt('paperwork'), 'paperwork')}${B(cnt('runs'), 'run alerts')}</div>${qList(q, 4)}</div>`; }).join('')}</div>
+  <section style="margin-top:26px"><h3>Not tied to a live run (${net.length})</h3><div class="grid2">${qCards(net.slice(0, 8))}</div>${net.length > 8 ? `<p class="note">${net.length - 8} more under the area tabs.</p>` : ''}</section>
+  <section><h3>Pallets moving, next 14 days</h3><div class="grid2">${Object.keys(D.sites).filter(s => !st.site || s === st.site).map(s => siteMini(s, days14())).join('')}</div></section>`;
+}
+function subTabs(kind) {  // object pages: one sub-tab per area that has something to say about this object
+  const m = $('main'), have = [...new Set([...m.querySelectorAll(':scope > [data-area]')].map(e => e.dataset.area))].filter(a => a !== 'summary');
+  if (!have.length) return;
+  const cur = have.includes(SUB[kind]) ? SUB[kind] : 'summary';
+  const bar = document.createElement('div'); bar.className = 'subt'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Areas for this record');
+  bar.innerHTML = ['summary', ...have].map(a => `<button data-sub="${a}" aria-pressed="${a === cur}">${esc(SUBL[a] || a)}</button>`).join('');
+  const crumb = m.querySelector(':scope > .crumb'); crumb ? crumb.after(bar) : m.prepend(bar);
+  const apply = a => { for (const e of m.querySelectorAll(':scope > [data-area]')) e.hidden = e.dataset.area !== a;
+    for (const b of bar.querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.sub === a); };
+  apply(cur);
+  bar.addEventListener('click', e => { const b = e.target.closest('[data-sub]'); if (b) { SUB[kind] = b.dataset.sub; apply(b.dataset.sub); } });
+}
+function applyLayout() { const L = st.layout || 'B'; document.body.dataset.layout = L; for (const b of document.querySelectorAll('[data-lay]')) b.setAttribute('aria-pressed', b.dataset.lay === L); }
 function after(kind, arg) { for (const n of ORDER) { const m = MODS[n]; try { m.after && m.after(kind, arg, $('main')); } catch (e) { console.error(n, e); } } }
 
 const st = { owner: '', site: '' };
@@ -217,21 +328,31 @@ function index() {
   const own = new Set(Object.values(D.tos).map(x => x.owner).filter(Boolean));
   for (const p of own) idx['person-' + slug(p)] ??= ['person', p];
   idx['settings'] = ['settings', null];
+  for (const [a] of AREAS) if (a !== 'home') idx['tab-' + a] = ['tab', a];
   for (const [type, o] of Object.entries(OBJECTS)) for (const k of (o.keys ? o.keys() : [])) idx[type + '-' + slug(k)] = [type, k];
 }
 function show(id, push = true) {
+  if (id === 'settings') id = 'tab-rules';
   CUR = id || null;
   const o = id && idx[id];
   const m = $('main');
   const kind = o ? o[0] : 'overview', arg = o ? o[1] : null;
   const LBL = {to:'Transfer order',run:'Production run',site:'Warehouse',person:'Owner',settings:'Rules, audit and backend'};
+  const area = kind === 'tab' ? arg : !o ? 'home' : (OBJ_AREA[kind] || 'home');
+  drawTabs(area);
+  if (kind === 'tab') {
+    try { m.innerHTML = tabView(arg); } catch (e) { console.error(e); m.innerHTML = `<p class="note">Could not draw this tab: ${esc(e.message)}</p>`; }
+    after('overview', null); if (arg === 'rules') after('settings', null); for (const [t, k] of TAB_EMBED[arg] || []) after(t, k);
+    if (push && location.hash.slice(1) !== id) history.replaceState(null, '', '#' + id);
+    drawQueue(); m.scrollTop = 0; return;
+  }
   let core;
-  try { core = !o ? overview() : kind === 'to' ? toView(arg) : kind === 'run' ? runView(arg) : kind === 'site' ? siteView(arg) : kind === 'person' ? personView(arg)
+  try { core = !o ? ({A: homeA, B: homeB, C: homeC}[st.layout] || homeB)() : kind === 'to' ? toView(arg) : kind === 'run' ? runView(arg) : kind === 'site' ? siteView(arg) : kind === 'person' ? personView(arg)
     : kind === 'settings' ? '<h2>Rules, audit and backend</h2><p class="lede">How the app decides, what changed, and the data behind it.</p>' : OBJECTS[kind].render(arg); }
   catch (e) { console.error(e); core = `<p class="note">Could not draw this view: ${esc(e.message)}</p>`; }
-  m.innerHTML = (o ? `<div class="crumb"><button data-go="">← Network</button><span>${esc(LBL[kind] || (OBJECTS[kind] || {}).label || kind)}</span></div>` : '')
-    + core + sections(kind, arg);
+  m.innerHTML = o ? `<div class="crumb"><button data-go="">← Home</button><span>${esc(LBL[kind] || (OBJECTS[kind] || {}).label || kind)}</span></div><div data-area="summary">${core}</div>` + sections(kind, arg) : core;
   after(kind, arg);
+  if (o) subTabs(kind);
   if (push && location.hash.slice(1) !== (id || '')) history.replaceState(null, '', id ? '#' + id : location.pathname + location.search);
   drawQueue();
   m.scrollTop = 0;
@@ -383,6 +504,8 @@ function searchView(s) {
 // ---------- wiring ----------
 document.addEventListener('click', e => {
   const g = e.target.closest('[data-go]'); if (g) { $('search').value = ''; show(g.dataset.go); return; }
+  const tb = e.target.closest('[data-tab]'); if (tb) { $('search').value = ''; show(tb.dataset.tab === 'home' ? null : 'tab-' + tb.dataset.tab); return; }
+  const ly = e.target.closest('[data-lay]'); if (ly) { st.layout = ly.dataset.lay; save(); applyLayout(); show(CUR, false); return; }
   const k = e.target.closest('[data-k]'); if (k) { KIND = k.dataset.k; drawQueue(); return; }
   const a = e.target.closest('[data-mod][data-act]'); if (a && MODS[a.dataset.mod]?.on) { try { MODS[a.dataset.mod].on(a.dataset.act, a, e); } catch (err) { console.error(err); } }
 });
@@ -391,7 +514,7 @@ let tmr; $('search').addEventListener('input', e => { clearTimeout(tmr); tmr = s
 for (const [id, key] of [['fOwner', 'owner'], ['fSite', 'site']]) $(id).addEventListener('change', e => { st[key] = e.target.value; save(); show(CUR, false); });
 document.addEventListener('change', e => { const f = e.target.closest('[data-filter]'); if (f) { st[f.dataset.filter] = f.value; save(); show(CUR, false); return; }
   const a = e.target.closest('[data-mod][data-chg]'); if (a && MODS[a.dataset.mod]?.on) { try { MODS[a.dataset.mod].on(a.dataset.chg, a, e); } catch (err) { console.error(err); } } });
-$('gear').addEventListener('click', () => show('settings'));
+applyLayout();
 addEventListener('hashchange', () => show(location.hash.slice(1) || null, false));
 addEventListener('claude:export', e => e.detail.setRows('#ql', queue().map(i => ({Item: i.title, Why: i.why, Action: i.act}))));
 
@@ -415,7 +538,8 @@ addEventListener('claude:export', e => e.detail.setRows('#ql', queue().map(i => 
   $('fSite').innerHTML += Object.keys(D.sites).map(s => `<option value="${esc(s)}"${s === st.site ? ' selected' : ''}>${esc(SITE[s] || s)}</option>`).join('');
   if (st.owner && !owners.includes(st.owner)) st.owner = '';
   const stale = d => d && d.slice(0, 10) < D.asof;
-  $('fresh').innerHTML = `<span>As of <b>${fd(D.asof)}</b></span>` + Object.entries(D.sources).map(([k, v]) => `<span class="${stale(v) ? 'old' : ''}">${esc(k)} <b>${v ? fd(v.slice(0, 10)) : 'missing'}</b></span>`).join('');
+  const old = Object.entries(D.sources).filter(([, v]) => !v || stale(v));
+  $('fresh').innerHTML = `<span>As of <b>${fd(D.asof)}</b></span><button class="lk fr" data-tab="rules" title="${esc(Object.entries(D.sources).map(([k, v]) => k + ': ' + (v ? fd(v.slice(0, 10)) : 'missing')).join('\n'))}">${old.length ? `<span class="old"><b>${old.length} of ${Object.keys(D.sources).length} sources older than today</b></span>` : 'All sources current'}</button>`;
   show(location.hash.slice(1) || null, false);
   // shared state comes later (never in the first run); modules light up when it does
   (async () => { try { DB = await window.claude?.use?.('db'); USER = await window.claude?.use?.('user'); WHO = USER ? {id: await USER.id()} : null; } catch (e) { DB = null; }

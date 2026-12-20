@@ -68,7 +68,8 @@ srv.listen(0, async () => {
     p.on('pageerror', e => bad.push(`${w}px page error: ${e.message}`));
     p.on('console', m => { if (m.type() === 'error' && !/favicon|404/.test(m.text())) bad.push(`${w}px console error: ${m.text().slice(0, 200)}`); });
     for (const r of routes) {
-      await p.goto(`http://localhost:${port}/#${r}`); await p.waitForFunction(() => !document.getElementById('prog'), null, {timeout: 15000}).catch(() => bad.push(`${w}px #${r}: never finished loading`));
+      if (r.startsWith('@')) { await p.goto(`http://localhost:${port}/`); await p.evaluate(L => localStorage.setItem('preops', JSON.stringify({layout: L})), r.slice(1)); await p.reload(); }
+      else await p.goto(`http://localhost:${port}/#${r}`); await p.waitForFunction(() => !document.getElementById('prog'), null, {timeout: 15000}).catch(() => bad.push(`${w}px #${r}: never finished loading`));
       await p.waitForTimeout(150);
       const res = await p.evaluate(() => ({sw: document.documentElement.scrollWidth - innerWidth, t: document.getElementById('main').innerText}));
       if (res.sw > 1) bad.push(`${w}px #${r}: sideways scroll ${res.sw}px`);
@@ -86,7 +87,7 @@ def smoke(out, D):
     live = [r for r in D['runs'] if r['days'] >= -3] or D['runs']
     tos = list(D['tos'])
     pick = [t for t in ('TO3749', 'TO3594', 'TO8074') if t in D['tos']] + tos[:2]
-    routes = ['', 'settings'] + ['run-' + sl(r['id']) for r in live[:3]] + ['to-' + sl(t) for t in pick] + \
+    routes = ['@A', '@C', '@B', '', 'settings'] + ['tab-' + a for a in ('runs', 'trucks', 'materials', 'warehouses', 'paperwork', 'scorecard', 'rules')] + ['run-' + sl(r['id']) for r in live[:3]] + ['to-' + sl(t) for t in pick] + \
              ['site-' + sl(s) for s in list(D['sites'])[:2]] + ['person-' + sl(D['people'][0]['p'])] + \
              [i['go'] for i in D['queue'] if i.get('go')][:5]
     with tempfile.NamedTemporaryFile('w', suffix='.js', delete=False) as f:
