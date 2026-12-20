@@ -25,7 +25,7 @@ One source of truth for skills, PRE docs and scripts, scheduled-task prompts and
 - Never send email or post outside Derek's DM without his explicit yes. Draft first. The Super Highway follow-ups are the one approved exception.
 - Emails are written as flowing prose, with no bullets or headers.
 - In spreadsheets, every derived value is a live formula. Derek's hardcoded rules are highlighted.
-- One app, one experience (Derek 12/20). The dashboards are not tabs or embeds in a wrapper. They become one product on one data model: IMD v2 (already IMD v1 + Super Highway Shipments) is the base, and every other artifact is folded in as data and logic on one surface: a ranked work queue, one centre pane showing the run, TO, warehouse or person picked, and one search. No tab bar, no page per old dashboard, no embeds. A new feature is a field, an object or a queue item in that app, never a new artifact or tab. Plan: `apps/ops/DESIGN.md`.
+- One app, one experience (Derek 12/20, corrected same day). Tabs are fine; separate pages and embeds are not. The app has a master page that brings the most important information from every area to the front, and tabs for each area (runs, trucks, materials, warehouses, paperwork, scorecard, rules) that all read the same records and link into each other (click a TO anywhere, land on the same TO). A new feature goes into a tab or the master page, never a new artifact. Plan: `apps/ops/DESIGN.md`.
 - On SOP lanes (TO creation, BMC, Turkey Hill, ASMB receipts), act on the SOP and flag assumptions in one line.
 - When steps are for Derek to do himself, give a short numbered list of the next actions only.
 - A comment Derek gives once is a standing rule. Write it into the skill that owns it, in the same session, as a commit.
