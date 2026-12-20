@@ -297,7 +297,11 @@
    "sources": [
     "apps/ops/index.html",
     "apps/ops/build.py",
-    "apps/ops/DESIGN.md"
+    "apps/ops/DESIGN.md",
+    "apps/ops/mods/*.js",
+    "apps/ops/feeds/*.py",
+    "apps/ops/checks/*.py",
+    "apps/ops/parity/*.md"
    ],
    "pulls": [
     "ns.to_headers",
@@ -310,7 +314,10 @@
     "mode": "patch",
     "files": [
      "index.html",
-     "data.json"
+     "data.json",
+     "data/*.json",
+     "mods/*.js",
+     "x/*.json"
     ]
    },
    "task": "",

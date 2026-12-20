@@ -2,13 +2,39 @@
  "app": "ops",
  "out": "/home/user/pre-ops/out/ops",
  "passed": true,
- "at": 1797795888.2725668,
+ "at": 1797798271.3801374,
  "tail": [
-  "ops guard OK: 778 TOs, 12 runs, 51 queue items, no embeds"
+  "ops guard OK: 778 TOs, 12 runs, 100 queue items, 7 modules, browser smoke passed"
  ],
  "files": {
-  "data.json": "e2be0f2b338080875bfe0cc939e85a2432554d4252d871fa72c581ea378b7055",
-  "index.html": "5bf1732fdc775e29391a2fb6c131c8f94b8b3da86b91456ec1e08d05979e8e75"
+  "data.json": "e1ab950664c8470c71eb7b3d1ecc463149884bb345753e5678ab51b246e8e369",
+  "index.html": "f52973d7de227b7349fdd0f8397b6e8b5e61ca766abc374ab91c06f56f70e28a",
+  "x/6c7908c8c889.json": "fbd13f61f223526a75d470b217e26de0e26b50528fe01b26d7fd9b89f58cd0d6",
+  "x/2d20b02b5da0.json": "818a06a8e5fa735a0a950c0d526469b9bda8dafa2cf1e584a2c3569cff1893e9",
+  "x/08737529f945.json": "7f97ecd0c3387e9a1c8a3aff248bf8a082b77e11a9ca70939c06e26321ab8bbb",
+  "x/46fc7fc22892.json": "af94f028973353cce135478df72c2e66ee19f16b8fc9e29dedabbd09315f77c4",
+  "x/fa6cec9a77f1.json": "4b27942fd16fa177efb7a2da9cf448e8b4505c265878cea92e908bfbedd04014",
+  "x/f6c3c4307333.json": "ff9ec23fff27cd7f6184fcfa89399c4fdb517135c50e9461591f90a5a6e6357d",
+  "x/8c8a4bfaef12.json": "b050d263e928ff7e981eb06fd3c23e447b81fef13e76b88bbe463dce78690dd1",
+  "x/2d4482ff486b.json": "5c0fb3f2127a5a024b841626adb1d68ea085514a76007c6ca588323d10e6184d",
+  "x/50df1751e1fa.json": "5768572185af15a709f7ae9c06527e6cf5df906a1ad78fb848071cc984f3e7f4",
+  "x/87adf8587a09.json": "05b51687ab174872a43586d24250f08ddf9454cf27c43fcf9851271e2477afdb",
+  "x/fa3ab797c668.json": "0089724f2b387315f075ae8b5d71437c264ec9d779b6e5c45cc4b4b8792749c5",
+  "data/superhighway.json": "f0c0282d4cd62573bd023475c798539accf23060c33557f4522a5677769b8996",
+  "data/scorecard.json": "68f6a2605cdc2130b9f16e658a2e454f95c5424c21936fbb2f16027c02debe1d",
+  "data/logistics.json": "efe2b093b45ee3e420af25782568f2454f2060f93434941fb28490ed87406a96",
+  "data/trucks.json": "ba974c968d0bca33bc916d6b363bcb157294c0da641d099c232d4396945f84ea",
+  "data/backend.json": "bea6237bdf2b0a1f30e2127667a485ac87ebedd203884a90a237ab0e3d8437aa",
+  "data/materials.json": "c7588ed4e9b37e7020b25d737ccb41b613b8a8ea2af4373fcf50c4a62449a510",
+  "data/trucks_parity.json": "08247c8ff2acec98cefa539444b938d040a0b0a208f11eb70d64707909d9b7b6",
+  "data/warehouses.json": "7852c92cba552c325100b66680f8277e87bb0ab326342eba46de8fb62e377fdc",
+  "mods/backend.js": "154ba2612c47dfff02a1e475a5cb97ec4d892e5868420ad37450e0089e1e8a46",
+  "mods/superhighway.js": "c924eaebba7bdbea8e364e9963c9daefc38184c21d231e4ac48f51b23e42b285",
+  "mods/materials.js": "77c725a1608b331cd4950d2b0cc788689b37f19c775b98f930f5b2c19c6a1e4d",
+  "mods/trucks.js": "7e78a63a436cd00f86c2fa26d0f1d236dbc400877b1a17bc457ea4997b062f60",
+  "mods/logistics.js": "7741e5866cebdd25bda7c7ad1be39f27e1a34cbaa59bad6368c273a5bdd6e06c",
+  "mods/warehouses.js": "9f752356ff5042f3d5d5245242d880990c69b08a11b5da23e2c796e807cf482a",
+  "mods/scorecard.js": "b163236950e9289d0eb50bc16c512da973c24d23fcf20e256ffcdcc412e17cc4"
  },
- "slug": ""
+ "slug": "125f3689-b6ee-47be-ad2f-304464ffecdf"
 }

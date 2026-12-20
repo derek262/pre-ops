@@ -9,6 +9,10 @@ Generated from apps/apps.json by tools/gen_readmes.py. Edit apps.json, not this 
 - `apps/ops/index.html`
 - `apps/ops/build.py`
 - `apps/ops/DESIGN.md`
+- `apps/ops/mods/*.js`
+- `apps/ops/feeds/*.py`
+- `apps/ops/checks/*.py`
+- `apps/ops/parity/*.md`
 
 ## Data pulls (shared/, never a private copy)
 - `ns.to_headers`
@@ -26,7 +30,7 @@ python3 tools/ops_guard.py out/ops
 ```
 
 ## Publish
-Mode `patch` only; files: index.html, data.json. Never mode replace. The publish gate hook (.claude/hooks/publish_gate.py) blocks any publish without a passing guard record.
+Mode `patch` only; files: index.html, data.json, data/*.json, mods/*.js, x/*.json. Never mode replace. The publish gate hook (.claude/hooks/publish_gate.py) blocks any publish without a passing guard record.
 
 ## Scheduled task
 none
