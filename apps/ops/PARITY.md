@@ -38,6 +38,9 @@ The rule stands: an old page is retired only when Derek has used PRE Ops in its 
 - **warehouses, dropped:** Drop/SLA input. No warehouse math reads it; owned by the run/scorecard modules
 - **warehouses, dropped:** Forecast engine rerun. engine.py inputs are not in the repo; forecast shown as of Dec 7 with a label
 
+## Fixed after the swarm
+- The agents found NSD dates cut to 10 characters ('Dec 18, 20') in the ported IMD v1 build (not on the live page). Cause: the Owlery adapter passed raw MCP dates; owlery_api.md requires America/Chicago ISO. Fixed in `shared/adapters.ct` (tested); 0 bad dates now, all module parity checks pass on the corrected data. The modules' own normalizers stay as a safety net.
+
 ## What the modules still need (data, core API, owners)
 - (backend) A full build (all modules) fails ops_guard only on the logistics module: 'copied block ENG differs from the IMD v1 page'. That is not this module; backend's own check passes in the full build too.
 - (backend) The old Rules build-date override also moved truck priority and slack everywhere. In PRE Ops only the warehouses calculator's 'before build' uses it, and only per browser. Making it shared and used by trucks and scorecard is for those modules.

@@ -44,6 +44,7 @@ def iso(v):
 def owl_date(v):
     """'Dec 10, 2026, 14:00 EST' -> '2026-12-10'"""
     if not v: return None
+    if re.match(r'\d{4}-\d{2}-\d{2}', v): return v[:10]  # IMD build now passes Chicago ISO (shared.adapters.ct)
     try: return dt.datetime.strptime(' '.join(v.replace(',', '').split()[:3]), '%b %d %Y').date().isoformat()
     except ValueError: return None
 

@@ -8,14 +8,37 @@ HEAD = ['Order Number', 'Order Type', 'Order Reference Numbers', 'Trading Partne
 MOVED = {'Delivered', 'Invoiced', 'InProgress'}
 
 
+_TZ = {'E': 'America/New_York', 'C': 'America/Chicago', 'M': 'America/Denver', 'P': 'America/Los_Angeles'}
+
+
+def ct(v):
+    """Owlery MCP date 'Dec 18, 2026, 09:00 PST' / 'Oct 22, 2026, 22:00:00 EDT' / 'Oct 23, 2026 CDT' -> America/Chicago
+    'YYYY-MM-DD HH:MM' (date-only stays 'YYYY-MM-DD'), as pre/claude/owlery_api.md requires: owlery_api_apply.py keeps the
+    first 10 characters, so anything but ISO breaks NSD dates (found 12/20: 'Dec 18, 20'). Unreadable -> '' (never guessed)."""
+    import datetime as _dt, zoneinfo
+    m = re.match(r'([A-Z][a-z]{2}) (\d{1,2}), (\d{4})(?:, (\d{1,2}):(\d{2})(?::\d{2})?)?(?: ([A-Z]{2,4}(?:[+-]\d{1,2})?))?$', (v or '').strip())
+    if not m:
+        return ''
+    d = _dt.datetime.strptime(f'{m[1]} {m[2]} {m[3]}', '%b %d %Y')
+    if not m[4]:
+        return d.date().isoformat()
+    z = m[6] or 'CT'
+    g = re.match(r'(?:GMT|UTC)([+-]\d{1,2})$', z)
+    tz = _dt.timezone(_dt.timedelta(hours=int(g[1]))) if g else 'UTC' if z in ('UTC', 'GMT') else _TZ.get(z[0])
+    if not tz:
+        return ''
+    loc = d.replace(hour=int(m[4]), minute=int(m[5]), tzinfo=tz if isinstance(tz, _dt.tzinfo) else zoneinfo.ZoneInfo(tz))
+    return loc.astimezone(zoneinfo.ZoneInfo('America/Chicago')).strftime('%Y-%m-%d %H:%M')
+
+
 def _when(stop, actual=False):
     d = (stop or {}).get('dates') or {}
     if actual:
         a = d.get('actualDates') or {}
-        return a.get('endAt') or a.get('startAt') or ''
+        return ct(a.get('endAt') or a.get('startAt') or '')
     for k in ('appointmentDates', 'estimatedDates', 'orderDates'):
         if (d.get(k) or {}).get('startAt'):
-            return d[k]['startAt']
+            return ct(d[k]['startAt'])
     return ''
 
 

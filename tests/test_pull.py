@@ -33,3 +33,12 @@ class PullTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+def test_owlery_dates_to_chicago_iso():
+    from shared.adapters import ct
+    assert ct('Dec 18, 2026, 09:00 PST') == '2026-12-18 11:00'
+    assert ct('Oct 22, 2026, 22:00:00 EDT') == '2026-10-22 21:00'
+    assert ct('Dec 11, 2026, 15:27 GMT-5') == '2026-12-11 14:27'
+    assert ct('Oct 23, 2026 CDT') == '2026-10-23'
+    assert ct('junk') == ''
