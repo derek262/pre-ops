@@ -36,13 +36,13 @@
     "read": "owner"
   },
   "88ee973b-7862-42d2-93be-5ed85efdd802": {
-    "title": "Inventory Movement Dashboard \u00b7 Shipments preview",
+    "title": "Inventory Movement Dashboard · Shipments preview",
     "slug": "88ee973b-7862-42d2-93be-5ed85efdd802",
     "url": "https://claude.ai/artifact/HuihNmmTF7gZJmrMQDuqRK",
     "read": "owner"
   },
   "HuihNmmTF7gZJmrMQDuqRK": {
-    "title": "Inventory Movement Dashboard \u00b7 Shipments preview",
+    "title": "Inventory Movement Dashboard · Shipments preview",
     "slug": "88ee973b-7862-42d2-93be-5ed85efdd802",
     "url": "https://claude.ai/artifact/HuihNmmTF7gZJmrMQDuqRK",
     "read": "owner"
@@ -60,13 +60,13 @@
     "read": "org"
   },
   "66dda2e6-3a66-4bbc-ad52-e5194eedd601": {
-    "title": "Inventory Movement Dashboard \u00b7 v2",
+    "title": "Inventory Movement Dashboard · v2",
     "slug": "66dda2e6-3a66-4bbc-ad52-e5194eedd601",
     "url": "https://claude.ai/artifact/DhjYq2rhSZ5ixdwoAsj8rU",
     "read": "owner"
   },
   "DhjYq2rhSZ5ixdwoAsj8rU": {
-    "title": "Inventory Movement Dashboard \u00b7 v2",
+    "title": "Inventory Movement Dashboard · v2",
     "slug": "66dda2e6-3a66-4bbc-ad52-e5194eedd601",
     "url": "https://claude.ai/artifact/DhjYq2rhSZ5ixdwoAsj8rU",
     "read": "owner"
@@ -150,19 +150,19 @@
     "not_artifact": "id named in the idaho-workflow skill; not an artifact (checked 12/15)"
   },
   "1a5cWVVXR7Uq8isovXfzGf": {
-    "title": "LT5099, LT5100 \u2014 Turkey Hill inbound notice",
+    "title": "LT5099, LT5100 — Turkey Hill inbound notice",
     "slug": "049e6304-91cb-4a04-abb9-44eab02e9800",
     "read": "everyone but the user",
     "url": "https://claude.ai/artifact/1a5cWVVXR7Uq8isovXfzGf"
   },
   "22Z3BTJVVmWPHu7eZGrQBh": {
-    "title": "Inventory Movement Dashboard \u00b7 restore point 12/9 (seq 115)",
+    "title": "Inventory Movement Dashboard · restore point 12/9 (seq 115)",
     "slug": "0850a054-f729-4431-9329-b6b618ab2480",
     "read": "everyone but the user",
     "url": "https://claude.ai/artifact/22Z3BTJVVmWPHu7eZGrQBh"
   },
   "641142a7-3857-4901-a6e4-c201abcdc002": {
-    "title": "Truck Execution Board \u00b7 ANJ exit",
+    "title": "Truck Execution Board · ANJ exit",
     "slug": "641142a7-3857-4901-a6e4-c201abcdc002",
     "read": "everyone but the user",
     "url": "https://claude.ai/artifact/DMh7c2LRU3iVvUekZ8u7s7"
@@ -174,7 +174,7 @@
     "url": "https://claude.ai/artifact/H3SaBY51K5p62sG3irjfQa"
   },
   "9477645a-762d-4669-a18f-145e309eec0f": {
-    "title": "Truck Execution Board \u00b7 ONT exit",
+    "title": "Truck Execution Board · ONT exit",
     "slug": "9477645a-762d-4669-a18f-145e309eec0f",
     "read": "everyone but the user",
     "url": "https://claude.ai/artifact/KLL6D2MANfboU1B8C6MXyQ"
@@ -192,7 +192,7 @@
     "url": "https://claude.ai/artifact/CC8oKTTJBrFaFiQ3zXMRz7"
   },
   "DMh7c2LRU3iVvUekZ8u7s7": {
-    "title": "Truck Execution Board \u00b7 ANJ exit",
+    "title": "Truck Execution Board · ANJ exit",
     "slug": "641142a7-3857-4901-a6e4-c201abcdc002",
     "read": "everyone but the user",
     "url": "https://claude.ai/artifact/DMh7c2LRU3iVvUekZ8u7s7"
@@ -222,13 +222,13 @@
     "url": "https://claude.ai/artifact/JigdVZxVQaxJ9EJB9TMUBd"
   },
   "KLL6D2MANfboU1B8C6MXyQ": {
-    "title": "Truck Execution Board \u00b7 ONT exit",
+    "title": "Truck Execution Board · ONT exit",
     "slug": "9477645a-762d-4669-a18f-145e309eec0f",
     "read": "everyone but the user",
     "url": "https://claude.ai/artifact/KLL6D2MANfboU1B8C6MXyQ"
   },
   "L4Mw6ePpG2WvMBenWvsk5X": {
-    "title": "HS 12/7 \u2014 Hershey's Ice Cream inbound notice",
+    "title": "HS 12/7 — Hershey's Ice Cream inbound notice",
     "slug": "9a55c41e-9e58-420d-b244-ee858030d512",
     "read": "everyone but the user",
     "url": "https://claude.ai/artifact/L4Mw6ePpG2WvMBenWvsk5X"
@@ -252,21 +252,109 @@
     "url": "https://claude.ai/artifact/Q5oiG5yGeZLfKth7PEWtRM"
   },
   "UFDjs9sxZMvn5gr8eADDwZ": {
-    "title": "Truck Execution Board \u00b7 TH LT5099/LT5100",
+    "title": "Truck Execution Board · TH LT5099/LT5100",
     "slug": "dca301df-7902-48d2-acc3-b918430672dc",
     "read": "everyone but the user",
     "url": "https://claude.ai/artifact/UFDjs9sxZMvn5gr8eADDwZ"
   },
   "dca301df-7902-48d2-acc3-b918430672dc": {
-    "title": "Truck Execution Board \u00b7 TH LT5099/LT5100",
+    "title": "Truck Execution Board · TH LT5099/LT5100",
     "slug": "dca301df-7902-48d2-acc3-b918430672dc",
     "read": "everyone but the user",
     "url": "https://claude.ai/artifact/UFDjs9sxZMvn5gr8eADDwZ"
   },
   "83a2faea-d624-46d9-90b0-b38334181165": {
-    "title": "UNIS month view \u00b7 Warehouses tab preview",
+    "title": "UNIS month view · Warehouses tab preview",
     "slug": "83a2faea-d624-46d9-90b0-b38334181165",
     "read": "everyone but the people it is shared with",
     "url": "https://claude.ai/artifact/HFo12daycBFzBVkbX6nDMN"
+  },
+  "1b2BnycoNmrBBXzCC4XVZU": {
+    "title": "UNIS Issue Communication SOP",
+    "slug": "04c004e5-97fb-4e20-ae48-5c70eaa64a4b",
+    "url": "https://claude.ai/artifact/1b2BnycoNmrBBXzCC4XVZU",
+    "read": "org"
+  },
+  "04c004e5-97fb-4e20-ae48-5c70eaa64a4b": {
+    "title": "UNIS Issue Communication SOP",
+    "slug": "04c004e5-97fb-4e20-ae48-5c70eaa64a4b",
+    "url": "https://claude.ai/artifact/1b2BnycoNmrBBXzCC4XVZU",
+    "read": "org"
+  },
+  "3erTR29dTFztSct9dDxuiN": {
+    "title": "NetSuite Super Highway: Design Spec",
+    "slug": "157b4658-d66e-4b89-9a3e-da26578de507",
+    "url": "https://claude.ai/artifact/3erTR29dTFztSct9dDxuiN",
+    "read": "owner"
+  },
+  "157b4658-d66e-4b89-9a3e-da26578de507": {
+    "title": "NetSuite Super Highway: Design Spec",
+    "slug": "157b4658-d66e-4b89-9a3e-da26578de507",
+    "url": "https://claude.ai/artifact/3erTR29dTFztSct9dDxuiN",
+    "read": "owner"
+  },
+  "62jis6UN3z4cTxwCzMCFKL": {
+    "title": "UNIS Transfer Order Flows",
+    "slug": "28bbc3eb-2bb5-4da2-adb8-47330da0fc77",
+    "url": "https://claude.ai/artifact/62jis6UN3z4cTxwCzMCFKL",
+    "read": "org"
+  },
+  "28bbc3eb-2bb5-4da2-adb8-47330da0fc77": {
+    "title": "UNIS Transfer Order Flows",
+    "slug": "28bbc3eb-2bb5-4da2-adb8-47330da0fc77",
+    "url": "https://claude.ai/artifact/62jis6UN3z4cTxwCzMCFKL",
+    "read": "org"
+  },
+  "BDhidrdHByW8GGYgNC95sa": {
+    "title": "UNIS communication scorecard",
+    "slug": "52c167b5-290b-4a36-9cd0-0ac07dd5b955",
+    "url": "https://claude.ai/artifact/BDhidrdHByW8GGYgNC95sa",
+    "read": "org"
+  },
+  "52c167b5-290b-4a36-9cd0-0ac07dd5b955": {
+    "title": "UNIS communication scorecard",
+    "slug": "52c167b5-290b-4a36-9cd0-0ac07dd5b955",
+    "url": "https://claude.ai/artifact/BDhidrdHByW8GGYgNC95sa",
+    "read": "org"
+  },
+  "FS4Si7eNaFJ3EgeqMD6DHX": {
+    "title": "UNIS request mapper",
+    "slug": "74dfa850-15c8-48c2-b540-8198fffd8af6",
+    "url": "https://claude.ai/artifact/FS4Si7eNaFJ3EgeqMD6DHX",
+    "read": "owner"
+  },
+  "74dfa850-15c8-48c2-b540-8198fffd8af6": {
+    "title": "UNIS request mapper",
+    "slug": "74dfa850-15c8-48c2-b540-8198fffd8af6",
+    "url": "https://claude.ai/artifact/FS4Si7eNaFJ3EgeqMD6DHX",
+    "read": "owner"
+  },
+  "Ckb4GACiivMXBg2ARWQ6Hn": {
+    "title": null,
+    "slug": null,
+    "url": null,
+    "read": "not-found",
+    "note": "get_artifact 12/20: not found (deleted or not visible to Derek); dead reference"
+  },
+  "d36a148d-50ed-45a0-bba8-4766be3875eb": {
+    "title": null,
+    "slug": null,
+    "url": null,
+    "read": "not-found",
+    "note": "get_artifact 12/20: not found (deleted or not visible to Derek); dead reference"
+  },
+  "d945a500-c129-5dea-b404-7b5110016281": {
+    "title": null,
+    "slug": null,
+    "url": null,
+    "read": "not-found",
+    "note": "get_artifact 12/20: not found (deleted or not visible to Derek); dead reference"
+  },
+  "7dfcf06e-b15d-4b48-aeaf-1d6edfc6d7a0": {
+    "title": "Data artifact type (describe_type id)",
+    "slug": null,
+    "url": null,
+    "read": "type",
+    "note": "artifact type id, not an artifact; used with describe_type"
   }
 }
