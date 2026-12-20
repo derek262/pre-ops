@@ -11,7 +11,7 @@ Today = America/Chicago date (TZ=America/Chicago date +%F).
 
 MODE: read state/cutover.json tasks.short-watch-po-followups. If mode is "shadow" (the claude.ai task is still live), do every build and
 check below but publish nothing, send/draft no email, post nothing to Slack, send no push, and write owned state only under
-state/shadow/short-watch-po-followups/; then record this run with `python3 tools/parity.py record short-watch-po-followups ...` (step PARITY). If mode is "live",
+state/shadow/short-watch-po-followups/; then record this run with tools/parity.py (step PARITY). If mode is "live",
 do the outward steps too, exactly as the claude.ai prompt says, and write state/ in place.
 
 HOW THIS PORT DIFFERS from the claude.ai prompt (tasks/claudeai/short-watch-po-followups.md). Do every step of that prompt, with these
@@ -35,5 +35,5 @@ substitutions; anything not listed is unchanged:
 PULLS: ns.po_lines (--set tranids=<POs from the boards>), owlery.loads, plus Gmail get_thread per tender thread (read, data only)
 STATE written: state/short_watch_state.json
 
-PARITY: after the build, record `python3 tools/parity.py record short-watch-po-followups --live <live counts json> --repo <repo counts json>` comparing: lines checked, drafts it would make (PO|kind), blocked rows. Fail-safe as in the claude.ai prompt, except a shadow run never sends a push.
+PARITY: after the build, record `python3 tools/parity.py compare --date <today> --app short-watch-po-followups --live-json <the claude.ai run's numbers> --port-json <this run's numbers>` comparing: lines checked, drafts it would make (PO|kind), blocked rows. No same-day claude.ai run to compare = `python3 tools/parity.py skip`. Commit state/parity.json with the run. Fail-safe as in the claude.ai prompt, except a shadow run never sends a push.
 Finish with one short summary: what built, what was carried (with as-of), parity result, anything blocked.

@@ -11,7 +11,7 @@ Today = America/Chicago date (TZ=America/Chicago date +%F).
 
 MODE: read state/cutover.json tasks.pre-run-threads-noon-update. If mode is "shadow" (the claude.ai task is still live), do every build and
 check below but publish nothing, send/draft no email, post nothing to Slack, send no push, and write owned state only under
-state/shadow/pre-run-threads-noon-update/; then record this run with `python3 tools/parity.py record pre-run-threads-noon-update ...` (step PARITY). If mode is "live",
+state/shadow/pre-run-threads-noon-update/; then record this run with tools/parity.py (step PARITY). If mode is "live",
 do the outward steps too, exactly as the claude.ai prompt says, and write state/ in place.
 
 HOW THIS PORT DIFFERS from the claude.ai prompt (tasks/claudeai/pre-run-threads-noon-update.md). Do every step of that prompt, with these
@@ -34,5 +34,5 @@ substitutions; anything not listed is unchanged:
 PULLS: ns.to_headers, ns.to_lines, ns.run_ifir_links (--set tranids=<run TOs>), owlery.loads
 STATE written: none (Slack is the source of truth)
 
-PARITY: after the build, record `python3 tools/parity.py record pre-run-threads-noon-update --live <live counts json> --repo <repo counts json>` comparing: per LT: status word, truck count, changed-since-last-post count. Fail-safe as in the claude.ai prompt, except a shadow run never sends a push.
+PARITY: after the build, record `python3 tools/parity.py compare --date <today> --app pre-run-threads-noon-update --live-json <the claude.ai run's numbers> --port-json <this run's numbers>` comparing: per LT: status word, truck count, changed-since-last-post count. No same-day claude.ai run to compare = `python3 tools/parity.py skip`. Commit state/parity.json with the run. Fail-safe as in the claude.ai prompt, except a shadow run never sends a push.
 Finish with one short summary: what built, what was carried (with as-of), parity result, anything blocked.

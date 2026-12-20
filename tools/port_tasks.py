@@ -10,7 +10,7 @@ Today = America/Chicago date (TZ=America/Chicago date +%F).
 
 MODE: read state/cutover.json tasks.{slug}. If mode is "shadow" (the claude.ai task is still live), do every build and
 check below but publish nothing, send/draft no email, post nothing to Slack, send no push, and write owned state only under
-state/shadow/{slug}/; then record this run with `python3 tools/parity.py record {slug} ...` (step PARITY). If mode is "live",
+state/shadow/{slug}/; then record this run with tools/parity.py (step PARITY). If mode is "live",
 do the outward steps too, exactly as the claude.ai prompt says, and write state/ in place.
 
 HOW THIS PORT DIFFERS from the claude.ai prompt (tasks/claudeai/{slug}.md). Do every step of that prompt, with these
@@ -115,8 +115,10 @@ def render(slug, s):
             f"app: {s['app']}\nclaudeai_prompt: {'tasks/claudeai/' + slug + '.md' if has else 'not captured'}\n---\n")
     body = COMMON.replace('{slug}', slug)
     body += s['extra'] + "\n\nPULLS: " + s['pulls'] + "\nSTATE written: " + s['state'] + "\n"
-    body += ("\nPARITY: after the build, record `python3 tools/parity.py record " + slug + " --live <live counts json> --repo <repo counts json>`"
-             " comparing: " + s['parity'] + ". Fail-safe as in the claude.ai prompt, except a shadow run never sends a push.\n"
+    rec = s['parity'] if s['parity'].startswith('`') else ("`python3 tools/parity.py compare --date <today> --app " + slug +
+          " --live-json <the claude.ai run's numbers> --port-json <this run's numbers>` comparing: " + s['parity'])
+    body += ("\nPARITY: after the build, record " + rec + ". No same-day claude.ai run to compare = `python3 tools/parity.py skip`."
+             " Commit state/parity.json with the run. Fail-safe as in the claude.ai prompt, except a shadow run never sends a push.\n"
              "Finish with one short summary: what built, what was carried (with as-of), parity result, anything blocked.\n")
     return head + body
 

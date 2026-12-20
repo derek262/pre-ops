@@ -11,7 +11,7 @@ Today = America/Chicago date (TZ=America/Chicago date +%F).
 
 MODE: read state/cutover.json tasks.netsuite-closeout. If mode is "shadow" (the claude.ai task is still live), do every build and
 check below but publish nothing, send/draft no email, post nothing to Slack, send no push, and write owned state only under
-state/shadow/netsuite-closeout/; then record this run with `python3 tools/parity.py record netsuite-closeout ...` (step PARITY). If mode is "live",
+state/shadow/netsuite-closeout/; then record this run with tools/parity.py (step PARITY). If mode is "live",
 do the outward steps too, exactly as the claude.ai prompt says, and write state/ in place.
 
 HOW THIS PORT DIFFERS from the claude.ai prompt (tasks/claudeai/netsuite-closeout.md). Do every step of that prompt, with these
@@ -43,5 +43,5 @@ substitutions; anything not listed is unchanged:
 PULLS: ns.trk_backlog, ns.trk_detail, ns.trk_summary, ns.trk_excl_ids, ns.trk_excl_backlog
 STATE written: state/closeout/<date>.json (build_report + Slack stats)
 
-PARITY: after the build, record `python3 tools/parity.py record netsuite-closeout --live <live counts json> --repo <repo counts json>` comparing: `python3 tools/parity.py record --date <today> --app closeout-tracker --port out/closeout --live <fresh index.html>` (backlog TOs, IF/IR docs). Fail-safe as in the claude.ai prompt, except a shadow run never sends a push.
+PARITY: after the build, record `python3 tools/parity.py record --date <today> --app closeout-tracker --port out/closeout --live <fresh index.html>` (backlog TOs, IF/IR docs). No same-day claude.ai run to compare = `python3 tools/parity.py skip`. Commit state/parity.json with the run. Fail-safe as in the claude.ai prompt, except a shadow run never sends a push.
 Finish with one short summary: what built, what was carried (with as-of), parity result, anything blocked.

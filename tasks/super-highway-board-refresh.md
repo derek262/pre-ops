@@ -11,7 +11,7 @@ Today = America/Chicago date (TZ=America/Chicago date +%F).
 
 MODE: read state/cutover.json tasks.super-highway-board-refresh. If mode is "shadow" (the claude.ai task is still live), do every build and
 check below but publish nothing, send/draft no email, post nothing to Slack, send no push, and write owned state only under
-state/shadow/super-highway-board-refresh/; then record this run with `python3 tools/parity.py record super-highway-board-refresh ...` (step PARITY). If mode is "live",
+state/shadow/super-highway-board-refresh/; then record this run with tools/parity.py (step PARITY). If mode is "live",
 do the outward steps too, exactly as the claude.ai prompt says, and write state/ in place.
 
 HOW THIS PORT DIFFERS from the claude.ai prompt (tasks/claudeai/super-highway-board-refresh.md). Do every step of that prompt, with these
@@ -37,5 +37,5 @@ substitutions; anything not listed is unchanged:
 PULLS: ns.shw_to_lines, ns.shw_ifir_docs, owlery.shipment_csv, drive.unis_nightly, gmail.summit_history, drive.freight_index
 STATE written: state/super_highway/{doc_matches,docs,email_docs,doc_checks}.json (outreach.json read-only)
 
-PARITY: after the build, record `python3 tools/parity.py record super-highway-board-refresh --live <live counts json> --repo <repo counts json>` comparing: shw.json rows, past-due missing documents, completeness %. Fail-safe as in the claude.ai prompt, except a shadow run never sends a push.
+PARITY: after the build, record `python3 tools/parity.py compare --date <today> --app super-highway-board-refresh --live-json <the claude.ai run's numbers> --port-json <this run's numbers>` comparing: shw.json rows, past-due missing documents, completeness %. No same-day claude.ai run to compare = `python3 tools/parity.py skip`. Commit state/parity.json with the run. Fail-safe as in the claude.ai prompt, except a shadow run never sends a push.
 Finish with one short summary: what built, what was carried (with as-of), parity result, anything blocked.

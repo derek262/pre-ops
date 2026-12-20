@@ -11,7 +11,7 @@ Today = America/Chicago date (TZ=America/Chicago date +%F).
 
 MODE: read state/cutover.json tasks.pre-dashboard-daily-refresh-cloud. If mode is "shadow" (the claude.ai task is still live), do every build and
 check below but publish nothing, send/draft no email, post nothing to Slack, send no push, and write owned state only under
-state/shadow/pre-dashboard-daily-refresh-cloud/; then record this run with `python3 tools/parity.py record pre-dashboard-daily-refresh-cloud ...` (step PARITY). If mode is "live",
+state/shadow/pre-dashboard-daily-refresh-cloud/; then record this run with tools/parity.py (step PARITY). If mode is "live",
 do the outward steps too, exactly as the claude.ai prompt says, and write state/ in place.
 
 HOW THIS PORT DIFFERS from the claude.ai prompt (tasks/claudeai/pre-dashboard-daily-refresh-cloud.md). Do every step of that prompt, with these
@@ -44,5 +44,5 @@ substitutions; anything not listed is unchanged:
 PULLS: owlery.shipment_csv, owlery.epogee_csv, ns.to_headers, ns.to_lines, ns.ifir_docs, ns.dock_open_tos, ns.dock_open_pos, ns.trk_backlog, ns.trk_detail, ns.trk_summary, ns.trk_excl_ids, ns.trk_excl_backlog, owlery.loads, drive.unis_nightly, drive.summit_history, drive.freight_index, gmail.asmb_receipts
 STATE written: state/ship_state/ship_<date>.json, state/ship_state/asmbrec_<date>.json, state/last_daily_refresh.json, state/runmap.json
 
-PARITY: after the build, record `python3 tools/parity.py record pre-dashboard-daily-refresh-cloud --live <live counts json> --repo <repo counts json>` comparing: `python3 tools/parity.py record --date <today> --app inventory-movement-v1 --port out/imd-v1 --live <fresh index.html>` (SNAP, NS, NSD, DOCK, OWLAPI, TRK_B, TRK_D). Fail-safe as in the claude.ai prompt, except a shadow run never sends a push.
+PARITY: after the build, record `python3 tools/parity.py record --date <today> --app inventory-movement-v1 --port out/imd-v1 --live <fresh index.html>` (SNAP, NS, NSD, DOCK, OWLAPI, TRK_B, TRK_D). No same-day claude.ai run to compare = `python3 tools/parity.py skip`. Commit state/parity.json with the run. Fail-safe as in the claude.ai prompt, except a shadow run never sends a push.
 Finish with one short summary: what built, what was carried (with as-of), parity result, anything blocked.

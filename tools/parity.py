@@ -3,6 +3,8 @@
 
   python3 tools/parity.py record --date D --app inventory-movement-v1 --port out/imd-v1 --live apps/inventory-movement-v1/index.html
   python3 tools/parity.py record --date D --app closeout-tracker --port out/closeout --live apps/closeout-tracker/index.html
+  python3 tools/parity.py compare --date D --app <slug> --live-json L.json --port-json P.json   (any other task: two flat
+        {count: value} files, the claude.ai run's numbers and the port's; equal = match, else mismatch)
   python3 tools/parity.py skip --date D --app <app> --why "..."      (a task that had no run to compare)
   python3 tools/parity.py summary                                     (the success metrics)
 
@@ -115,6 +117,15 @@ def record(a):
     _save(entry); print(json.dumps({k: entry[k] for k in ('app', 'refresh_ok', 'guard_ok', 'mismatches')}), [(r['count'], r['live'], r['port'], r['class']) for r in rows])
 
 
+def compare(a):
+    lv, pv = json.load(open(a.live_json)), json.load(open(a.port_json))
+    rows = [{'count': k, 'live': lv.get(k), 'port': pv.get(k), 'class': 'match' if lv.get(k) == pv.get(k) else 'mismatch'}
+            for k in sorted(set(lv) | set(pv))]
+    _save({'date': a.date, 'app': a.app, 'refresh_ok': True, 'guard_ok': None, 'published': False, 'mode': 'shadow',
+           'counts': rows, 'mismatches': sum(r['class'] == 'mismatch' for r in rows), 'note': a.note or ''})
+    print(a.app, [(r['count'], r['live'], r['port'], r['class']) for r in rows])
+
+
 def skip(a):
     _save({'date': a.date, 'app': a.app, 'refresh_ok': None, 'mismatches': None, 'skipped': True, 'note': a.why}); print('recorded skip', a.app)
 
@@ -143,10 +154,13 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest='cmd', required=True)
     r = sp.add_parser('record'); r.add_argument('--date', required=True); r.add_argument('--app', required=True)
     r.add_argument('--port', required=True); r.add_argument('--live', required=True); r.add_argument('--note')
+    c = sp.add_parser('compare'); c.add_argument('--date', required=True); c.add_argument('--app', required=True)
+    c.add_argument('--live-json', required=True); c.add_argument('--port-json', required=True); c.add_argument('--note')
     s = sp.add_parser('skip'); s.add_argument('--date', required=True); s.add_argument('--app', required=True); s.add_argument('--why', required=True)
     sp.add_parser('summary')
     a = ap.parse_args()
     if a.cmd == 'record': record(a)
+    elif a.cmd == 'compare': compare(a)
     elif a.cmd == 'skip': skip(a)
     else:
         db = json.load(open(OUT)); db['summary'] = summarize(db['runs']); json.dump(db, open(OUT, 'w'), indent=1); print(json.dumps(db['summary'], indent=1))
