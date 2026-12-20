@@ -2,6 +2,12 @@
 
 One source of truth for skills, PRE docs and scripts, scheduled-task prompts and dashboards. If something is not in this repo, it is not the current version. Run `python3 tools/gap_loop.py` before changing anything; exit 1 means the repo is incomplete.
 
+## Lanes (Derek 12/20)
+- claude.ai chat: interactive lanes (/tandem, /th, TO creation, ASMB receipts, email drafts, lookups).
+- claude.ai or Chrome tasks: anything needing Derek's signed-in browser (WISE, e-Vista, Super Highway document pull and push).
+- Claude Code (this repo): scheduled and heavy work (dashboard refresh, warehouse forecast, close-out, short-watch, state files, guard checks, publishing).
+- Nothing is edited in claude.ai if it exists in the repo. Skills load from .claude/skills only.
+
 ## Layout
 - `.claude/skills/<name>/`: Derek's own skills (33). After cutover, these replace the claude.ai account copies. Turn the account copies off then, so only one version loads.
 - `pre/claude/...`, `pre/context/...`: the claude.ai project docs, same paths they had in the projects.
