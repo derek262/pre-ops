@@ -54,6 +54,6 @@ Order: close-out → daily refresh → not-updated flag → short watch → run 
 - Account skills with no repo copy. Decide import or leave for each: `epogee-ito`, `if-ir-reports`, `milk-customs-clearance-invoice`, `unis-communication-organizer`, `unis-multi-po-rn-split`, `warehouse-invoice-audit`, `unis-dn-rn-creator` (shared, not owned), `paul-to-process` (Paul's).
 
 ## Dashboards
-- The shell "PRE Ops" (https://claude.ai/artifact/698LqkwdWQZ3MNdqgbjpf1) embeds the 8 apps live; nothing to cut over. Share it when ready.
+- The tab shell was deleted 12/20 (Derek). The one app is PRE Ops (https://claude.ai/artifact/3GaicnaMjugnm4963iqM7c, private to Derek): built by `apps/ops/build.py` after the IMD v1 build, guarded by `tools/ops_guard.py`.
 - Every app artifact keeps its slug. Publishing moves to Claude Code per task, patch mode, through `tools/publish_gate.py` + the PreToolUse hook.
 - Metrics: `python3 tools/parity.py summary`.

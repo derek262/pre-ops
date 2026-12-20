@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRE Ops</title>
+<meta name="claude:search" content="One operations workspace for production readiness logistics: a ranked work queue on the left and, beside it, whichever run, transfer order, warehouse or person you pick, with every source joined. Search finds any order, run, site, person or material. Like an operations console or a logistics control tower.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a1c2b);--panel:light-dark(#f4f6f9,#10283b);--ink:light-dark(#0a1c2b,#eef3f8);--mute:light-dark(#52667d,#9fb3c4);
+--rule:light-dark(#dde3ea,#1e4560);--royal:light-dark(#0d2c71,#7fb2f0);--sky:#48a8ee;--tint:light-dark(#e8f1fb,#12335a);
+--good:light-dark(#0b7a53,#3cc48a);--watch:light-dark(#c9740a,#f2a04a);--bad:light-dark(#c8102e,#ff6b7d);--idle:light-dark(#9aa9b8,#6f8499);--bar:light-dark(#0d2c71,#0d2c71)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.1;margin:0}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--royal)}
+.top{background:var(--bar);color:#fff;padding:12px max(16px,2vw);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.top h1{font-size:22px;color:#fff;cursor:pointer}
+.top .fresh{font-size:13px;color:#c9d6ea;display:flex;flex-wrap:wrap;gap:4px 12px}
+.top .fresh b{color:#fff;font-weight:600}.top .fresh .old b{color:#ffc56b}
+.tools{display:flex;gap:8px;flex:1 1 560px;flex-wrap:wrap}
+.tools input,.tools select{height:44px;border-radius:8px;border:0;padding:0 12px;font-size:16px;background:#fff;color:#0a1c2b}
+.tools input{flex:1 1 220px}.tools select{flex:0 1 170px}
+.app{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);height:calc(100% - 68px)}
+.q{border-right:1px solid var(--rule);background:var(--panel);overflow-y:auto;padding:14px 12px 40px}
+.q h2{font-size:20px;padding:4px 6px 2px}.q .sub{color:var(--mute);font-size:13px;padding:0 6px 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 6px 10px}
+.chip{border:1px solid var(--rule);background:var(--bg);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer;font-size:13px}
+.chip[aria-pressed=true]{background:var(--royal);color:var(--bg);border-color:var(--royal)}
+.item{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--rule);border-left:5px solid var(--watch);border-radius:8px;padding:10px 12px;margin:0 0 8px;cursor:pointer}
+.item.hi{border-left-color:var(--bad)}.item.lo{border-left-color:var(--sky)}
+.item[aria-current=true]{outline:2px solid var(--royal);outline-offset:-1px}
+.item b{display:block;font-weight:600}.item .why{color:var(--mute);font-size:13px}.item .act{font-size:13px;color:var(--royal);font-weight:600;margin-top:2px}
+.c{overflow-y:auto;padding:18px max(16px,3vw) 60px}
+.crumb{display:flex;gap:8px;align-items:center;color:var(--mute);font-size:13px;margin-bottom:8px;flex-wrap:wrap}
+.crumb button{border:1px solid var(--rule);background:var(--bg);border-radius:8px;min-height:36px;padding:4px 12px;cursor:pointer}
+.c h2{font-size:clamp(28px,3.4vw,40px);margin:2px 0 6px}
+.lede{color:var(--mute);margin:0 0 18px;max-width:75ch}
+.kpis{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 22px}
+.kpi b{display:block;font:700 30px/1 "Inter Tight",Inter,sans-serif}.kpi span{font-size:13px;color:var(--mute)}
+.kpi.bad b{color:var(--bad)}.kpi.good b{color:var(--good)}
+section{margin:0 0 28px}section>h3{font-size:18px;margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--mute);font-size:13px;border-bottom:1px solid var(--rule);padding:6px 8px}
+td{border-bottom:1px solid var(--rule);padding:7px 8px;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lk{background:none;border:0;padding:0;color:var(--royal);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:2px;text-align:left}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:4px;padding:1px 7px;background:var(--tint);color:var(--royal);white-space:nowrap}
+.tag.PF{background:color-mix(in srgb,var(--watch) 18%,transparent);color:var(--watch)}
+.tag.PR{background:color-mix(in srgb,var(--sky) 20%,transparent);color:var(--royal)}
+.tag.RC,.tag.CL{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:0 0 24px}
+.step{border-top:6px solid var(--rule);padding:8px 6px 0;font-size:13px}
+.step b{display:block;font-size:14px}.step.done{border-color:var(--good)}.step.sig{border-color:var(--sky)}.step.miss{border-color:var(--bad)}
+.step span{color:var(--mute)}
+.runs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+.run{border:1px solid var(--rule);border-radius:10px;padding:12px;background:var(--bg);text-align:left;cursor:pointer}
+.run:hover,.item:hover{border-color:var(--royal)}
+.run h4{margin:0 0 2px;font-size:16px}.run .d{font-size:13px;color:var(--mute)}
+.seg{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--rule);margin:10px 0 6px}
+.seg i{display:block;height:100%}
+.g{background:var(--good)}.s{background:var(--sky)}.w{background:var(--watch)}.x{background:var(--bad)}
+.legend{font-size:12px;color:var(--mute);display:flex;gap:12px;flex-wrap:wrap}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.bars .r{display:grid;grid-template-columns:minmax(90px,180px) minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:13px;padding:3px 0}
+.bars .r .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bars .track{position:relative;height:14px;background:var(--panel);border-radius:3px;display:flex;overflow:hidden}
+.bars .r .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+.days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:3px;align-items:end;height:120px;margin:6px 0 4px}
+.days div{display:flex;flex-direction:column;justify-content:flex-end;gap:1px;height:100%}
+.days i{display:block;border-radius:2px 2px 0 0}
+.dl{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:3px;font-size:11px;color:var(--mute);text-align:center}
+.card{border:1px solid var(--rule);border-radius:10px;padding:12px 14px}
+.card dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0;font-size:14px}.card dt{color:var(--mute)}.card dd{margin:0}
+.note{font-size:13px;color:var(--mute)}
+.empty{padding:40px 6px;color:var(--mute)}
+.load{padding:30px;color:var(--mute)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+@media(max-width:900px){html,body{height:auto}.app{display:block;height:auto}.q{border-right:0;border-bottom:1px solid var(--rule);max-height:none}.c{overflow:visible}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <h1 id="home" title="Network overview">PRE Ops</h1>
+  <div class="fresh" id="fresh">Loading today's data…</div>
+  <div class="tools">
+    <input id="search" type="search" placeholder="Find a TO, run, site, person or material" aria-label="Search" autocomplete="off">
+    <select id="fOwner" aria-label="Owner"><option value="">Everyone</option></select>
+    <select id="fSite" aria-label="Site"><option value="">All sites</option></select>
+  </div>
+</header>
+<div class="app">
+  <aside class="q" aria-label="Work queue">
+    <h2 id="qh">Needs action</h2>
+    <div class="sub" id="qs"></div>
+    <div class="chips" id="qk" role="group" aria-label="Queue filter"></div>
+    <div id="ql"></div>
+  </aside>
+  <main class="c" id="main"><div class="load" id="prog">Loading data…</div></main>
+</div>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n0 = v => v == null ? '' : Math.round(v).toLocaleString('en-US');
+const MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fd = d => { if (!d) return ''; const [y,m,dd] = d.split('-').map(Number); return MO[m-1] + ' ' + dd; };
+const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const SITE = {UNIS:'UNIS Chicago', ASMB:'Assemblers', BMC:'Bolke Miller', SUMMIT:'Summit Cold', TANDEM:'Tandem'};
+let D, KIND = 'all', CUR = null;
+const st = { owner: '', site: '' };
+try { const s = JSON.parse(localStorage.getItem('preops') || '{}'); Object.assign(st, s); } catch (e) {}
+const save = () => { try { localStorage.setItem('preops', JSON.stringify(st)); } catch (e) {} };
+
+const kindOf = i => i.kind === 'run' ? 'runs' : /no truck|pickup/.test(i.title) ? 'trucks' : 'receipts';
+const KINDS = [['all','All'],['runs','Runs at risk'],['trucks','Trucks'],['receipts','IF / IR']];
+const toLink = t => `<button class="lk" data-go="to-${esc(slug(t))}">${esc(t)}</button>`;
+const runLink = r => `<button class="lk" data-go="run-${esc(slug(r))}">${esc(r)}</button>`;
+const siteLink = s => `<button class="lk" data-go="site-${esc(slug(s))}">${esc(SITE[s] || s)}</button>`;
+const personLink = p => `<button class="lk" data-go="person-${esc(slug(p))}">${esc(p)}</button>`;
+const stTag = s => s ? `<span class="tag ${esc(s)}" title="${esc(D.status[s] || s)}">${esc(D.status[s] || s)}</span>` : '<span class="note">not in NetSuite pull</span>';
+
+function inScope(t) {
+  const x = D.tos[t]; if (!x) return !st.owner && !st.site;
+  return (!st.owner || x.owner === st.owner) && (!st.site || (x.sites || []).includes(st.site));
+}
+function queue() {
+  return D.queue.filter(i => (KIND === 'all' || kindOf(i) === KIND) &&
+    (i.kind === 'run' ? (!st.owner && !st.site) || D.runs.find(r => r.id === i.obj)?.tos.some(inScope) : inScope(i.obj)));
+}
+function drawQueue() {
+  const all = D.queue.filter(i => i.kind === 'run' ? true : inScope(i.obj));
+  $('qk').innerHTML = KINDS.map(([k, l]) => `<button class="chip" data-k="${k}" aria-pressed="${KIND === k}">${l} ${k === 'all' ? all.length : all.filter(i => kindOf(i) === k).length}</button>`).join('');
+  const q = queue();
+  $('qs').textContent = `${q.length} item${q.length === 1 ? '' : 's'}, most urgent first` + (st.owner || st.site ? ' · filtered' : '');
+  $('ql').innerHTML = q.length ? q.map(i => {
+    const id = (i.kind === 'run' ? 'run-' : 'to-') + slug(i.obj);
+    return `<button class="item ${i.sev >= 70 ? 'hi' : i.sev < 55 ? 'lo' : ''}" data-go="${esc(id)}" aria-current="${CUR === id}">
+      <b>${esc(i.title)}</b><span class="why">${esc(i.why)}</span><div class="act">${esc(i.act)}</div></button>`;
+  }).join('') : '<div class="empty">Nothing needs action in this view.</div>';
+}
+
+// ---------- centre: objects ----------
+const idx = {};
+function index() {
+  for (const t in D.tos) idx['to-' + slug(t)] = ['to', t];
+  for (const r of D.runs) idx['run-' + slug(r.id)] = ['run', r.id];
+  for (const s in D.sites) idx['site-' + slug(s)] = ['site', s];
+  for (const p of D.people) idx['person-' + slug(p.p)] = ['person', p.p];
+  const own = new Set(Object.values(D.tos).map(x => x.owner).filter(Boolean));
+  for (const p of own) idx['person-' + slug(p)] ??= ['person', p];
+}
+function show(id, push = true) {
+  CUR = id || null;
+  const o = id && idx[id];
+  const m = $('main');
+  m.innerHTML = (o ? `<div class="crumb"><button data-go="">← Network</button><span>${esc({to:'Transfer order',run:'Production run',site:'Warehouse',person:'Owner'}[o[0]])}</span></div>` : '')
+    + (!o ? overview() : o[0] === 'to' ? toView(o[1]) : o[0] === 'run' ? runView(o[1]) : o[0] === 'site' ? siteView(o[1]) : personView(o[1]));
+  if (push && location.hash.slice(1) !== (id || '')) history.replaceState(null, '', id ? '#' + id : location.pathname + location.search);
+  drawQueue();
+  m.scrollTop = 0;
+  if (innerWidth <= 900 && o) m.scrollIntoView({block: 'start'});
+}
+
+function runHealth(r) {
+  const c = {g:0, s:0, w:0, x:0};
+  for (const t of r.tos) { const x = D.tos[t] || {}; if (['RC','CL'].includes(x.s)) c.g++; else if (x.s === 'PR') c.s++;
+    else if (x.ship && x.ship <= D.asof) c.x++; else c.w++; }
+  return c;
+}
+const seg = c => { const n = c.g + c.s + c.w + c.x || 1; return `<div class="seg">${['g','s','w','x'].map(k => c[k] ? `<i class="${k}" style="width:${c[k] / n * 100}%"></i>` : '').join('')}</div>`; };
+const LEG = `<div class="legend"><span><i class="g"></i>Received</span><span><i class="s"></i>Shipped, in transit</span><span><i class="w"></i>Not shipped yet</span><span><i class="x"></i>Past ship date</span></div>`;
+
+function overview() {
+  const q = queue(), live = D.runs.filter(r => r.days >= -3);
+  const open = Object.entries(D.tos).filter(([t, x]) => ['PF','PR'].includes(x.s) && inScope(t));
+  const late = open.filter(([, x]) => x.s === 'PF' && x.ship && x.ship <= D.asof).length;
+  const noir = D.queue.filter(i => / no (IF\/)?IR/.test(i.title) && inScope(i.obj)).length;
+  const days14 = [...Array(14)].map((_, i) => { const d = new Date(D.asof + 'T12:00:00'); d.setDate(d.getDate() + i); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); });
+  const sites = Object.keys(D.sites).filter(s => !st.site || s === st.site);
+  return `<h2>${late ? `${late} open TO${late === 1 ? '' : 's'} past ship date, ${noir} deliveries waiting on NetSuite` : 'Network on track'}</h2>
+  <p class="lede">Everything below is the same records the queue reads: pick any run, site, owner or TO to open it here.</p>
+  <div class="kpis">
+    <div class="kpi"><b>${open.length}</b><span>open TOs</span></div>
+    <div class="kpi bad"><b>${late}</b><span>past ship date, not fulfilled</span></div>
+    <div class="kpi"><b>${noir}</b><span>delivered, no IR</span></div>
+    <div class="kpi"><b>${live.length}</b><span>live runs</span></div>
+  </div>
+  <section><h3>Runs by build date</h3>${LEG}<div class="runs" style="margin-top:10px">${live.map(r => { const c = runHealth(r);
+    return `<button class="run" data-go="run-${esc(slug(r.id))}"><h4>${esc(r.id)}</h4><div class="d">${esc(r.coman)} · builds ${fd(r.build)} · ${r.days > 1 ? r.days + ' days out' : r.days === 1 ? 'tomorrow' : r.days === 0 ? 'today' : 'building'}</div>${seg(c)}<div class="d">${r.tos.length} TOs${c.x ? ` · <b style="color:var(--bad)">${c.x} late</b>` : ''}</div></button>`; }).join('')}</div></section>
+  <section><h3>Pallets moving, next 14 days</h3><div class="grid2">${sites.map(s => siteMini(s, days14)).join('')}</div>
+  <p class="note">From NetSuite TO ship and drop dates (dock plan). <span style="color:var(--royal)">■</span> in, <span style="color:var(--watch)">■</span> out.</p></section>
+  <section><h3>Open TOs by owner</h3><div class="scroll"><table class="stack"><thead><tr><th>Owner</th><th class="n">Open</th><th class="n">Pending fulfillment</th><th class="n">Pending receipt</th><th class="n">Oldest (days)</th><th>Runs</th></tr></thead><tbody>
+  ${D.people.filter(p => !st.owner || p.p === st.owner).map(p => `<tr><td>${personLink(p.p)}</td><td class="n">${p.open}</td><td class="n">${p.pf}</td><td class="n">${p.pr}</td><td class="n">${p.oldest}</td><td>${esc(Object.entries(p.runs).map(([k, v]) => k + ' ' + v).join(', '))}</td></tr>`).join('')}</tbody></table></div></section>
+  <p class="note">Sources as of: ${Object.entries(D.sources).map(([k, v]) => esc(k) + ' ' + esc(v || 'not pulled')).join(' · ')}. Shipped and received count only when NetSuite shows it.</p>`;
+}
+function siteMini(s, days14) {
+  const S = D.sites[s]; const mx = Math.max(1, ...days14.map(d => (S.in[d] || 0) + (S.out[d] || 0)));
+  const tin = days14.reduce((a, d) => a + (S.in[d] || 0), 0), tout = days14.reduce((a, d) => a + (S.out[d] || 0), 0);
+  return `<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${siteLink(s)}</b><span class="note">${n0(tin)} in · ${n0(tout)} out</span></div>
+  <div class="days" style="height:70px">${days14.map(d => `<div title="${fd(d)}: ${S.in[d] || 0} in, ${S.out[d] || 0} out"><i style="height:${(S.out[d] || 0) / mx * 100}%;background:var(--watch)"></i><i style="height:${(S.in[d] || 0) / mx * 100}%;background:var(--royal)"></i></div>`).join('')}</div>
+  <div class="dl"><span>${fd(days14[0])}</span>${'<span></span>'.repeat(12)}<span>${fd(days14[13])}</span></div></div>`;
+}
+
+function toRow(t) {
+  const x = D.tos[t] || {}; const l = x.load || {}; const u = (x.wh || {}).unis;
+  return `<tr><td>${toLink(t)}</td><td>${esc(x.from || '')} → ${esc(x.to || '')}</td><td class="n">${fd(x.ship)}</td><td class="n">${fd(x.drop)}</td><td>${stTag(x.s)}</td><td>${esc(l.status || (x.s === 'PF' ? 'no load' : ''))}</td><td>${u ? esc(u.dn + ' ' + u.status) : ''}</td></tr>`;
+}
+const TOHEAD = '<thead><tr><th>TO</th><th>Lane</th><th class="n">Ship</th><th class="n">Drop</th><th>NetSuite</th><th>Owlery</th><th>UNIS</th></tr></thead>';
+
+function toView(t) {
+  const x = D.tos[t]; const l = x.load || {}; const pu = l.pu || {}, dr = l.dr || {};
+  const ifd = (x.docs || []).find(d => d.type === 'IF'), ird = (x.docs || []).find(d => d.type === 'IR');
+  const fulfilled = ifd || ['PR','RC','CL'].includes(x.s), received = ird || ['RC','CL'].includes(x.s);
+  const steps = [
+    ['Created', x.created ? fd(x.created) : '', x.created ? 'done' : ''],
+    ['Truck booked', l.no ? 'Load ' + l.no : (x.s === 'PF' ? 'not booked' : '—'), l.no ? 'done' : x.s === 'PF' && x.ship && x.ship <= D.asof ? 'miss' : ''],
+    ['Picked up', pu.act ? pu.act.split(',').slice(0, 2).join(',') : pu.sch ? 'sched ' + pu.sch.split(',').slice(0, 2).join(',') : '', pu.act ? 'sig' : ''],
+    ['Fulfilled (IF)', ifd ? ifd.id + ' · ' + fd(ifd.date) : fulfilled ? 'per status' : 'no IF', fulfilled ? 'done' : pu.act ? 'miss' : ''],
+    ['Delivered', dr.act ? dr.act.split(',').slice(0, 2).join(',') : dr.sch ? 'sched ' + dr.sch.split(',').slice(0, 2).join(',') : '', dr.act ? 'sig' : ''],
+    ['Received (IR)', ird ? ird.id + ' · ' + fd(ird.date) : received ? 'per status' : 'no IR', received ? 'done' : dr.act ? 'miss' : '']];
+  const qi = D.queue.filter(i => i.obj === t);
+  if (x.s === 'PF' && x.ship && x.ship <= D.asof && !qi.length) qi.push({title: `Past ship date (${fd(x.ship)}), not fulfilled in NetSuite`, why: x.run ? 'Feeds ' + x.run : 'No run tag', act: l.no ? 'Confirm pickup with the carrier, then post the IF' : 'Book the load, then post the IF'});
+  const u = (x.wh || {});
+  return `<h2>${esc(t)}</h2><p class="lede">${esc(x.memo || '')}</p>
+  ${qi.map(i => `<div class="item hi" style="cursor:default"><b>${esc(i.title)}</b><span class="why">${esc(i.why)}</span><div class="act">${esc(i.act)}</div></div>`).join('')}
+  <div class="steps">${steps.map(([a, b, c]) => `<div class="step ${c}"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>
+  <p class="note" style="margin-top:-16px">Green steps come from NetSuite, blue from Owlery. Only NetSuite counts as shipped or received.</p>
+  <div class="grid2">
+   <div class="card"><dl>
+    <dt>NetSuite</dt><dd>${stTag(x.s)}</dd>
+    <dt>Owner</dt><dd>${x.owner ? personLink(x.owner) : '—'}</dd>
+    <dt>Run</dt><dd>${x.run ? (idx['run-' + slug(x.run)] ? runLink(x.run) : esc(x.run)) : 'untagged'}</dd>
+    <dt>Lane</dt><dd>${esc(x.from || '?')} → ${esc(x.to || '?')}</dd>
+    <dt>Sites</dt><dd>${(x.sites || []).map(siteLink).join(', ') || '—'}</dd>
+    <dt>Ship / drop</dt><dd>${fd(x.ship) || '—'} / ${fd(x.drop) || '—'}${x.pal ? ' · ' + x.pal + ' pallets' : ''}</dd>
+   </dl></div>
+   <div class="card"><dl>
+    <dt>Load</dt><dd>${l.no ? esc(l.no + ' · ' + (l.status || '')) : 'none in Owlery'}</dd>
+    <dt>Carrier</dt><dd>${esc(l.carrier || '—')}</dd>
+    <dt>Pickup</dt><dd>${esc(pu.loc || '')}${pu.sch ? '<br><span class="note">sched ' + esc(pu.sch) + (pu.act ? ' · actual ' + esc(pu.act) : '') + '</span>' : ''}</dd>
+    <dt>Dropoff</dt><dd>${esc(dr.loc || '')}${dr.sch ? '<br><span class="note">sched ' + esc(dr.sch) + (dr.act ? ' · actual ' + esc(dr.act) : '') + '</span>' : ''}</dd>
+    <dt>Warehouse</dt><dd>${Object.entries(u).map(([k, v]) => `<div>${esc({unis:'UNIS',summit:'Summit',nulogy:'Nellson',asmb:'ASMB'}[k] || k)}: ${esc(Object.entries(v || {}).filter(([, z]) => z != null && z !== '' && z !== 0).map(([a2, z]) => a2 + ' ' + (typeof z === 'number' ? n0(z) : z)).join(', '))}</div>`).join('') || '—'}</dd>
+    <dt>Paperwork</dt><dd>${x.paper ? Object.entries(x.paper).map(([k, v]) => { const url = typeof v === 'string' ? v : v.u; return url && /^https:\/\//.test(url) ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc({f:'Folder',rec:'Receipt',bol:'BOL',pod:'POD'}[k] || k)}</a>` : ''; }).join(' · ') : 'none on file'}</dd>
+   </dl></div>
+  </div>
+  <section style="margin-top:22px"><h3>Lines</h3><div class="scroll"><table><thead><tr><th>Item</th><th class="n">Qty</th><th class="n">Shipped / received</th></tr></thead><tbody>
+   ${(x.lines || []).map(([i, q, r]) => `<tr><td>${esc(i)}</td><td class="n">${n0(q)}</td><td class="n">${r == null ? '' : n0(r)}</td></tr>`).join('')}</tbody></table></div></section>
+  ${(x.docs || []).length ? `<section><h3>NetSuite documents</h3>${x.docs.map(d => `<span class="tag">${esc(d.id)} · ${fd(d.date)}</span>`).join(' ')}</section>` : ''}`;
+}
+
+function runView(id) {
+  const r = D.runs.find(z => z.id === id); const c = runHealth(r);
+  const mats = r.mats.filter(m => m.need || m.rc || m.transit || m.open);
+  const mx = Math.max(1, ...mats.map(m => Math.max(m.need, m.rc + m.transit + m.open)));
+  const tos = r.tos.filter(inScope);
+  return `<h2>${esc(r.id)}</h2>
+  <p class="lede">${esc(r.coman)} builds ${fd(r.build)} (${r.days >= 0 ? r.days + ' days out' : 'started'}); materials drop dead ${fd(r.dropDead)}.</p>
+  <div class="kpis"><div class="kpi good"><b>${c.g}</b><span>TOs received</span></div><div class="kpi"><b>${c.s}</b><span>in transit</span></div>
+  <div class="kpi"><b>${c.w}</b><span>not shipped yet</span></div><div class="kpi bad"><b>${c.x}</b><span>past ship date</span></div></div>
+  ${seg(c)}${LEG}
+  <section style="margin-top:20px"><h3>Transfer orders</h3><div class="scroll"><table class="stack">${TOHEAD}<tbody>${tos.map(toRow).join('')}</tbody></table></div></section>
+  <section><h3>Materials: plan vs TO lines</h3>
+   <div class="legend" style="margin-bottom:6px"><span><i class="g"></i>On received TOs</span><span><i class="s"></i>In transit</span><span><i class="w"></i>On TOs not shipped</span><span><i style="background:var(--ink)"></i>Plan</span></div>
+   <div class="bars">${mats.map(m => { const w = v => v / mx * 100; const have = m.rc + m.transit + m.open;
+     return `<div class="r"><span class="nm" title="${esc(m.m)}">${esc(m.m)}</span><span class="track"><i class="g" style="width:${w(m.rc)}%"></i><i class="s" style="width:${w(m.transit)}%"></i><i class="w" style="width:${w(m.open)}%"></i>${m.need ? `<b style="position:absolute;left:calc(${w(m.need)}% - 1px);top:-2px;bottom:-2px;width:2px;background:var(--ink)"></b>` : ''}</span><span class="v">${n0(have)}${m.need ? ' / ' + n0(m.need) : ''}</span></div>`; }).join('')}</div>
+   <p class="note">Plan is the coverage plan on the dashboard; TOs shared with another run count only their split. Informational: alerts come only from NetSuite status.</p></section>`;
+}
+
+function siteView(s) {
+  const S = D.sites[s];
+  const days14 = [...Array(14)].map((_, i) => { const d = new Date(D.asof + 'T12:00:00'); d.setDate(d.getDate() + i); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); });
+  const mx = Math.max(1, ...days14.map(d => Math.max(S.in[d] || 0, S.out[d] || 0)));
+  const rows = S.rows.filter(r => inScope(r[0]));
+  const tos = [...new Set(Object.keys(D.tos).filter(t => (D.tos[t].sites || []).includes(s)))];
+  const qi = D.queue.filter(i => i.kind === 'to' && tos.includes(i.obj));
+  return `<h2>${esc(SITE[s] || s)}</h2><p class="lede">${n0(days14.reduce((a, d) => a + (S.in[d] || 0), 0))} pallets in and ${n0(days14.reduce((a, d) => a + (S.out[d] || 0), 0))} out over the next 14 days${S.pastPO ? `; ${S.pastPO} POs past due` : ''}; ${qi.length} queue item${qi.length === 1 ? '' : 's'} touch this site.</p>
+  <section><h3>Pallets by day</h3><div class="days">${days14.map(d => `<div title="${fd(d)}: ${S.in[d] || 0} in, ${S.out[d] || 0} out" style="flex-direction:row;align-items:flex-end;gap:1px"><i style="flex:1;height:${(S.in[d] || 0) / mx * 100}%;background:var(--royal)"></i><i style="flex:1;height:${(S.out[d] || 0) / mx * 100}%;background:var(--watch)"></i></div>`).join('')}</div>
+  <div class="dl">${days14.map(d => `<span>${new Date(d + 'T12:00:00').getDate()}</span>`).join('')}</div><p class="note"><span style="color:var(--royal)">■</span> in · <span style="color:var(--watch)">■</span> out · days from ${fd(days14[0])}</p></section>
+  ${qi.length ? `<section><h3>Needs action here</h3>${qi.map(i => `<button class="item" data-go="to-${esc(slug(i.obj))}"><b>${esc(i.title)}</b><span class="why">${esc(i.why)}</span></button>`).join('')}</section>` : ''}
+  <section><h3>Scheduled moves</h3><div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>TO</th><th>Direction</th><th class="n">Pallets</th><th>From → to</th><th>NetSuite</th></tr></thead><tbody>
+  ${rows.map(r => `<tr><td>${fd(r[2])}</td><td>${toLink(r[0])}</td><td>${r[1] === 'in' ? 'Inbound' : 'Outbound'}</td><td class="n">${n0(r[3])}</td><td>${esc(r[4])} → ${esc(r[5])}</td><td>${stTag((D.tos[r[0]] || {}).s)}</td></tr>`).join('')}</tbody></table></div></section>`;
+}
+
+function personView(p) {
+  const P = D.people.find(z => z.p === p) || {p, open: 0, pf: 0, pr: 0, oldest: 0, runs: {}};
+  const tos = Object.keys(D.tos).filter(t => D.tos[t].owner === p && ['PF','PR','A'].includes(D.tos[t].s)).sort((a, b) => (D.tos[a].created || '').localeCompare(D.tos[b].created || ''));
+  const qi = D.queue.filter(i => i.kind === 'to' && D.tos[i.obj]?.owner === p);
+  return `<h2>${esc(p)}</h2><p class="lede">${P.open} open TOs (${P.pf} pending fulfillment, ${P.pr} pending receipt); oldest ${P.oldest} days.</p>
+  ${qi.length ? `<section><h3>Needs action (${qi.length})</h3>${qi.map(i => `<button class="item ${i.sev >= 70 ? 'hi' : ''}" data-go="to-${esc(slug(i.obj))}"><b>${esc(i.title)}</b><span class="why">${esc(i.why)}</span><div class="act">${esc(i.act)}</div></button>`).join('')}</section>` : ''}
+  <section><h3>Open TOs, oldest first</h3><div class="scroll"><table class="stack">${TOHEAD}<tbody>${tos.map(toRow).join('')}</tbody></table></div></section>`;
+}
+
+function searchView(s) {
+  const k = s.toLowerCase(); const hit = v => String(v || '').toLowerCase().includes(k);
+  const runs = D.runs.filter(r => hit(r.id) || hit(r.coman));
+  const sites = Object.keys(D.sites).filter(x => hit(x) || hit(SITE[x]));
+  const people = [...new Set(Object.values(D.tos).map(x => x.owner).filter(Boolean))].filter(hit);
+  const tos = Object.keys(D.tos).filter(t => hit(t) || hit(D.tos[t].memo) || hit(D.tos[t].from) || hit(D.tos[t].to) || (D.tos[t].lines || []).some(l => hit(l[0])) || hit((D.tos[t].load || {}).no)).filter(inScope)
+    .sort((a, b) => (D.tos[b].created || '').localeCompare(D.tos[a].created || '')).slice(0, 80);
+  $('main').innerHTML = `<div class="crumb"><button data-go="">← Network</button><span>Search</span></div><h2>“${esc(s)}”</h2>
+   <p class="lede">${runs.length} runs · ${sites.length} sites · ${people.length} people · ${tos.length}${tos.length === 80 ? '+' : ''} TOs</p>
+   ${runs.length + sites.length + people.length ? `<section><h3>Runs, sites and people</h3><p>${[...runs.map(r => runLink(r.id)), ...sites.map(siteLink), ...people.map(personLink)].join(' · ')}</p></section>` : ''}
+   ${tos.length ? `<section><h3>Transfer orders</h3><div class="scroll"><table class="stack">${TOHEAD}<tbody>${tos.map(toRow).join('')}</tbody></table></div></section>` : ''}`;
+}
+
+// ---------- wiring ----------
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-go]'); if (g) { $('search').value = ''; show(g.dataset.go); return; }
+  const k = e.target.closest('[data-k]'); if (k) { KIND = k.dataset.k; drawQueue(); }
+});
+$('home').addEventListener('click', () => { $('search').value = ''; show(null); });
+let tmr; $('search').addEventListener('input', e => { clearTimeout(tmr); tmr = setTimeout(() => { const v = e.target.value.trim(); if (!v) return show(CUR); const exact = idx['to-' + slug(v)]; exact ? show('to-' + slug(v)) : searchView(v); }, 160); });
+for (const [id, key] of [['fOwner', 'owner'], ['fSite', 'site']]) $(id).addEventListener('change', e => { st[key] = e.target.value; save(); show(CUR, false); });
+addEventListener('hashchange', () => show(location.hash.slice(1) || null, false));
+addEventListener('claude:export', e => e.detail.setRows('#ql', queue().map(i => ({Item: i.title, Why: i.why, Action: i.act}))));
+
+(async () => {
+  try {
+    const r = await fetch('data.json'); const rd = r.body.getReader(); const parts = []; let got = 0;
+    for (;;) { const {done, value} = await rd.read(); if (done) break; parts.push(value); got += value.length; $('prog').textContent = `Loading data… ${Math.round(got / 1024)} KB`; }
+    D = JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()));
+  } catch (e) { $('prog').textContent = 'Could not load data.json: ' + e.message; return; }
+  index();
+  const owners = [...new Set(Object.values(D.tos).map(x => x.owner).filter(Boolean))].sort();
+  $('fOwner').innerHTML += owners.map(o => `<option${o === st.owner ? ' selected' : ''}>${esc(o)}</option>`).join('');
+  $('fSite').innerHTML += Object.keys(D.sites).map(s => `<option value="${esc(s)}"${s === st.site ? ' selected' : ''}>${esc(SITE[s] || s)}</option>`).join('');
+  if (st.owner && !owners.includes(st.owner)) st.owner = '';
+  const stale = d => d && d.slice(0, 10) < D.asof;
+  $('fresh').innerHTML = `<span>As of <b>${fd(D.asof)}</b></span>` + Object.entries(D.sources).map(([k, v]) => `<span class="${stale(v) ? 'old' : ''}">${esc(k)} <b>${v ? fd(v.slice(0, 10)) : 'missing'}</b></span>`).join('');
+  show(location.hash.slice(1) || null, false);
+})();
+}
+</script>
+</body>
+</html>

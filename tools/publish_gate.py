@@ -5,7 +5,7 @@ state/guard/<app>.json with the sha256 of every file that may be published. The 
 any mode "replace", and any publish_version/edit_version on a registered app (patch mode via publish_files only).
 
   python3 tools/publish_gate.py <app> <out dir> [--files files.txt] [--remove data/X.json,...]
-  python3 tools/publish_gate.py shell apps/shell
+  python3 tools/publish_gate.py ops out/ops
 Exit 0 = guard passed and recorded; 1 = guard failed (nothing recorded, publish will be blocked).
 """
 import hashlib, json, os, subprocess, sys, time, glob
@@ -18,8 +18,6 @@ def sha(p):
 
 
 def guard_cmd(app, out, a):
-    if app == 'shell':
-        return [sys.executable, os.path.join(ROOT, 'tools/shell_guard.py'), os.path.join(out, 'index.html')]
     if app in ('inventory-movement-v1', 'inventory-movement-v2', 'warehouse-forecast'):
         g = 'tools/dashboard_guard.py' if app == 'inventory-movement-v2' else 'pre/claude/dashboard_guard.py'  # v1 keeps its own guard
         c = [sys.executable, os.path.join(ROOT, g), os.path.join(out, 'index.html')]
@@ -32,6 +30,8 @@ def guard_cmd(app, out, a):
         return [sys.executable, os.path.join(ROOT, 'tools/closeout_guard.py'), os.path.join(out, 'index.html')]
     if app == 'super-highway':
         return [sys.executable, os.path.join(ROOT, 'tools/shw_guard.py'), os.path.join(out, 'index.html'), os.path.join(out, 'shw.json')]
+    if app == 'ops':
+        return [sys.executable, os.path.join(ROOT, 'tools/ops_guard.py'), out]
     if app == 'work-board':
         return [sys.executable, os.path.join(ROOT, 'tools/shell_guard.py'), '--page', os.path.join(out, 'index.html')]
     raise SystemExit('unknown app ' + app)

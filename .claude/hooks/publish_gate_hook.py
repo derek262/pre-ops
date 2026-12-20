@@ -23,10 +23,6 @@ def main():
     apps = json.load(open(os.path.join(ROOT, 'apps/apps.json')))['apps']
     by_slug = {a['slug']: k for k, a in apps.items()}
     by_slug.update({a['url'].rsplit('/', 1)[-1]: k for k, a in apps.items()})
-    shell = os.path.join(ROOT, 'state/guard/shell.json')
-    if os.path.exists(shell):
-        s = json.load(open(shell)).get('slug')
-        if s: by_slug[s] = 'shell'
     slug = ti.get('slug')
     app = by_slug.get(slug) if slug else None
     ev = {'tool': tool.rsplit('__', 1)[-1], 'slug': slug, 'app': app}
@@ -43,7 +39,7 @@ def main():
     if short == 'publish_files':
         files = ti.get('files') or []
         if not app and not slug:
-            app = 'shell' if any((f.get('path') or '').startswith(os.path.join(ROOT, 'apps/shell')) for f in files) else None
+            app = 'ops' if any(os.path.abspath(f.get('path') or '').startswith(os.path.join(ROOT, 'out/ops') + os.sep) for f in files) else None
             ev['app'] = app
         if not app:
             done(True, 'not a registered app', ev)

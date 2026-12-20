@@ -1,6 +1,8 @@
 # PRE Ops: one app (Derek 12/20)
 
-Goal: one software-like experience, not a window onto other dashboards. The tab-per-app shell (`apps/shell`, step 3) is retired as a direction: it stays unpublished-to-others and gets no more work.
+Goal: one software-like experience, not a window onto other dashboards. The tab-per-app shell (step 3) was deleted 12/20.
+
+v1 live (private): https://claude.ai/artifact/3GaicnaMjugnm4963iqM7c. Build `python3 apps/ops/build.py --date D` after the IMD v1 build; guard `tools/ops_guard.py`; data is `data.json` beside the page. v1 has the queue, network overview, run, TO, site and owner objects, and search. Not in yet: Super Highway paperwork actions, UNIS month/forecast, Work Board tasks.
 
 ## Spine: the Transfer Order
 Every artifact is a lens on the same objects. One record per TO, built once per refresh from the shared pulls:

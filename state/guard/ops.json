@@ -1,0 +1,14 @@
+{
+ "app": "ops",
+ "out": "/home/user/pre-ops/out/ops",
+ "passed": true,
+ "at": 1797795888.2725668,
+ "tail": [
+  "ops guard OK: 778 TOs, 12 runs, 51 queue items, no embeds"
+ ],
+ "files": {
+  "data.json": "e2be0f2b338080875bfe0cc939e85a2432554d4252d871fa72c581ea378b7055",
+  "index.html": "5bf1732fdc775e29391a2fb6c131c8f94b8b3da86b91456ec1e08d05979e8e75"
+ },
+ "slug": ""
+}
