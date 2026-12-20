@@ -1,0 +1,41 @@
+{
+ "runs": [
+  "LT5100 (assumed tag)"
+ ],
+ "co_man": "Turkey Hill",
+ "dest_location_id": 121,
+ "production_dates": {
+  "LT5100": "2026-12-28"
+ },
+ "sla": {
+  "LT5100": "2026-12-23 ASSUMED (last receiving day)"
+ },
+ "board_run_id": "th-1228",
+ "board_file": "x/2d20b02b5da0.json",
+ "placements": {
+  "SUMMIT-01": "2026-12-18"
+ },
+ "rulings": [
+  {
+   "id": "mix",
+   "text": "3 mixed pallets (one truck) vs straight (two trucks)",
+   "status": "open"
+  },
+  {
+   "id": "start",
+   "text": "Derek 12/16 00:33: first pickup Fri 12/18; nearest production run first, and within a run the trucks that complete a full set of materials go first; SLA misses are exceptions (plans received close to production)",
+   "status": "decided"
+  }
+ ],
+ "preflight": "1 multi-stop reefer Summit then UNIS, 27 positions with 3 mixed pallets.",
+ "open_items": [
+  "Gmail draft to Brian Grim (THPO + mixed pallets ask)",
+  "Summit: lot F071979 first then F072238"
+ ],
+ "phase": "2 done, G1 pending (board published 12/16 ~00:10 ET; nothing posted)",
+ "board_url": "https://claude.ai/artifact/BTHXaTha2T4wqWrq4ZaaLB#logistics",
+ "dashboard_runmap_added": false,
+ "last_daily_refresh": null,
+ "DNs_RNs": [],
+ "TOs": []
+}

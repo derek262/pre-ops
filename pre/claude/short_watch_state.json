@@ -1,0 +1,22 @@
+{
+ "sent": {
+  "LT4988|receiving": "2026-12-18",
+  "LT5207|broker_confirm": "2026-12-18"
+ },
+ "log": [
+  {
+   "date": "2026-12-18",
+   "po": "LT4988",
+   "kind": "receiving",
+   "draft": "r-8828953134735856450",
+   "note": "UNIS RCV-01, delivered 12/3 not received"
+  },
+  {
+   "date": "2026-12-18",
+   "po": "LT5207",
+   "kind": "broker (vendor not ready)",
+   "draft": "r8258864920425658941",
+   "note": "reply on Owlery pickup thread: Actus not ready 12/21, need received at UNIS by 12/28"
+  }
+ ]
+}

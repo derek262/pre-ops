@@ -1,0 +1,490 @@
+<title>Truck Execution Board</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#f2f2f7;--panel:#ffffff;--panel2:#f2f2f7;--ink:#000000;--muted:#6c6c70;--line:rgba(60,60,67,.18);--accent:#007aff;--accent-soft:rgba(0,122,255,.12);--ok:#248a3d;--ok-bg:rgba(52,199,89,.16);--warn:#b25000;--warn-bg:rgba(255,149,0,.16);--bad:#d70015;--bad-bg:rgba(255,59,48,.14);--closed:#e5e5ea;--r1:#007aff;--r2:#af52de;--ex:#e5e5ea;--blur:rgba(255,255,255,.72)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000000;--panel:#1c1c1e;--panel2:#2c2c2e;--ink:#ffffff;--muted:#98989f;--line:rgba(84,84,88,.55);--accent:#0a84ff;--accent-soft:rgba(10,132,255,.2);--ok:#30d158;--ok-bg:rgba(48,209,88,.2);--warn:#ff9f0a;--warn-bg:rgba(255,159,10,.2);--bad:#ff453a;--bad-bg:rgba(255,69,58,.2);--closed:#262628;--r1:#0a84ff;--r2:#bf5af2;--ex:#2c2c2e;--blur:rgba(28,28,30,.72);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000000;--panel:#1c1c1e;--panel2:#2c2c2e;--ink:#ffffff;--muted:#98989f;--line:rgba(84,84,88,.55);--accent:#0a84ff;--accent-soft:rgba(10,132,255,.2);--ok:#30d158;--ok-bg:rgba(48,209,88,.2);--warn:#ff9f0a;--warn-bg:rgba(255,159,10,.2);--bad:#ff453a;--bad-bg:rgba(255,69,58,.2);--closed:#262628;--r1:#0a84ff;--r2:#bf5af2;--ex:#2c2c2e;--blur:rgba(28,28,30,.72);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px));display:grid;gap:20px}
+h1{font-size:34px;line-height:1.1;margin:0;letter-spacing:-.022em;font-weight:700}h2{font-size:20px;margin:0;font-weight:600;letter-spacing:-.01em}h3{font-size:13px;margin:0}
+.eyebrow{font-size:13px;font-weight:600;color:var(--accent);letter-spacing:0}
+.tag{font-size:12px;font-weight:600;background:var(--warn-bg);color:var(--warn);padding:3px 10px;border-radius:999px;margin-left:10px;vertical-align:middle;letter-spacing:0}
+.sub{color:var(--muted);font-size:13px}
+.mono{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:10px}
+.kpi{background:var(--panel);border-radius:14px;padding:14px 16px}
+.kpi b{display:block;font-size:28px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.kpi span{font-size:13px;color:var(--muted)}
+.kpi.ok b{color:var(--ok)}.kpi.bad b{color:var(--bad)}
+.card{background:var(--panel);border-radius:16px;padding:16px 18px;display:grid;gap:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{appearance:none;font:inherit;font-weight:600;font-size:15px;cursor:pointer;background:var(--accent);color:#fff;border:0;border-radius:12px;padding:9px 18px;min-height:40px}
+.btn:active{opacity:.7}
+.btn.ghost{background:var(--accent-soft);color:var(--accent)}.btn.sm{padding:5px 12px;font-size:13px;min-height:30px;border-radius:9px}.btn:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--accent-soft);outline-offset:1px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.lanes{display:grid;grid-template-columns:150px repeat(17,minmax(84px,1fr));gap:6px;min-width:1640px;align-items:stretch}
+.lh{font-size:12px;font-weight:600;color:var(--muted);padding:2px 4px}
+.ll{font-size:13px;padding:4px 2px;color:var(--muted)}.ll b{display:block;font-size:15px;color:var(--ink);font-weight:600}
+.cell{border-radius:10px;padding:5px;min-height:78px;display:grid;gap:4px;align-content:start;background:var(--panel2)}
+.cell.closed{background:var(--closed);opacity:.75}
+.cell.over{background:var(--bad-bg);box-shadow:inset 0 0 0 1.5px var(--bad)}
+.cell.hot{background:var(--accent-soft);box-shadow:inset 0 0 0 2px var(--accent)}
+.cell .n{font-size:11.5px;font-weight:600;color:var(--muted)}
+.tk{font-size:12px;border-radius:8px;padding:4px 8px;color:#fff;cursor:grab;display:flex;flex-direction:column;line-height:1.25;user-select:none;box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.tk span{white-space:nowrap}.tk span:first-child{font-weight:600}.tk span:last-child{font-size:11px;opacity:.92}
+.tk.r1{background:var(--r1)}.tk.r2{background:var(--r2)}.tk.dim{opacity:.55;box-shadow:none}.tk:active{cursor:grabbing}
+.ex{font-size:11.5px;border-radius:7px;padding:3px 7px;background:var(--ex);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cell .ex{background:var(--panel);box-shadow:0 0 0 .5px var(--line)}
+.tray{display:flex;gap:8px;flex-wrap:wrap;min-height:42px;padding:8px;border-radius:12px;background:var(--panel2);align-items:center}
+.tray.hot{background:var(--accent-soft);box-shadow:inset 0 0 0 2px var(--accent)}
+.tray .tk{padding:6px 12px;font-size:13px;flex-direction:row;gap:8px}
+.tc{background:var(--panel);border-radius:16px;overflow:hidden}
+.tc.hot{box-shadow:0 0 0 2px var(--accent)}
+.top{display:grid;grid-template-columns:96px minmax(120px,1fr) 150px 150px 112px 150px 110px;gap:10px 16px;padding:14px 16px;align-items:center;cursor:pointer}
+.top:hover{background:var(--panel2)}
+.badge{display:inline-block;font-size:12px;font-weight:600;color:#fff;border-radius:7px;padding:2px 8px}.badge.r1{background:var(--r1)}.badge.r2{background:var(--r2)}
+.top b{font-size:17px;font-weight:600}
+.m{font-size:12.5px;color:var(--muted)}.m b{font-size:14px;color:var(--ink);font-weight:600}
+.bar{height:6px;background:var(--panel2);border-radius:3px;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--accent);border-radius:3px}.bar.over i{background:var(--bad)}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}.chip.warn{background:var(--warn-bg);color:var(--warn)}.chip.bad{background:var(--bad-bg);color:var(--bad)}.chip.na{background:var(--panel2);color:var(--muted)}
+.body{display:none;border-top:.5px solid var(--line);padding:16px;grid-template-columns:minmax(0,1.6fr) minmax(220px,.8fr) minmax(200px,.8fr);gap:20px}
+.tc.open .body{display:grid}
+.body h3{margin-bottom:8px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{border-bottom:.5px solid var(--line);padding:8px 8px 8px 0;text-align:left;vertical-align:middle}
+th{font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}td.r,th.r{text-align:right}
+tr[draggable="true"]{cursor:grab}tr[draggable="true"]:hover td{background:var(--panel2)}
+.mv{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.mv select{max-width:112px}.mv input{width:62px;font:14px -apple-system,system-ui,sans-serif;padding:5px 8px;border:0;background:var(--panel2);color:var(--ink);border-radius:8px}
+select{font:inherit;font-size:14px;padding:6px 28px 6px 10px;border:0;background:var(--panel2);color:var(--ink);border-radius:9px;max-width:100%;-webkit-appearance:menulist}
+.form{display:grid;gap:12px;font-size:14px}.form label{display:grid;gap:4px;font-size:12.5px;color:var(--muted)}
+.chk{display:grid;gap:8px;font-size:13.5px;list-style:none;margin:0;padding:0}.chk li{display:flex;gap:8px;align-items:baseline}
+.chk li>span:first-child{font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;min-width:50px;text-align:center}
+.chk .p{color:var(--ok);background:var(--ok-bg)}.chk .f{color:var(--bad);background:var(--bad-bg)}.chk .w{color:var(--warn);background:var(--warn-bg)}
+.runh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:0 4px}
+section#runs>div{gap:10px}
+@media (max-width:1000px){.top{grid-template-columns:1fr 1fr}.body{grid-template-columns:1fr}h1{font-size:28px}}
+@media (hover:none){.btn{min-height:44px}}
+
+.ctl{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:13.5px;color:var(--muted)}
+.ctl label{display:flex;gap:6px;align-items:center}
+.top{grid-template-columns:92px minmax(110px,1fr) 142px 142px 104px 150px 170px 84px}
+.pick{font-size:12.5px;color:var(--muted)}.pick b{display:block;font-size:16px;color:var(--ink);font-weight:600}
+.tr{display:inline-block;font-size:12px;font-weight:600;background:var(--panel2);color:var(--muted);padding:2px 9px;border-radius:999px;margin-top:3px}
+.body{grid-template-columns:minmax(0,1.7fr) minmax(250px,.9fr);gap:22px}
+.sec{display:grid;gap:8px;align-content:start}
+.sec>h3{margin:0 0 2px 4px}
+.grp{background:var(--panel2);border-radius:12px;overflow:hidden}
+.li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 14px;align-items:center;cursor:grab}
+.li+.li,.li+.mover,.mover+.li{border-top:.5px solid var(--line)}
+.li:hover{background:var(--accent-soft)}
+.li b{font-size:15px}.li .nm{color:var(--muted);font-size:13px;margin-left:4px}
+.li .st{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--muted);grid-column:1}
+.li .go{grid-row:1/3;grid-column:2}
+.mover{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 14px;background:var(--accent-soft)}
+.mover input{width:78px;font:14px -apple-system,system-ui,sans-serif;padding:6px 8px;border:0;background:var(--panel);color:var(--ink);border-radius:9px}
+.fl{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:11px 14px;align-items:center;font-size:14px}
+.fl+.fl{border-top:.5px solid var(--line)}
+.fl .k{color:var(--muted);font-size:13px}.fl .v{font-weight:600;text-align:right}
+.fl select{grid-column:1/-1}
+.chk li{padding:9px 14px;gap:10px;align-items:center}.chk{gap:0}.chk li+li{border-top:.5px solid var(--line)}
+@media (max-width:1000px){.top{grid-template-columns:1fr 1fr}.body{grid-template-columns:1fr}}
+
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.hk{background:var(--panel);border-radius:16px;padding:16px 18px;display:grid;gap:4px;align-content:start}
+.hk .hl{font-size:13px;color:var(--muted);font-weight:600;display:flex;gap:8px;align-items:center}
+.hk .hv{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.hk.ok .hv{color:var(--ok)}.hk.bad .hv{color:var(--bad)}.hk.warn .hv{color:var(--warn)}
+.hk .hs,.hk .hn{font-size:13px;color:var(--muted)}
+.tt{display:flex;flex-wrap:wrap;gap:6px}
+.tt1{font-size:12.5px;padding:4px 10px;border-radius:999px;background:var(--panel2);color:var(--muted);white-space:nowrap}
+.tt1 b{font-weight:600;color:inherit}.tt1.ok{background:var(--ok-bg);color:var(--ok)}.tt1.bad{background:var(--bad-bg);color:var(--bad)}
+.tk,.grip{touch-action:none;-webkit-user-select:none;user-select:none}
+.grip{cursor:grab;color:var(--muted);font-size:18px;line-height:1;text-align:center;padding:10px 0;border-radius:8px}
+.grip:hover{background:var(--accent-soft);color:var(--accent)}
+.dragghost{position:fixed;z-index:1000;pointer-events:none;opacity:.94;transform:translate(-50%,-60%);width:auto!important;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+body.dragging,body.dragging *{-webkit-user-select:none;user-select:none;cursor:grabbing!important}
+.cell.good{background:var(--ok-bg);box-shadow:inset 0 0 0 2px var(--ok)}
+.cell.late{background:var(--bad-bg);box-shadow:inset 0 0 0 2px var(--bad)}
+.pick b.good{color:var(--ok)}.pick b.late{color:var(--bad)}
+.top{grid-template-columns:30px 92px minmax(110px,1fr) 142px 142px 104px 150px 170px 84px}
+@media (max-width:1000px){.top{grid-template-columns:30px 1fr 1fr}}
+
+.wrap{padding-bottom:170px}
+.bay{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--panel);box-shadow:0 -1px 0 var(--line),0 -8px 24px rgba(0,0,0,.12);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:grid;gap:6px}
+.bay.hot{box-shadow:0 -1px 0 var(--line),inset 0 3px 0 var(--accent)}
+.bay .bh{display:flex;gap:10px;align-items:baseline;font-size:13px;color:var(--muted)}.bay .bh b{font-size:14px;color:var(--ink);font-weight:600}
+.bay .row2{display:flex;gap:8px;overflow-x:auto;min-height:52px;align-items:stretch;padding-bottom:2px}
+.bay .tk{flex:0 0 auto;padding:6px 12px;font-size:13px}
+.bay .none{font-size:13px;color:var(--muted);align-self:center}
+
+.chk li{flex-wrap:wrap}.chk .ct{flex:1 1 180px;min-width:0}.acts{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.acts input,.inl input{font:14px -apple-system,system-ui,sans-serif;padding:6px 8px;border:0;background:var(--panel2);color:var(--ink);border-radius:9px;width:92px}
+.inl input[type=date]{width:150px}
+.rl{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:8px 16px;padding:12px 14px;align-items:center}.rl+.rl{border-top:.5px solid var(--line)}
+.rq{font-size:14px}.rq .m{margin-top:4px}.rc{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.inl{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}
+@media (max-width:1000px){.rl{grid-template-columns:1fr}}
+
+.sel{width:18px;height:18px;margin:0 6px 0 0;vertical-align:middle;accent-color:var(--accent)}
+.foldbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:0 4px 8px}
+.bulk{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--accent-soft);border-radius:12px;padding:8px 12px;font-size:13.5px}.bulk b{font-size:14px}.bulk label{display:flex;gap:6px;align-items:center}
+.wrap{padding-bottom:260px}
+/* IDM additions on the reference layout */
+.tag.assumed2{background:var(--warn-bg);color:var(--warn)}
+.amb{background:rgba(255,204,0,.22);border-radius:6px;padding:1px 6px;font-size:11px;font-weight:700;color:var(--warn);margin-left:6px;vertical-align:middle}
+.lanes{grid-template-columns:150px repeat(11,minmax(112px,1fr));min-width:1380px}
+.lh small{display:block;font-weight:500}
+.cell[data-day]{min-height:92px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:210px;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:999px;z-index:70;font-weight:600;display:none;font-size:13px}
+.hero{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.wrap{padding-bottom:260px}
+.basis{font-size:12px;color:var(--muted)}
+.tk.o-UNIS{background:#007aff}.tk.o-Summit{background:#00a3a3}.tk.o-UNIS,.tk.o-Summit{color:#fff}
+.opill{display:inline-block;font-size:11px;font-weight:700;color:#fff;border-radius:6px;padding:1px 7px}.opill.o-UNIS{background:#007aff}.opill.o-Summit{background:#00a3a3}
+.stophd{display:flex;justify-content:space-between;gap:10px;padding:8px 14px;font-size:12.5px;color:var(--muted);border-left:4px solid var(--accent);background:var(--panel)}.stophd.o-Summit{border-left-color:#00a3a3}.stophd.o-UNIS{border-left-color:#007aff}.stophd b{color:var(--ink)}
+.postf{display:grid;gap:6px}.postf label{display:grid;gap:2px;font-size:12px;color:var(--muted)}.postf input{font:13px -apple-system,system-ui,sans-serif;padding:6px 8px;border:0;background:var(--panel);color:var(--ink);border-radius:8px;width:100%}
+
+</style>
+<div class="wrap">
+<header style="display:grid;gap:6px"><div class="eyebrow">Production run IDM 12/14 at Idaho Milk Products</div><h1>Truck Execution Board<span class="tag">DRAFT, nothing posts to NetSuite or WISE</span></h1>
+<div class="sub">As of Mon 11/30 · dock schedule from the Production Readiness Dashboard, refreshed 11/30</div></header>
+<div id="hero" class="hero"></div>
+<section class="card dock"><div class="row"><h2 style="margin-right:auto">Docks by day</h2><button class="btn" id="auto">Place all on the recommended pickup day</button><button class="btn ghost" id="clear">Clear</button></div>
+<div class="scroll"><div class="lanes" id="lanes"></div></div>
+</section>
+<div class="sub" id="savest" aria-live="polite">Plan saves to this page when you change it.</div>
+<div class="ctl"><span>Transit time, business days:</span><label>UNIS and Summit to Idaho <select id="trT"></select></label><label>Earliest pickup (24h notice) <input type="date" id="earl"></label></div>
+<div class="kpis" id="kpis"></div>
+<div class="sub" id="msg" aria-live="polite"></div>
+<section id="runs" style="display:grid;gap:16px"></section>
+<section class="card" id="rul"></section>
+<section class="card"><div class="row"><div style="margin-right:auto"><h2>Approve for posting</h2><div class="sub" id="postnote"></div></div><button class="btn" id="post">Approve plan (Gate G1)</button><button class="btn ghost" id="revoke" hidden>Revoke</button></div><h3 style="margin:4px 0 0">What will post</h3><div class="scroll" id="preview"></div><div class="sub">TOs post after Idaho returns the PO numbers.</div></section>
+</div>
+<div class="bay" id="tray" data-tray="1"></div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+"use strict";
+/* ---------- data (from coverage plan 11/30, VIA, NetSuite 11/30, UNIS + Summit nightly 11/30) ---------- */
+var RUNL="IDM 12/14", PROD="2026-12-14", TARGET="2026-12-04", TODAY="2026-11-30";
+var LINES=[
+ {id:"BS1049",par:"PM4128",name:"allSWEET Allulose Syrup",recv:"N01037",qty:14330.05,uom:"lb",packs:5,ppp:1,pal:5,net:14330.05,tare:119,temp:"dry",origin:"UNIS",avail:37,pk:"tote"},
+ {id:"PT5432",par:"PM4130",name:"Barsoft 9003",recv:"N01020",qty:9424.665,uom:"lb",packs:285,ppp:50,pal:6,net:9424.665,tare:77.6,temp:"dry",origin:"UNIS",avail:6116,pk:"bag"},
+ {id:"BS1007",par:"PM4160",name:"Glycerin USP 406 (Soy)",recv:"N01024",qty:2800,uom:"lb",packs:1,ppp:1,pal:1,net:2800,tare:125,temp:"dry",origin:"UNIS",avail:82,pk:"tote"},
+ {id:"FC0932",par:"PM4190",name:"Tasteprint Sucralose",recv:"N01011",qty:50,uom:"lb",packs:1,ppp:35,pal:1,net:50,tare:45,temp:"dry",origin:"UNIS",avail:66,pk:"bag"},
+ {id:"FS2039",par:"PM5189",name:"EPG-C Low Calorie Fat Replacer",recv:"N01023",qty:10000,uom:"lb",packs:5,ppp:1,pal:5,net:10000,tare:45,temp:"dry",origin:"UNIS",avail:25,pk:"tote"},
+ {id:"BS1019",par:"PM5199",name:"Peanut Flour Med Roast",recv:"N01019",qty:2950,uom:"lb",packs:59,ppp:40,pal:2,net:2950,tare:85,temp:"dry",origin:"UNIS",avail:507,pk:"bag"},
+ {id:"NC1661",par:"PM5203",name:"Locust Bean Gum",recv:"N01022",qty:55.115,uom:"lb",packs:1,ppp:40,pal:1,net:55.115,tare:80,temp:"dry",origin:"UNIS",avail:80,pk:"bag"},
+ {id:"PK0264",par:"PM5210",name:"Frozen TPB Lid V26057-A",recv:"N01040",qty:126000,uom:"ea",packs:126,ppp:16,pal:8,net:2543.6,tare:45,temp:"dry",origin:"UNIS",avail:590,pk:"case",pkg:1},
+ {id:"PK0313",par:"PM5211",name:"Frozen TPB Pint V00423-C",recv:"N01038",qty:126000,uom:"ea",packs:126,ppp:18,pal:7,net:4403,tare:45,temp:"dry",origin:"UNIS",avail:560,pk:"case",pkg:1},
+ {id:"BS1034",par:"PM5226",name:"Disodium Phosphate",recv:"N01015",qty:150,uom:"lb",packs:3,ppp:40,pal:1,net:150,tare:45,temp:"dry",origin:"UNIS",avail:34,pk:"bag"},
+ {id:"PK0167",par:"PM5227",name:"Printed Heat Seals",recv:"N01041",qty:138000,uom:"ea",packs:20,ppp:80,pal:1,net:391,tare:45,temp:"dry",origin:"UNIS",avail:244,pk:"case",pkg:1},
+ {id:"BS1026",par:"PM5229",name:"Sodium Hexametaphosphate",recv:"N01016",qty:50,uom:"lb",packs:1,ppp:44,pal:1,net:50,tare:45,temp:"dry",origin:"UNIS",avail:8,pk:"bag"},
+ {id:"FC0940",par:"PM5234",name:"Sea Salt 102965",recv:"N01018",qty:300,uom:"lb",packs:6,ppp:49,pal:1,net:300,tare:45,temp:"dry",origin:"UNIS",avail:79,pk:"bag"},
+ {id:"FC0953",par:"PM5254",name:"Roasted Peanut Flavor SC1422239",recv:"N01013",qty:440,uom:"lb",packs:11,ppp:40,pal:1,net:440,tare:45,temp:"dry",origin:"UNIS",avail:116,pk:"bag"},
+ {id:"NC1656",par:"PM5225",name:"Peanut Variegate NSA #1K76",recv:"N01025",qty:5940,uom:"lb",packs:110,ppp:36,pal:4,net:5940,tare:158,temp:"reefer",origin:"Summit",avail:1155,pk:"case"},
+ {id:"NC1657",par:"PM5228",name:"Peanut Flake 357228-2002",recv:"N01014",qty:2310,uom:"lb",packs:77,ppp:50,pal:2,net:2310,tare:45,temp:"reefer",origin:"Summit",avail:577,pk:"case"}
+];
+var BASE_TRUCKS=[
+ {id:"UNIS-01",origin:"UNIS",type:"dry",title:"Ingredients"},
+ {id:"UNIS-02",origin:"UNIS",type:"dry",title:"Packaging"},
+ {id:"SUMMIT-01",origin:"Summit",type:"reefer",title:"Frozen"}];
+var DEFAULT_ASSIGN=function(l){return l.origin==="Summit"?"SUMMIT-01":(l.pkg?"UNIS-02":"UNIS-01");};
+var CAPS={dry:{lb:44000,pos:30},reefer:{lb:43500,pos:30}};
+/* dock load: warehouse schedule from the published Production Readiness Dashboard (refreshed Mon 11/30, artifact v21: Owlery All-loads 11/30 + NetSuite TOs + UNIS 0300 nightly Outbound Schedule), plus NetSuite open POs by ETA (each PO = one truck). No appointment data for Idaho (OpenDock not pulled) or Summit. */
+var OWNERS={asof:null,open:{}};/* open TO count per TO-header employee, written by the dashboard refresh (NS lookup field e); null until pulled */
+var DASH={refresh:"2026-11-30",note:"Dashboard refreshed Mon 11/30 (Owlery CSV 11/30, NetSuite 11/30, UNIS nightly 11/30). Idaho Milk and Summit have no appointment data."};
+var UNIS_OUT={"2026-11-30":7,"2026-12-01":2,"2026-12-02":2,"2026-12-07":1,"2026-12-09":1,"2026-12-14":1};
+var UNIS_OUT_DET={"2026-11-30":"7 picked","2026-12-01":"2 planned, appt 12/1","2026-12-02":"2 planned, appt 12/2","2026-12-07":"1 planned","2026-12-09":"1 planned","2026-12-14":"1 planned"};
+var UNIS_IN_LOAD={"2026-11-30":3,"2026-12-01":2,"2026-12-02":1,"2026-12-03":3,"2026-12-09":4};
+var UNIS_IN_PO={"2026-11-30":24,"2026-12-01":23,"2026-12-02":1,"2026-12-03":9,"2026-12-04":4,"2026-12-07":7,"2026-12-08":2,"2026-12-09":13,"2026-12-10":1,"2026-12-11":2};
+var SUM_IN_LOAD={"2026-11-30":1,"2026-12-08":1,"2026-12-10":1};
+var SUM_IN={"2026-12-01":1,"2026-12-07":3,"2026-12-11":1,"2026-12-14":2};
+var DEFAULTS={ssla:"2026-12-11",transit:3,earliest:"2026-12-02",stack:3};
+
+/* ---------- state ---------- */
+var S={assign:{},placed:{},extra:[],rulings:{},ack:{},inputs:{},approval:null,multi:{},ttype:{},post:{}};
+var db=null,saveTimer=null,open={},mover=null,SEL={},BULKD="__new",ACTS=[];
+function inp(k){return (S.inputs[k]!==undefined)?S.inputs[k]:DEFAULTS[k];}
+LINES.forEach(function(l){S.assign[l.id]=DEFAULT_ASSIGN(l);});
+
+/* ---------- dates ---------- */
+function d2(s){var p=s.split("-");return new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));}
+function iso(d){return d.toISOString().slice(0,10);}
+function isBiz(s){var w=d2(s).getUTCDay();return w>0&&w<6;}
+function addBD(s,n){var d=d2(s),k=0;while(k<n){d=new Date(d.getTime()+864e5);var w=d.getUTCDay();if(w>0&&w<6)k++;}return iso(d);}
+function addBDback(s,n){var d=d2(s),k=0;while(k<n){d=new Date(d.getTime()-864e5);var w=d.getUTCDay();if(w>0&&w<6)k++;}return iso(d);}
+var WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+function lab(s){var d=d2(s);return WD[d.getUTCDay()]+" "+(d.getUTCMonth()+1)+"/"+d.getUTCDate();}
+function sh(s){var d=d2(s);return (d.getUTCMonth()+1)+"/"+d.getUTCDate();}
+var DAYS=[];(function(){var d=TODAY;while(d<=PROD){if(isBiz(d))DAYS.push(d);d=iso(new Date(d2(d).getTime()+864e5));}})();
+function fmt(n){return Math.round(n).toLocaleString("en-US");}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function pickable(d){return isBiz(d)&&d>=TODAY&&d<PROD;}
+
+/* ---------- derived ---------- */
+function trucks(){return BASE_TRUCKS.concat(S.extra).filter(function(t){return LINES.some(function(l){return S.assign[l.id]===t.id;});});}
+function tOf(id){return trucks().filter(function(x){return x.id===id;})[0];}
+function truckLines(t){return LINES.filter(function(l){return S.assign[l.id]===t.id;});}
+function tt(t){return S.ttype[t.id]||t.type;}
+function allOrigins(t){var o=[t.origin];truckLines(t).forEach(function(l){if(o.indexOf(l.origin)<0)o.push(l.origin);});return o;}
+function isMulti(t){return allOrigins(t).length>1;}
+function stops(t){return isMulti(t)?allOrigins(t):[t.origin];}
+function laneOk(t,lane){return stops(t).indexOf(lane)>-1;}
+function legs(t){var ss=stops(t),ls=truckLines(t),out=[];
+  ss.forEach(function(o,i){var ln=ls.filter(function(l){return l.origin===o;});if(!ln.length)return;var k=t.id+"|"+o,P=S.post[k]||{},multi=ss.length>1;
+    var dext="TL-IDM-1214-"+t.id+(multi?"-"+o.toUpperCase():""),ext=P.ext||dext,po=P.po||"";
+    var dmemo="Reference Idaho PO # "+(po||"[PO # pending]")+" | "+RUNL+" | "+t.id+(multi?" | stop "+(i+1)+" of "+ss.length:"");var memo=P.memo||dmemo;
+    out.push({k:k,o:o,i:i,n:ss.length,lines:ln,ext:ext,po:po,memo:memo,dmemo:dmemo,dext:dext,custom:P,pk:S.placed[t.id]||null,dr:deliv(t)});});
+  return out;}
+function destOk(dest,ls){return ls.every(function(l){return dest.origin===l.origin||isMulti(dest);});}
+function lgross(l){return l.net+l.pal*l.tare;}
+function metrics(t){var ls=truckLines(t),pal=0,net=0,gross=0;ls.forEach(function(l){pal+=l.pal;net+=l.net;gross+=lgross(l);});return{pal:pal,net:net,gross:gross,n:ls.length};}
+function deliv(t){var p=S.placed[t.id];return p?addBD(p,inp("transit")):null;}
+function loadCount(origin,day,excl){var c=0;trucks().forEach(function(t){if(t.id!==excl&&stops(t).indexOf(origin)>-1&&S.placed[t.id]===day)c++;});return c;}
+function arrCount(day,excl){var c=0;trucks().forEach(function(t){if(t.id!==excl&&deliv(t)===day)c++;});return c;}
+function planHash(){var o={a:S.assign,p:S.placed,x:S.extra.map(function(t){return t.id;}),i:S.inputs,m:S.multi,t:S.ttype,po:S.post};var s=JSON.stringify(o),h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(16);}
+function stockOk(t){return truckLines(t).every(function(l){return l.avail>=l.packs;});}
+function bestDay(t){
+  for(var i=0;i<DAYS.length;i++){var d=DAYS[i];if(!pickable(d)||d<inp("earliest"))continue;var dl=addBD(d,inp("transit"));if(dl>inp("ssla"))continue;
+    var ex=(t.origin==="UNIS"?(UNIS_OUT[d]||0):0);if(loadCount(t.origin,d,t.id)+1+ex>inp("stack"))continue;if(arrCount(dl,t.id)+1>inp("stack"))continue;return d;}
+  return null;}
+
+function checks(t){
+  var m=metrics(t),ls=truckLines(t),c=CAPS[tt(t)],p=S.placed[t.id],dl=deliv(t),out=[];
+  function add(id,st,label,detail,fixes){out.push({id:t.id+":"+id,st:st,label:label,detail:detail,fixes:fixes||[]});}
+  var ovf=[{l:"Move overflow to a new truck",f:function(){fixOverflow(t.id);}}];
+  add("wt",m.gross<=c.lb?"ok":"fail","Weight","Gross "+fmt(m.gross)+" of "+fmt(c.lb)+" lb ("+Math.round(m.gross/c.lb*100)+"%). Net "+fmt(m.net)+" lb plus tare (VIA gross less net, else 45 lb per pallet).",m.gross>c.lb?ovf:[]);
+  add("pos",m.pal<=c.pos?"ok":"fail","Positions",m.pal+" of "+c.pos+" pallet positions.",m.pal>c.pos?ovf:[]);
+  var orgs=allOrigins(t),multi=!!isMulti(t),mixed=false,wrongTemp=tt(t)==="dry"&&ls.some(function(l){return l.temp==="reefer";});
+  var tf=[];
+  if(wrongTemp)tf.push({l:"Switch trailer to reefer",f:function(){S.ttype[t.id]="reefer";changed(t.id+" is now a reefer trailer");}});
+  if(orgs.length>1||wrongTemp)tf.push({l:"Send each line back to its origin truck",f:function(){ls.forEach(function(l){S.assign[l.id]=DEFAULT_ASSIGN(l);});changed("Lines returned to origin trucks");}});
+  add("temp",(mixed||wrongTemp)?"fail":"ok","Temperature and origin",mixed?"Lines from more than one origin on a truck that is not marked multi-stop.":wrongTemp?"Frozen lines on a dry trailer. Frozen never rides dry; dry may ride a reefer.":(multi&&orgs.length>1?"Multi-stop: pickups at "+orgs.join(" then ")+", delivering to Idaho Milk. Posts as "+orgs.length+" TOs, one per stop. Trailer "+tt(t)+".":"One origin, trailer matches the load ("+tt(t)+")."),tf);
+  var bad=ls.filter(function(l){return l.avail<l.packs;});
+  add("stock",bad.length?"fail":"ok","Stock vs pickup",bad.length?bad.map(function(l){return l.id+" on hand "+l.avail+" CS vs "+l.packs+" needed";}).join("; "):"Every line is on hand at "+t.origin+" now (nightly 11/30). No pickup waits on an open PO.");
+  if(!p){add("sched","warn","Pickup day","Not dated yet. Drag it onto a day.",[{l:"Place on best day",f:function(){suggest(t.id);}}]);return out;}
+  var early=p<inp("earliest"),ackN=S.ack[t.id+":notice"];
+  add("notice",early&&!ackN?"warn":"ok","Notice",early?lab(p)+" is before the earliest pickup "+lab(inp("earliest"))+". Needs same-day work at "+t.origin+" ("+(t.origin==="Summit"?"$250 same-day fee":"WISE DN inside the 24h target")+"), and TOs need Idaho PO numbers first.":"Pickup "+lab(p)+" is on or after the earliest pickup "+lab(inp("earliest"))+".",early&&!ackN?[{l:"Confirm rush",f:function(){S.ack[t.id+":notice"]=1;changed("Rush confirmed for "+t.id);}},{l:"Move to "+lab(inp("earliest")),f:function(){S.placed[t.id]=inp("earliest");changed("Moved");}}]:[]);
+  var late=dl>inp("ssla");
+  add("sla",late?"fail":"ok","SLA deliver-by",lab(dl)+" arrival vs deliver-by "+lab(inp("ssla"))+" (ASSUMED). "+(late?"Late.":"On time by "+Math.round((d2(inp("ssla"))-d2(dl))/864e5)+" calendar days."),late?[{l:"Move to earliest day",f:function(){S.placed[t.id]=inp("earliest");changed("Moved");}}]:[]);
+  var tgt=dl>TARGET,ackT=S.ack[t.id+":target"]||S.ack["f-tgt"],need=addBDback(TARGET,inp("transit"));
+  add("target",tgt&&!ackT?"warn":"ok","Becca's Fri 12/4 target",tgt?"Arrives "+lab(dl)+", after Fri 12/4. Needs pickup "+lab(need)+".":"Arrives by Fri 12/4.",tgt&&!ackT?[{l:"Confirm later arrival",f:function(){S.ack[t.id+":target"]=1;changed("Later arrival confirmed");}},{l:"Move to "+lab(need),f:function(){S.placed[t.id]=need;changed("Moved");}}]:[]);
+  stops(t).forEach(function(o,ix){var exist=(o==="UNIS"?(UNIS_OUT[p]||0):0),oc=loadCount(o,p,t.id)+1+exist,sb=oc>inp("stack");
+    add("orig"+ix,sb?"warn":"ok",o+" pickup load",oc+" truck(s) out of "+o+" on "+lab(p)+" ("+exist+" already scheduled). Stack limit "+inp("stack")+" (ASSUMED, no dock cap on file).",sb?[{l:"Move to best day",f:function(){suggest(t.id);}}]:[]);});
+  var ac=arrCount(dl,t.id)+1,ab=ac>inp("stack");
+  add("idm",ab?"warn":"ok","Idaho dock load",ac+" truck(s) arriving "+lab(dl)+". Idaho dock cap unknown, no OpenDock data pulled.",ab?[{l:"Move to best day",f:function(){suggest(t.id);}}]:[]);
+  return out;}
+function tstate(t){if(!S.placed[t.id])return"unsched";var ch=checks(t);if(ch.some(function(x){return x.st==="fail";}))return"fix";if(ch.some(function(x){return x.st==="warn";}))return"warn";return"ok";}
+
+/* ---------- actions ---------- */
+function say(m){var e=document.getElementById("msg");if(e)e.textContent=m||"";var t=document.getElementById("toast");if(m&&t){t.textContent=m;t.style.display="block";clearTimeout(say.t);say.t=setTimeout(function(){t.style.display="none";},2200);}}
+function changed(msg){var ids={};trucks().forEach(function(t){ids[t.id]=1;});Object.keys(S.placed).forEach(function(k){if(!ids[k])delete S.placed[k];});if(S.approval&&S.approval.hash!==planHash())msg=(msg||"Saved")+". Approval voided by this edit.";if(msg)say(msg);save();render();}
+function nextId(origin){var pre=origin.toUpperCase()+"-",n=1,ids=trucks().map(function(t){return t.id;});while(ids.indexOf(pre+("0"+n).slice(-2))>=0)n++;return pre+("0"+n).slice(-2);}
+function newTruck(origin,type,title){var t={id:nextId(origin),origin:origin,type:type,title:title||"Overflow"};S.extra.push(t);open[t.id]=true;return t;}
+function fixOverflow(id){var t=tOf(id),c=CAPS[tt(t)],ls=truckLines(t).slice().sort(function(a,b){return lgross(a)-lgross(b);});var nt=newTruck(t.origin,tt(t),"Overflow");
+  while(ls.length>1){var m=metrics(t);if(m.gross<=c.lb&&m.pal<=c.pos)break;S.assign[ls.shift().id]=nt.id;}changed("Moved overflow to "+nt.id);}
+function suggest(id){var t=tOf(id),d=bestDay(t);if(!d){say("No day fits the earliest pickup, SLA and stack limit for "+id+". Accept the risk or change an input.");return;}S.placed[id]=d;changed(id+" placed on "+lab(d));}
+function suggestAll(){S.placed={};trucks().forEach(function(t){var d=bestDay(t);if(d)S.placed[t.id]=d;});changed("All trucks placed on their recommended day");}
+function moveLines(ids,to){var ls=ids.map(function(i){return LINES.filter(function(l){return l.id===i;})[0];}).filter(Boolean);if(!ls.length)return;var first=ls[0];
+  var dest=(to==="__new"||to==="__newreefer")?null:tOf(to),anyFrozen=ls.some(function(l){return l.temp==="reefer";});
+  if(dest){if(tt(dest)==="dry"&&anyFrozen){say("Frozen items never ride a dry truck. Dry items can go on a reefer.");return;}
+    }
+  else{var o0=first.origin;if(ls.some(function(l){return l.origin!==o0;})){say("A new truck takes one origin. Move mixed lines onto an existing truck to make it multi-stop.");return;}
+    dest=newTruck(first.origin,(to==="__newreefer"||anyFrozen)?"reefer":"dry","Split");}
+  ids.forEach(function(i){S.assign[i]=dest.id;});open[dest.id]=true;SEL={};changed("Moved "+ids.length+" line(s) to "+dest.id);}
+function fold(from,to){moveLines(LINES.filter(function(l){return S.assign[l.id]===from;}).map(function(l){return l.id;}),to);}
+function place(id,day){if(day&&!pickable(day)){say("That day is closed for pickups.");return;}if(day)S.placed[id]=day;else delete S.placed[id];changed(day?id+" set to pickup "+lab(day):id+" back to the bay");}
+
+/* ---------- rulings ---------- */
+var RL=[
+ {id:"sla",k:"sla",q:"Idaho SLA deliver-by date (the day delivery turns late). Idaho has no co-man skill, so the fallback is 2 days before production, rolled back off the weekend."},
+ {id:"tr",k:"tr",q:"Transit from UNIS and Summit to Idaho, in business days. Basis: TO8150 (UNIS) pickup 11/11, delivered 11/16 (3 bd); TO8149 (Summit) pickup 11/11, Owlery shows delivered 11/12."},
+ {id:"dock",k:"dock",q:"Dock stack limit per origin and per Idaho arrival day. Idaho dock caps and appointments are unknown (OpenDock not pulled; Mon to Fri 8:00 to 4:30 MDT)."},
+ {id:"r1",k:"opt",q:"Pickup days. Becca's Fri 12/4 needs pickup Tue 12/1, the busiest UNIS day (4 pickups out, 23 POs in), before Idaho PO numbers are back and after the 24h notice window. Realistic pickup is Wed 12/2 and Thu 12/3, arriving 12/7 and 12/8.",o:[["Wed 12/2 and Thu 12/3","Wed 12/2 and Thu 12/3 (12/4 not targeted)"],["Tue 12/1 rush","Tue 12/1 rush for 12/4"]]},
+ {id:"via",k:"via",q:"Plan Parent IDs PM5234 (Sea Salt) and PM5228 (Peanut Flake) are inactive items. Post to the active parents Sea Salt 3615 and Peanut Flake 3827 with the plan's spec?"},
+ {id:"net",k:"net",q:"Open-TO netting at UNIS and Summit could not be read by location. Claims found are small next to on hand, so every line stays covered even if all draw from UNIS. Accept?"},
+ {id:"r2",k:"opt",q:"Truck split. UNIS alone is 41 pallets and 50,493 lb gross, which cannot fit one dry truck (30 positions, 44,000 lb). Summit frozen (6 pallets) rides its own reefer.",o:[["Ingredients / packaging","Keep UNIS-01 ingredients, UNIS-02 packaging, SUMMIT-01 reefer"],["Rebalance on the board","I will rebalance on the board"]]},
+ {id:"r3",k:"opt",q:"Packaging weights. Lid, pint and seal weights come from VIA lb per pallet (about 7,500 lb of UNIS-02's 44,000).",o:[["Use VIA weights","Use VIA weights"],["Confirm with Idaho receiving","Confirm with Idaho receiving"]]},
+ {id:"r4",k:"opt",q:"New items at Idaho (N01025 Variegate, N01014 Flake) need spec sheets to Rashae and Kyle before receiving.",o:[["Include the ask","Include the ask in the PO request"],["Already on file","Already on file"]]},
+ {id:"r5",k:"opt",q:"TO header employee.",o:[["Samantha White","Samantha White"],["Derek","Derek"]]},
+ {id:"r6",k:"opt",q:"Net Idaho on-hand stock against Paul's plan?",o:[["Do not net","No, use the plan as is"],["Net Idaho on hand","Yes, net it first"]]}];
+function answered(r){return r.k==="sla"?!!S.ack["f-sla"]:r.k==="tr"?!!S.ack["f-tr"]:r.k==="dock"?!!S.ack["f-dock"]:r.k==="via"?!!S.ack["f-via"]:r.k==="net"?!!S.ack["f-net"]:!!S.rulings[r.id];}
+function rush(){S.inputs.earliest="2026-12-01";trucks().forEach(function(t){S.placed[t.id]="2026-12-01";S.ack[t.id+":notice"]=1;});}
+function rulHtml(){
+  var n=RL.filter(answered).length;
+  var h='<div class="row"><div style="margin-right:auto"><h2>Confirm before posting</h2><div class="sub">'+n+' of '+RL.length+' answered. Each answer saves to this page.</div></div></div><div class="grp">';
+  var nc=needCheck();h+='<div class="rl"><div class="rq"><span class="chip '+(nc.ok?'ok':'bad')+'">'+(nc.ok?'Confirmed':'Denied')+'</span> <b>Need check</b> '+esc(nc.detail)+'</div><div class="rc"></div></div>';
+  function runTOs(){var c=0;trucks().forEach(function(t){c+=legs(t).length;});return c;}
+function ownTxt(nm){var v=OWNERS.open[nm];return v==null?"":" · "+v+" open";}
+  RL.forEach(function(r){var ok=answered(r),ctl="",qx=esc(r.q);
+    if(r.k==="sla")ctl='<span class="inl"><input type="date" id="slain" value="'+inp("ssla")+'" aria-label="Deliver-by date">'+bt(S.ack["f-sla"]?"Confirmed":"Confirm",function(){var e=document.getElementById("slain");if(e&&e.value)S.inputs.ssla=e.value;S.ack["f-sla"]=1;changed("SLA deliver-by confirmed");},S.ack["f-sla"]?"ghost":"")+'</span>';
+    else if(r.k==="tr")ctl='<span class="inl">'+inp("transit")+' business days (change in the transit box above)'+bt(S.ack["f-tr"]?"Confirmed":"Confirm",function(){S.ack["f-tr"]=1;changed("Transit confirmed");},S.ack["f-tr"]?"ghost":"")+'</span>';
+    else if(r.k==="dock")ctl='<span class="inl">Stack limit <input type="number" min="1" max="9" id="stkin" value="'+inp("stack")+'" aria-label="Stack limit">'+bt(S.ack["f-dock"]?"Confirmed":"Confirm",function(){var e=document.getElementById("stkin"),v=e?parseInt(e.value,10):0;if(v>0)S.inputs.stack=v;S.ack["f-dock"]=1;changed("Stack limit confirmed");},S.ack["f-dock"]?"ghost":"")+'</span>';
+    else if(r.k==="via")ctl=bt(S.ack["f-via"]?"Confirmed":"Confirm active parents",function(){S.ack["f-via"]=1;changed("Active parents confirmed");},S.ack["f-via"]?"ghost":"");
+    else if(r.k==="net")ctl=bt(S.ack["f-net"]?"Confirmed":"Accept",function(){S.ack["f-net"]=1;changed("Netting note accepted");},S.ack["f-net"]?"ghost":"");
+    else ctl=r.o.map(function(o){var on=S.rulings[r.id]===o[0];return bt((on?"Chosen: ":"")+o[1]+(r.id==="r5"?ownTxt(o[0]):""),function(){S.rulings[r.id]=o[0];if(r.id==="r1"){if(o[0]==="Tue 12/1 rush"){rush();}else{S.ack["f-tgt"]=1;if(S.inputs.earliest==="2026-12-01")delete S.inputs.earliest;}}changed("Ruling recorded");},on?"":"ghost");}).join(" ");
+    if(r.id==="r5"){var rt=runTOs(),have=OWNERS.asof!==null;qx+=' This run posts '+rt+' TO'+(rt===1?'':'s')+'. '+(have?'Open TOs per person (dashboard, '+esc(OWNERS.asof)+'): '+r.o.map(function(o){var v=OWNERS.open[o[0]];return esc(o[0])+' '+(v==null?'0':v)+' now, '+((v||0)+rt)+' with this run';}).join('; ')+'.':'Open-TO counts per person load from the Production Readiness Dashboard on its next refresh.');}
+    h+='<div class="rl"><div class="rq"><span class="chip '+(ok?'ok':'warn')+'">'+(ok?'Answered':'Needs you')+'</span> '+qx+'</div><div class="rc">'+ctl+'</div></div>';});
+  return h+'</div>';}
+
+/* ---------- render pieces ---------- */
+function bt(label,fn,cls){ACTS.push(fn);return '<button class="btn sm'+(cls?' '+cls:'')+'" data-fx="'+(ACTS.length-1)+'">'+esc(label)+'</button>';}
+function chip(c,t){return '<span class="chip '+c+'">'+t+'</span>';}
+function stockChip(t){return stockOk(t)?chip("ok","on hand"):chip("bad","short");}
+function tkChip(t,dim,drag,org){var m=metrics(t),ms=isMulti(t)&&stops(t).length>1,lp=0,ix=0;if(org&&ms){truckLines(t).forEach(function(l){if(l.origin===org)lp+=l.pal;});ix=stops(t).indexOf(org)+1;}
+  return '<div class="tk '+(ms&&org?'o-'+org:'r1')+(dim?' dim':'')+'" '+(drag?'data-tk="'+t.id+'"':'')+' title="'+t.id+', '+m.pal+' pallets, '+fmt(m.gross)+' lb'+(ms?', multi-stop':'')+'"><span>'+t.id+(ms&&org?' · '+ix+'/'+stops(t).length:'')+'</span><span>'+(dim?'arrives ':(org&&ms?lp+'p from '+esc(org):m.pal+'p '+Math.round(m.gross/1000)+'k'))+'</span></div>';}
+function lanesHtml(){
+  var h='<div class="lh"></div>',lim=inp("stack");
+  DAYS.forEach(function(s){var extra=(s===TARGET)?"Becca target":(s===PROD?"production":"");h+='<div class="lh">'+lab(s)+(extra?'<small>'+extra+'</small>':'')+'</div>';});
+  function pickLane(title,sub,origin,exMap){h+='<div class="ll"><b>'+title+'</b>'+sub+'</div>';
+    DAYS.forEach(function(s){var closed=!pickable(s),ex=(exMap&&exMap[s])||0,mine=loadCount(origin,s),tot=ex+mine,cls=closed?" closed":(tot>lim?" over":"");
+      var inner='<span class="n">'+(closed?(s===PROD?"production":"closed"):tot+" of "+lim)+'</span>';
+      if(ex)inner+='<div class="ex" title="'+esc(DASH.note)+'">'+(origin==="UNIS"&&UNIS_OUT_DET[s]?UNIS_OUT_DET[s]:ex+' scheduled')+'</div>';
+      if(origin==="Summit"){var si=(SUM_IN_LOAD[s]||0),sp=(SUM_IN[s]||0);if(si||sp)inner+='<div class="ex">'+(si?si+' load in':'')+(si&&sp?', ':'')+(sp?sp+' PO/TO in':'')+'</div>';}
+      trucks().forEach(function(t){if(S.placed[t.id]===s&&stops(t).indexOf(origin)>-1)inner+=tkChip(t,false,true,origin);});
+      h+='<div class="cell'+cls+'" '+(closed?"":'data-day="'+s+'" data-lane="'+origin+'"')+'>'+inner+'</div>';});}
+  pickLane("UNIS pickups","limit "+lim,"UNIS",UNIS_OUT);
+  h+='<div class="ll"><b>UNIS receiving</b>POs and loads in</div>';
+  DAYS.forEach(function(s){var n=UNIS_IN_PO[s]||0,L=UNIS_IN_LOAD[s]||0;h+='<div class="cell'+(isBiz(s)?"":" closed")+'"><span class="n">'+(n?n+" PO"+(n>1?"s":""):"0 POs")+'</span>'+(L?'<div class="ex" title="Owlery loads into UNIS; may overlap the POs">'+L+' Owlery load'+(L>1?"s":"")+'</div>':'')+'</div>';});
+  pickLane("Summit pickups","","Summit",null);
+  h+='<div class="ll"><b>Idaho deliveries</b>limit '+lim+'</div>';
+  DAYS.forEach(function(s){var c=arrCount(s),cls=(c>lim?" over":"");var inner='<span class="n">'+c+' of '+lim+'</span>';trucks().forEach(function(t){if(deliv(t)===s)inner+=tkChip(t,true,false);});h+='<div class="cell'+cls+'">'+inner+'</div>';});
+  return h;}
+function bayHtml(){
+  var un=trucks().filter(function(t){return !S.placed[t.id];}),bh="";
+  un.forEach(function(t){var m=metrics(t);bh+='<div class="tk r1" data-tk="'+t.id+'" title="'+t.id+', '+m.pal+' pallets, '+fmt(m.gross)+' lb"><span>'+t.id+'</span><span>'+m.pal+'p '+Math.round(m.gross/1000)+'k · by '+sh(inp("ssla"))+'</span></div>';});
+  return bulkHtml()+'<div class="bh"><b>Unscheduled trucks ('+un.length+' of '+trucks().length+')</b><span>Drag one up onto a pickup day. It leaves this bar once placed. Drag it back here to unschedule.</span></div><div class="row2">'+(bh||'<span class="none">All trucks have a pickup day.</span>')+'</div>';}
+function destOpts(ls,excl,sel){var o=ls[0].origin,fr=ls.some(function(l){return l.temp==="reefer";});
+  return trucks().filter(function(x){return x.id!==excl&&!(fr&&tt(x)==="dry");}).map(function(x){return '<option value="'+x.id+'"'+(sel===x.id?" selected":"")+'>'+x.id+' ('+metrics(x).pal+' pal, '+tt(x)+(isMulti(x)?", multi-stop":(destOk(x,ls)?"":", adds a stop"))+')</option>';}).join("")+'<option value="__new"'+(sel==="__new"?" selected":"")+'>New truck'+(fr?" (reefer)":"")+'</option>'+(fr?"":'<option value="__newreefer"'+(sel==="__newreefer"?" selected":"")+'>New reefer truck</option>');}
+function selList(){return LINES.filter(function(l){return SEL[l.id];});}
+function bulkHtml(){return "";var L=selList();var o=L[0].origin,lb=0,from={};
+  L.forEach(function(l){lb+=lgross(l);from[S.assign[l.id]]=1;});var mixed=L.some(function(l){return l.origin!==o;});
+  var opts=destOpts(L,null,BULKD);
+  return '<div class="bulk"><b>'+L.length+' line'+(L.length===1?"":"s")+' selected</b><span>'+fmt(lb)+' lb from '+Object.keys(from).join(", ")+(mixed?". Mixed origins: pick one origin.":"")+'</span><label>Move to <select id="bulkdest">'+opts+'</select></label>'+bt("Move selected",function(){var de=document.getElementById("bulkdest"),ids=selList().map(function(l){return l.id;});if(mixed&&!(de&&S.multi[de.value])){say("Select lines from one origin, or move them onto a multi-stop truck.");return;}moveLines(ids,de?de.value:BULKD);})+bt("Clear",function(){SEL={};render();},"ghost")+'</div>';}
+function card(t){
+  var m=metrics(t),p=S.placed[t.id],d=deliv(t),ck=checks(t),c=CAPS[tt(t)],ls=truckLines(t),tr=inp("transit");
+  var nfix=ck.filter(function(x){return x.st!=="ok";}).length,wp=Math.min(100,m.gross/c.lb*100),pp=Math.min(100,m.pal/c.pos*100),best=bestDay(t);
+  var h='<div class="tc'+(open[t.id]?" open":"")+'" data-card="'+t.id+'"><div class="top" data-toggle="'+t.id+'"><div class="grip" data-grip="'+t.id+'" title="Drag to a pickup day" aria-label="Drag '+t.id+' to a pickup day">&#8942;&#8942;</div>'+
+   '<div><span class="badge r1">'+RUNL+'</span><div class="m">prod 12/14</div></div>'+
+   '<div><b class="mono">'+t.id+'</b><div class="m">'+esc(stops(t).join(" → "))+' → Idaho Milk · '+(tt(t)==="reefer"?"Reefer":"Dry")+(isMulti(t)?' · <b>Multi-stop</b>':'')+'</div></div>'+
+   '<div class="m">Pallets <b class="mono">'+m.pal+'</b> / '+c.pos+'<div class="bar'+(m.pal>c.pos?" over":"")+'"><i style="width:'+pp+'%"></i></div></div>'+
+   '<div class="m">Gross <b class="mono">'+fmt(m.gross)+'</b> / '+fmt(c.lb)+' lb<div class="bar'+(m.gross>c.lb?" over":"")+'"><i style="width:'+wp+'%"></i></div></div>'+
+   '<div>'+stockChip(t)+'<div class="m">'+m.n+' line'+(m.n===1?"":"s")+'</div></div>'+
+   '<div class="pick">Pickup at '+esc(t.origin)+'<b>'+(p?lab(p):"not set")+'</b></div>'+
+   '<div class="pick">Deliver<b class="'+(d?(d>inp("ssla")?"late":"good"):"")+'">'+(d?lab(d):"by "+sh(inp("ssla")))+'</b><span class="tr">Transit '+tr+' business day'+(tr===1?"":"s")+'</span></div>'+
+   '<div>'+(nfix?chip("bad",nfix+" to fix"):chip("ok","ready"))+'</div></div>';
+  var others=trucks().filter(function(x){return x!==t&&!(ls.some(function(l){return l.temp==="reefer";})&&tt(x)==="dry");});
+  var opts=destOpts(ls.length?ls:[{origin:t.origin,temp:"dry"}],t.id);
+  h+='<div class="body"><div class="sec"><h3>Load</h3><div class="foldbar">'+bt("Select all lines",function(){var all=ls.every(function(l){return SEL[l.id];});ls.forEach(function(l){if(all)delete SEL[l.id];else SEL[l.id]=true;});render();},"ghost")+'<span class="sub">'+(ls.some(function(l){return SEL[l.id];})?'move the selected lines to':'or move the whole truck into')+'</span><select id="fold|'+t.id+'" aria-label="Fold into truck"><option value="">choose a truck</option><option value="__new">New truck</option>'+others.map(function(x){return '<option value="'+x.id+'">'+x.id+' ('+metrics(x).pal+' pal, '+tt(x)+')</option>';}).join("")+'</select>'+bt((function(){var n=ls.filter(function(l){return SEL[l.id];}).length;return n?"Move "+n+" selected":"Move all lines";})(),function(){var fe=document.getElementById("fold|"+t.id);if(!fe||!fe.value){say("Pick the truck to move to.");return;}var sel=ls.filter(function(l){return SEL[l.id];}).map(function(l){return l.id;});if(sel.length)moveLines(sel,fe.value);else if(fe.value==="__new")say("Select the lines to split onto a new truck.");else fold(t.id,fe.value);})+'</div><div class="grp">';
+  var lastO=null,msg=isMulti(t)&&allOrigins(t).length>1,lsS=msg?ls.slice().sort(function(a,b){return allOrigins(t).indexOf(a.origin)-allOrigins(t).indexOf(b.origin);}):ls;
+  lsS.forEach(function(l){if(msg&&l.origin!==lastO){lastO=l.origin;var sp=0,sg=0;ls.forEach(function(x){if(x.origin===l.origin){sp+=x.pal;sg+=lgross(x);}});h+='<div class="stophd o-'+l.origin+'"><b>Stop '+(allOrigins(t).indexOf(l.origin)+1)+' of '+allOrigins(t).length+' · pick up at '+esc(l.origin)+'</b><span>'+sp+' pallets · '+fmt(sg)+' lb</span></div>';}
+    h+='<div class="li" data-ln="'+l.id+'"><div><input type="checkbox" class="sel" data-sel="'+l.id+'" aria-label="Select '+esc(l.id)+'"'+(SEL[l.id]?" checked":"")+'> <span class="badge r1">'+RUNL+'</span> '+(msg?'<span class="opill o-'+l.origin+'">'+esc(l.origin)+'</span> ':'')+'<b class="mono">'+esc(l.id)+'</b><span class="nm">'+esc(l.name)+' · '+esc(l.recv)+'</span></div><div class="go"><button class="btn ghost sm" data-mover="'+l.id+'">Move</button></div><div class="st"><span class="mono">'+l.packs.toLocaleString()+' packs</span><span>'+l.pal+' pallets</span><span>'+fmt(lgross(l))+' lb</span>'+(l.avail>=l.packs?chip("ok","on hand"):chip("bad","short"))+'</div></div>';
+    if(mover===l.id)h+='<div class="mover"><span class="sub">Move this line to</span><select id="t|'+l.id+'" aria-label="To truck">'+destOpts([l],t.id)+'</select>'+bt("Move",function(){var de=document.getElementById("t|"+l.id);mover=null;moveLines([l.id],de?de.value:"__new");})+'<button class="btn ghost sm" data-mover="">Cancel</button></div>';});
+  
+  h+='</div></div><div class="sec"><h3>Pickup at '+esc(t.origin)+'</h3><div class="grp"><div class="fl"><span class="k">Pickup day</span><span class="v">'+(p?lab(p):"not set")+'</span><select data-day="'+t.id+'"><option value="">choose a pickup day</option>'+DAYS.filter(pickable).map(function(x){var dd=addBD(x,tr);return '<option value="'+x+'"'+(p===x?" selected":"")+'>'+lab(x)+', arrives '+sh(dd)+(x===best?" (recommended)":(x<inp("earliest")?" (rush)":""))+'</option>';}).join("")+'</select></div>'+
+   '<div class="fl"><span class="k">Transit</span><span class="v">'+tr+' business day'+(tr===1?"":"s")+'</span></div><div class="fl"><span class="k">Delivery to Idaho Milk</span><span class="v">'+(d?lab(d):"-")+'</span></div>'+
+   '<div class="fl"><span class="k">Deliver by (SLA, assumed)</span><span class="v">'+lab(inp("ssla"))+'</span></div><div class="fl"><span class="k">Trailer</span><select data-ttype="'+t.id+'" aria-label="Trailer type"><option value="dry"'+(tt(t)==="dry"?" selected":"")+'>Dry</option><option value="reefer"'+(tt(t)==="reefer"?" selected":"")+'>Reefer</option></select></div></div>'+
+   '<h3 style="margin-top:10px">Post (edit before approval)</h3><div class="grp">'+legs(t).map(function(g){return '<div class="fl" style="grid-template-columns:1fr"><span class="k"><b>'+esc(g.ext)+'</b> · '+esc(g.o)+' to Idaho Milk'+(g.n>1?' · stop '+(g.i+1)+' of '+g.n:'')+' · pickup '+(g.pk?sh(g.pk):'not set')+' · drop-off '+(g.dr?sh(g.dr):'-')+' · '+g.lines.length+' line'+(g.lines.length===1?'':'s')+'</span><div class="postf"><label>Idaho PO # (one per truck)<input data-post="'+g.k+'|po" value="'+esc(g.po)+'" placeholder="POIC######"></label><label>External ID<input data-post="'+g.k+'|ext" value="'+esc(g.ext)+'"></label><label>TO memo<input data-post="'+g.k+'|memo" value="'+esc(g.memo)+'"></label></div></div>';}).join("")+'</div>'+
+   '<h3 style="margin-top:10px">Checks</h3><ul class="chk grp">'+ck.map(function(x){return '<li><span class="'+(x.st==="ok"?"p":x.st==="warn"?"w":"f")+'">'+(x.st==="ok"?"OK":x.st==="warn"?"WATCH":"FIX")+'</span><span class="ct"><b>'+esc(x.label)+'.</b> '+esc(x.detail)+'</span><span class="acts">'+x.fixes.map(function(f){return bt(f.l,f.f);}).join("")+'</span></li>';}).join("")+'</ul></div></div></div>';
+  return h;}
+function needCheck(){var bad=[];
+  LINES.forEach(function(l){var t=tOf(S.assign[l.id]);if(!t)bad.push(l.id+" not loaded");else{if(Math.ceil(l.packs/l.ppp-1e-9)!==l.pal)bad.push(l.id+" pallets "+l.pal+" vs "+Math.ceil(l.packs/l.ppp-1e-9)+" from packs");if(l.avail<l.packs)bad.push(l.id+" on hand "+l.avail+" CS vs "+l.packs);}});
+  return{ok:!bad.length,detail:bad.length?bad.join("; "):LINES.length+" of "+LINES.length+" materials loaded for the plan amount, pallets match packs per pallet, all on hand."};}
+function runBlock(){var ts=trucks();
+  var h='<div class="runh"><span class="badge r1">'+RUNL+'</span><h2>Production Mon 12/14 at Idaho Milk Products</h2><span class="sub">SLA deliver-by '+lab(inp("ssla"))+' ('+(S.ack["f-sla"]?"confirmed":"assumed, confirm above")+'). '+ts.length+' trucks.</span></div>';
+  ts.forEach(function(t){h+=card(t);});return h;}
+function heroHtml(){var tr=trucks(),sla=inp("ssla"),ok=0,late=0,un=0,by4=0,af4=0;
+  tr.forEach(function(t){var d=deliv(t);if(!d)un++;else{if(d>sla)late++;else ok++;if(d<=TARGET)by4++;else af4++;}});
+  var need=addBDback(TARGET,inp("transit")),c1=late?"bad":(un?"warn":"ok"),c2=(af4||un)?"warn":"ok";
+  return '<div class="hk '+c1+'"><div class="hl"><span class="badge r1">'+RUNL+'</span> production Mon 12/14 at Idaho Milk</div><div class="hv">Deliver by '+lab(sla)+'</div><div class="hs">SLA: on or before is good, after is late ('+(S.ack["f-sla"]?"confirmed":"assumed")+')</div><div class="hn">'+ok+' on time, '+late+' late, '+un+' not scheduled (of '+tr.length+' trucks)</div></div>'+
+   '<div class="hk '+c2+'"><div class="hl">Becca\'s request</div><div class="hv">On site by Fri 12/4</div><div class="hs">Needs pickup '+lab(need)+'. Realistic: '+lab(inp("earliest"))+'.</div><div class="hn">'+by4+' by 12/4, '+af4+' later, '+un+' not scheduled</div></div>';}
+function render(){
+  ACTS=[];var tr=trucks();
+  document.getElementById("hero").innerHTML=heroHtml();
+  document.getElementById("lanes").innerHTML=lanesHtml();
+  var ts=document.getElementById("trT");if(!ts.options.length){for(var i=0;i<=5;i++){var o=document.createElement("option");o.value=o.textContent=i;ts.appendChild(o);}}
+  ts.value=String(inp("transit"));document.getElementById("earl").value=inp("earliest");
+  /* kpis */
+  var ready=tr.filter(function(t){return tstate(t)==="ok";}).length,pal=0,gr=0,pkU=0,pkS=0,arr=0,late=0,stk=0;
+  tr.forEach(function(t){var m=metrics(t);pal+=m.pal;gr+=m.gross;var d=deliv(t);if(d&&d>inp("ssla"))late++;if(!stockOk(t))stk++;});
+  DAYS.forEach(function(s){var a=arrCount(s),u=loadCount("UNIS",s)+(UNIS_OUT[s]||0);if(a>arr)arr=a;if(u>pkU)pkU=u;});
+  var k=function(c,v,l){return '<div class="kpi '+c+'"><b>'+v+'</b><span>'+l+'</span></div>';};
+  document.getElementById("kpis").innerHTML=k(ready===tr.length?"ok":"bad",ready+" of "+tr.length,"trucks ready to post")+k("ok",pal+" pallets","across "+tr.length+" trucks, "+fmt(gr)+" lb gross")+k(pkU>inp("stack")||arr>inp("stack")?"bad":"ok",pkU+" / "+arr,"peak per day: UNIS pickups / Idaho arrivals (stack "+inp("stack")+")")+k(late?"bad":"ok",late,"trucks delivering after the SLA")+k(stk?"bad":"ok",stk,"trucks with stock not on hand");
+  var placedN=tr.filter(function(t){return S.placed[t.id];}).length;
+  document.getElementById("rul").innerHTML=(placedN===tr.length&&tr.length)?rulHtml():'<h2>Confirm before posting</h2><div class="sub">These rulings appear once every truck has a pickup day ('+placedN+' of '+tr.length+' placed). Drag trucks onto pickup days or use Place all on the recommended day.</div>';
+  var legAll=[];tr.forEach(function(t){legs(t).forEach(function(g){g.t=t;legAll.push(g);});});
+  document.getElementById("preview").innerHTML='<table><thead><tr><th>TO external ID</th><th>Truck</th><th>From to</th><th>Pickup</th><th>Drop-off</th><th class="r">Lines</th><th class="r">Pallets</th><th>PO #</th><th>Memo</th></tr></thead><tbody>'+legAll.map(function(g){var pal=0;g.lines.forEach(function(l){pal+=l.pal;});return "<tr><td class='mono'>"+esc(g.ext)+"</td><td>"+g.t.id+(g.n>1?" <span class='chip warn'>stop "+(g.i+1)+" of "+g.n+"</span>":"")+"</td><td>"+esc(g.o)+" to Idaho Milk</td><td>"+(g.pk?lab(g.pk):"not set")+"</td><td>"+(g.dr?lab(g.dr):"-")+"</td><td class='r mono'>"+g.lines.length+"</td><td class='r mono'>"+pal+"</td><td>"+(g.po?esc(g.po):chip("warn","needed"))+"</td><td class='sub'>"+esc(g.memo)+"</td></tr>";}).join("")+'</tbody></table>';
+  document.getElementById("runs").innerHTML='<div style="display:grid;gap:10px">'+runBlock()+'</div>';
+  document.getElementById("tray").innerHTML=bayHtml();
+  /* approve */
+  var left=RL.filter(function(r){return !answered(r);}).length,sched=tr.filter(function(t){return S.placed[t.id];}).length,notReady=tr.length-ready,appr=!!(S.approval&&S.approval.hash===planHash());
+  var pb=document.getElementById("post"),rv=document.getElementById("revoke");var ncok=needCheck().ok;pb.disabled=!!(left||notReady||!ncok)||appr;pb.textContent=appr?"Approved":"Approve plan (Gate G1)";rv.hidden=!S.approval;
+  document.getElementById("postnote").textContent=appr?"Approved "+S.approval.at.slice(0,16).replace("T"," ")+" UTC. Tell Claude \"go\" and the "+legAll.length+" TOs post (one per truck). Any change to the plan cancels the approval.":(S.approval?"The plan changed after approval. Approve again. ":"")+(notReady?notReady+" truck(s) still to date or fix above. ":"")+(ncok?"":"Need check denied. ")+(left?left+" ruling(s) need your answer. ":"")+(!left&&!notReady&&!S.approval?"Everything is clear. Approving records your go; Claude then posts the TOs once Idaho PO numbers are in.":"");
+}
+
+/* ---------- persistence ---------- */
+function persist(){return{assign:S.assign,placed:S.placed,extra:S.extra,rulings:S.rulings,ack:S.ack,inputs:S.inputs,approval:S.approval,multi:S.multi,ttype:S.ttype,post:S.post};}
+function setSt(t){var e=document.getElementById("savest");if(e)e.textContent=t;}
+function save(){clearTimeout(saveTimer);saveTimer=setTimeout(function(){if(!db)return;try{db.doc("board/state").set({json:JSON.stringify(persist()),at:new Date().toISOString()}).then(function(){setSt("Saved");},function(){setSt("Not saved (read-only or offline)");});}catch(e){}},400);}
+function applyRemote(o){if(!o)return;["assign","placed","extra","rulings","ack","inputs","approval","multi","ttype","post"].forEach(function(k){if(o[k]!==undefined)S[k]=o[k];});LINES.forEach(function(l){if(!S.assign[l.id])S.assign[l.id]=DEFAULT_ASSIGN(l);});}
+function initDb(){var tm=setTimeout(function(){setSt("Saved plan not reachable yet; showing the default design");},10000);
+  if(!window.claude||!window.claude.use)return;
+  window.claude.use("db").then(function(d){db=d;if(!d){setSt("Saving is not available in this view");return;}
+    d.doc("board/state").onSnapshot(function(snap){clearTimeout(tm);if(snap.exists){try{var o=JSON.parse(snap.data().json);if(JSON.stringify(o)!==JSON.stringify(persist())){applyRemote(o);render();setSt("Saved plan loaded");return;}}catch(e){}}else setSt("No saved plan yet. Your next change is saved.");},function(){clearTimeout(tm);setSt("Saved plan not available");});
+  }).catch(function(){});}
+
+/* ---------- events ---------- */
+document.addEventListener("click",function(e){
+  if(justDragged){e.stopPropagation();e.preventDefault();return;}
+  var b=e.target.closest("[data-fx]");if(b&&!b.disabled){var f=ACTS[+b.dataset.fx];if(f)f();return;}
+  var mo=e.target.closest("[data-mover]");if(mo){mover=mo.dataset.mover||null;render();return;}
+  if(e.target.closest("select,input,button,[data-grip]"))return;
+  var t=e.target.closest("[data-toggle]");if(t){open[t.dataset.toggle]=!open[t.dataset.toggle];render();}},true);
+document.addEventListener("change",function(e){var s=e.target;
+  if(s.dataset&&s.dataset.sel){if(s.checked)SEL[s.dataset.sel]=true;else delete SEL[s.dataset.sel];render();return;}
+  if(s.id==="bulkdest"){BULKD=s.value;return;}
+  if(s.dataset&&s.dataset.ttype){S.ttype[s.dataset.ttype]=s.value;changed("Trailer set to "+s.value);return;}
+  if(s.dataset&&s.dataset.post){var q=s.dataset.post.split("|"),tk=tOf(q[0]),ks=(q[2]==="po"&&tk)?allOrigins(tk).map(function(o){return q[0]+"|"+o;}):[q[0]+"|"+q[1]];ks.forEach(function(key){S.post[key]=S.post[key]||{};var lg=legs(tk).filter(function(g){return g.k===key;})[0],dv=lg?(q[2]==="memo"?lg.dmemo:q[2]==="ext"?lg.dext:""):"",v=s.value.trim();if(v&&v!==dv)S.post[key][q[2]]=v;else delete S.post[key][q[2]];});changed("Post updated");return;}
+  if(s.id==="trT"){S.inputs.transit=+s.value;changed("Transit set to "+s.value+" business days");return;}
+  if(s.id==="earl"){if(s.value){S.inputs.earliest=s.value;changed("Earliest pickup updated");}return;}
+  if(s.dataset&&s.dataset.day){place(s.dataset.day,s.value||null);}});
+document.getElementById("auto").addEventListener("click",function(){suggestAll();});
+document.getElementById("clear").addEventListener("click",function(){S.placed={};changed("All pickup days cleared");});
+document.getElementById("post").addEventListener("click",function(){S.approval={hash:planHash(),at:new Date().toISOString()};say("Approved");save();render();});
+document.getElementById("revoke").addEventListener("click",function(){S.approval=null;say("Approval revoked");save();render();});
+
+/* ---------- pointer drag (trucks by chip or grip, lines onto a truck card) ---------- */
+var DR=null,justDragged=false,raf=0;
+function clearHot(){Array.prototype.forEach.call(document.querySelectorAll(".cell.hot,.cell.good,.cell.late,.tc.hot,.bay.hot"),function(x){x.classList.remove("hot","good","late");});}
+function target(x,y){var el=document.elementFromPoint(x,y);return el?el.closest("[data-day],[data-card],[data-tray]"):null;}
+function hover(){if(!DR||!DR.on)return;clearHot();var c=target(DR.lx,DR.ly);if(!c)return;var p=DR.p;
+  if(p.k==="tk"){var o=tOf(p.id);if(o&&c.dataset.day&&laneOk(o,c.dataset.lane)){c.classList.add(addBD(c.dataset.day,inp("transit"))>inp("ssla")?"late":"good");}else if(c.dataset.tray!==undefined)c.classList.add("hot");}
+  else{var l=LINES.filter(function(x){return x.id===p.v;})[0],b=c.dataset.card&&tOf(c.dataset.card);if(l&&b&&b.id!==S.assign[l.id]&&!(l.temp==="reefer"&&tt(b)==="dry"))c.classList.add("hot");}}
+function loop(){if(!DR||!DR.on){raf=0;return;}var vy=DR.ly,H=window.innerHeight;
+  if(vy<80)window.scrollBy(0,-16);else if(vy>H-20&&DR.p.k==="ln")window.scrollBy(0,16);
+  var sc=document.querySelector(".scroll");if(sc){var r=sc.getBoundingClientRect();if(vy>=r.top&&vy<=r.bottom){if(DR.lx<r.left+70)sc.scrollLeft-=18;else if(DR.lx>r.right-70)sc.scrollLeft+=18;}}
+  hover();raf=requestAnimationFrame(loop);}
+function endDrag(){if(DR&&DR.g&&DR.g.parentNode)DR.g.parentNode.removeChild(DR.g);document.body.classList.remove("dragging");clearHot();DR=null;}
+document.addEventListener("pointerdown",function(e){if(e.button>0)return;var src=e.target.closest("[data-tk],[data-grip],[data-ln]");if(!src)return;if(e.target.closest("select,input,button,a"))return;var p;
+  if(src.dataset.tk)p={k:"tk",id:src.dataset.tk};else if(src.dataset.grip)p={k:"tk",id:src.dataset.grip};else p={k:"ln",v:src.dataset.ln};
+  DR={p:p,x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,on:false,g:null};});
+document.addEventListener("pointermove",function(e){if(!DR)return;DR.lx=e.clientX;DR.ly=e.clientY;
+  if(!DR.on){if(Math.abs(e.clientX-DR.x)+Math.abs(e.clientY-DR.y)<8)return;DR.on=true;var g=document.createElement("div");
+    if(DR.p.k==="tk"){var t=tOf(DR.p.id);g.className="tk r1 dragghost";g.innerHTML="<span>"+t.id+"</span><span>"+metrics(t).pal+"p</span>";}
+    else{g.className="tk r1 dragghost";g.innerHTML="<span>"+esc(DR.p.v)+"</span><span>line</span>";}
+    document.body.appendChild(g);DR.g=g;document.body.classList.add("dragging");if(!raf)raf=requestAnimationFrame(loop);}
+  DR.g.style.left=e.clientX+"px";DR.g.style.top=e.clientY+"px";e.preventDefault();hover();});
+document.addEventListener("pointerup",function(e){if(!DR)return;if(!DR.on){DR=null;return;}
+  var p=DR.p,c=target(e.clientX,e.clientY);justDragged=true;setTimeout(function(){justDragged=false;},0);endDrag();
+  if(c){if(p.k==="tk"){var o=tOf(p.id);if(c.dataset.day&&o&&laneOk(o,c.dataset.lane))place(p.id,c.dataset.day);else if(c.dataset.tray!==undefined)place(p.id,null);}
+    else if(c.dataset.card){var l=LINES.filter(function(x){return x.id===p.v;})[0];if(l){if(SEL[p.v])moveLines(selList().map(function(x){return x.id;}),c.dataset.card);else if(S.assign[l.id]!==c.dataset.card)moveLines([l.id],c.dataset.card);}}}
+  render();});
+document.addEventListener("pointercancel",endDrag);
+
+/* ---------- boot ---------- */
+window.__board={OWNERS:OWNERS,S:S,render:render,place:place,planHash:planHash,checks:checks,trucks:trucks,metrics:metrics,moveLines:moveLines,suggestAll:suggestAll,fixOverflow:fixOverflow,LINES:LINES,RL:RL,answered:answered,DAYS:DAYS,inp:inp,deliv:deliv,tstate:tstate};
+render();initDb();
+})();
+</script>

@@ -1,0 +1,8 @@
+# LT5135 / LT5179 plan update (coverage plan 2026.11.23 v1), applied in NetSuite 11/24
+
+Supersedes the 11/18 plan quantities in LT5135_LT5179_run_state.md. TO5158-TO5167 lines were replaced in place (ns_updateRecord with params {"replace":"item"} works on Pending Fulfillment TOs: no duplicate lines, status unchanged). One new TO posted: TO5183 (internal id 605641, TL-LT-5179-UNIS-11, 12/1, employee 54996 Samantha White, LT5179, 6 lines, 8,844 lb, 9 pallets, light tail truck).
+Plan totals now: LT5135 118,185 lb on TO5158-5160 (all 11/25), LT5179 UNIS 320,956 lb on TO5160 (shared), TO5161-5167, TO5183. Midnight Chunks 125,100 lb = Barchemy TO3408-3410 (gap closed). EPG-S 84,000 lb = 42 totes = 2 loads (Murphy/Epogee TO, not ours; only 1 load requested so far). PK0328 trays 31,200 ea PO LT5293 due 12/7 (monitor).
+Removed: Sodium Caseinate from LT5135 (TO5159), Natural Flavor Mouthfeel (FC2053), Sucralose LT5179 250 to 150. Added: Ace K FC2078 110.24 lb LT5135 (VIA 2113, packs/pallet 36 from plan), Genu-In Life PT5435 9,821.79 lb LT5179 on TO5165 (active VIA 1020; the PT5435 VIA with externalid is inactive).
+Truck design: net 43.3k lb and 30 pallets cap per truck; LT5135 material only on the three 11/25 trucks; LT5179 material may ride anywhere.
+New cases per DN (cases = packs): TO5158 1,286; TO5159 815; TO5160 649; TO5161 1,312; TO5162 1,309; TO5163 919; TO5164 787; TO5165 1,037; TO5166 996; TO5167 178; TO5183 84 (new DN needed).
+Pending: WISE DNs need the same edits; dashboard EXT/plan totals, Assemblers notice and Excel still on the old plan; Barchemy TO3409 pickup to 12/9 (not changed in NetSuite yet).

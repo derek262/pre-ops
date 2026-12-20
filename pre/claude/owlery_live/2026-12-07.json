@@ -1,0 +1,1537 @@
+{
+ "asof": "2026-12-07T13:30:00-06:00",
+ "source": "Owlery API /api/v0/load-table + /api/v1/loads/table (Chrome, read-only GET); run 2 of 12/7 (scheduled 1:30pm CT)",
+ "loads": [
+  {
+   "order": "TO5165",
+   "type": "TO",
+   "refs": "TO5165; TL-LT-5179-UNIS-08",
+   "carrier": "Arrive Logistics",
+   "load": "AL94BP0TPT",
+   "status": "Invoiced",
+   "pickup_loc": "UNIS - Chicago",
+   "sched_pu": "2026-12-01 09:00",
+   "act_pu": "2026-12-01 12:00",
+   "delivery_loc": "Assemblers",
+   "sched_del": "2026-12-01 13:00",
+   "act_del": "2026-12-02 12:00"
+  },
+  {
+   "order": "TO5158",
+   "type": "TO",
+   "refs": "TO5158; TL-LT-5135-UNIS-01",
+   "carrier": "Arrive Logistics",
+   "load": "ALT3H7E6FZ",
+   "status": "Invoiced",
+   "pickup_loc": "UNIS - Chicago",
+   "sched_pu": "2026-11-30 09:00",
+   "act_pu": "2026-11-30 09:29",
+   "delivery_loc": "Assemblers",
+   "sched_del": "2026-11-30 13:00",
+   "act_del": "2026-11-30 10:18"
+  },
+  {
+   "order": "TO5164",
+   "type": "TO",
+   "refs": "TO5164; TL-LT-5179-UNIS-07",
+   "carrier": "Arrive Logistics",
+   "load": "ALJ6J20ZYN",
+   "status": "Delivered",
+   "pickup_loc": "UNIS - Chicago",
+   "sched_pu": "2026-11-30 13:00",
+   "act_pu": "2026-11-30 14:52",
+   "delivery_loc": "Assemblers",
+   "sched_del": "2026-11-30 16:00",
+   "act_del": "2026-11-30 16:55"
+  },
+  {
+   "order": "TO5167",
+   "type": "TO",
+   "refs": "TO5167; TL-LT-5179-UNIS-09",
+   "carrier": "Arrive Logistics",
+   "load": "AL890SKHC6",
+   "status": "Invoiced",
+   "pickup_loc": "UNIS - Chicago",
+   "sched_pu": "2026-12-01 08:00",
+   "act_pu": "2026-12-01 09:18",
+   "delivery_loc": "Assemblers",
+   "sched_del": "2026-12-01 12:00",
+   "act_del": "2026-12-01 14:12"
+  },
+  {
+   "order": "TO5159",
+   "type": "TO",
+   "refs": "TO5159; TL-LT-5135-UNIS-02",
+   "carrier": "Arrive Logistics",
+   "load": "AL4CGP56VU",
+   "status": "Delivered",
+   "pickup_loc": "UNIS - Chicago",
+   "sched_pu": "2026-11-30 08:00",
+   "act_pu": "2026-11-30 10:00",
+   "delivery_loc": "Assemblers",
+   "sched_del": "2026-11-30 12:00",
+   "act_del": "2026-12-02 08:00"
+  },
+  {
+   "order": "TO5160",
+   "type": "TO",
+   "refs": "TO5160; TL-LT-5135-UNIS-03",
+   "carrier": "Arrive Logistics",
+   "load": "ALU2F006DP",
+   "status": "Delivered",
+   "pickup_loc": "UNIS - Chicago",
+   "sched_pu": "2026-12-01 10:00",
+   "act_pu": "2026-12-01 13:29",
+   "delivery_loc": "Assemblers",
+   "sched_del": "2026-12-01 11:00",
+   "act_del": "2026-12-01 15:30"
+  },
+  {
+   "order": "TO5161",
+   "type": "TO",
+   "refs": "TO5161; TL-LT-5179-UNIS-04",
+   "carrier": "Arrive Logistics",
+   "load": "ALHADRLM26",
+   "status": "Invoiced",
+   "pickup_loc": "UNIS - Chicago",
+   "sched_pu": "2026-12-01 10:00",
+   "act_pu": "2026-12-01 11:47",
+   "delivery_loc": "Assemblers",
+   "sched_del": "2026-12-01 14:30",
+   "act_del": "2026-12-01 15:02"
+  },
+  {
+   "order": "TO5163",
+   "type": "TO",
+   "refs": "TO5163; TL-LT-5179-UNIS-06",
+   "carrier": "Arrive Logistics",
+   "load": "ALWFNERG04",
+   "status": "Invoiced",
+   "pickup_loc": "UNIS - Chicago",
+   "sched_pu": "2026-11-30 07:00",
+   "act_pu": "2026-11-30 08:04",
+   "delivery_loc": "Assemblers",
+   "sched_del": "2026-11-30 12:30",
+   "act_del": "2026-11-30 10:30"
+  },
+  {
+   "order": "TO5256",
+   "type": "TO",
+   "refs": "TO5256; TL-IDM-1214-UNIS-01",
+   "carrier": "Arrive Logistics",
+   "load": "AL7XUYXUA4",
+   "status": "InProgress",
+   "pickup_loc": "UNIS - Chicago",
+   "sched_pu": "2026-12-04 14:00",
+   "act_pu": "2026-12-04 15:17",
+   "delivery_loc": "Idaho Milk Products",
+   "sched_del": "2026-12-08 14:00",
+   "act_del": ""
+  },
+  {
+   "order": "TO5258",
+   "type": "TO",
+   "refs": "TO5258; TL-IDM-1214-UNIS-02-SUMMIT; TO5257; TL-IDM-1214-UNIS-02-UNIS",
+   "carrier": "Arrive Logistics",
+   "load": "ALJMXDKX1H",
+   "status": "InProgress",
+   "pickup_loc": "Summit Cold Storage",
+   "sched_pu": "2026-12-04 10:00",
+   "act_pu": "2026-12-04 11:23",
+   "delivery_loc": "Idaho Milk Products",
+   "sched_del": "2026-12-08 12:00",
+   "act_del": ""
+  },
+  {
+   "order": "TO5257",
+   "type": "TO",
+   "refs": "TO5258; TL-IDM-1214-UNIS-02-SUMMIT; TO5257; TL-IDM-1214-UNIS-02-UNIS",
+   "carrier": "Arrive Logistics",
+   "load": "ALJMXDKX1H",
+   "status": "InProgress",
+   "pickup_loc": "Summit Cold Storage",
+   "sched_pu": "2026-12-04 10:00",
+   "act_pu": "2026-12-04 11:23",
+   "delivery_loc": "Idaho Milk Products",
+   "sched_del": "2026-12-08 12:00",
+   "act_del": ""
+  },
+  {
+   "order": "TH PO #483658",
+   "type": "PO",
+   "refs": "TH PO #483658-UNIS; TL-TH-483658-UNIS; TH PO #483658; TL-TH-483658-SUMMIT",
+   "carrier": "Arrive Logistics",
+   "load": "ALDUJEWHDL",
+   "status": "InProgress",
+   "pickup_loc": "UNIS - Chicago",
+   "sched_pu": "2026-12-04 10:00",
+   "act_pu": "2026-12-04 16:27",
+   "delivery_loc": "Turkey Hill (Arkansas)",
+   "sched_del": "2026-12-07 08:00",
+   "act_del": ""
+  },
+  {
+   "order": "TH PO #483658-UNIS",
+   "type": "PO",
+   "refs": "TH PO #483658-UNIS; TL-TH-483658-UNIS; TH PO #483658; TL-TH-483658-SUMMIT",
+   "carrier": "Arrive Logistics",
+   "load": "ALDUJEWHDL",
+   "status": "InProgress",
+   "pickup_loc": "UNIS - Chicago",
+   "sched_pu": "2026-12-04 10:00",
+   "act_pu": "2026-12-04 16:27",
+   "delivery_loc": "Turkey Hill (Arkansas)",
+   "sched_del": "2026-12-07 08:00",
+   "act_del": ""
+  },
+  {
+   "order": "TH PO #483659",
+   "type": "PO",
+   "refs": "TH PO #483659; TL-TH-483659",
+   "carrier": "Arrive Logistics",
+   "load": "ALCTF5E8J9",
+   "status": "Open",
+   "pickup_loc": "UNIS - Chicago",
+   "sched_pu": "2026-12-08 12:00",
+   "act_pu": "",
+   "delivery_loc": "Turkey Hill (Arkansas)",
+   "sched_del": "2026-12-09 08:00",
+   "act_del": ""
+  },
+  {
+   "order": "PO # 148473",
+   "type": "PO",
+   "refs": "PO # 148473; TL-HS-1207-UNIS-01; PO # 148474; TL-HS-1207-UNIS-01-SUMMIT",
+   "carrier": "Total Quality Logistics LLC",
+   "load": "EFYPXHS3K",
+   "status": "Open",
+   "pickup_loc": "UNIS - Chicago",
+   "sched_pu": "2026-12-08 13:00",
+   "act_pu": "",
+   "delivery_loc": "Hershey's Ice Cream",
+   "sched_del": "2026-12-09 08:00",
+   "act_del": ""
+  },
+  {
+   "order": "PO # 148474",
+   "type": "PO",
+   "refs": "PO # 148473; TL-HS-1207-UNIS-01; PO # 148474; TL-HS-1207-UNIS-01-SUMMIT",
+   "carrier": "Total Quality Logistics LLC",
+   "load": "EFYPXHS3K",
+   "status": "Open",
+   "pickup_loc": "UNIS - Chicago",
+   "sched_pu": "2026-12-08 13:00",
+   "act_pu": "",
+   "delivery_loc": "Hershey's Ice Cream",
+   "sched_del": "2026-12-09 08:00",
+   "act_del": ""
+  },
+  {
+   "order": "TO5301",
+   "type": "TO",
+   "refs": "TO5301; TL-LT-5180-UNIS-01",
+   "carrier": "Arrive Logistics",
+   "load": "ALCRN3AQYP",
+   "status": "InProgress",
+   "pickup_loc": "UNIS - Chicago",
+   "sched_pu": "2026-12-07 09:00",
+   "act_pu": "2026-12-07 11:32",
+   "delivery_loc": "Assemblers",
+   "sched_del": "2026-12-07 13:00",
+   "act_del": "2026-12-07 12:57"
+  },
+  {
+   "order": "TO5307",
+   "type": "TO",
+   "refs": "TO5307; TL-LT-5136-UNIS-06",
+   "carrier": "Arrive Logistics",
+   "load": "ALT9Q1N8RG",
+   "status": "Open",
+   "pickup_loc": "UNIS - Chicago",
+   "sched_pu": "2026-12-11",
+   "act_pu": "",
+   "delivery_loc": "Assemblers",
+   "sched_del": "2026-12-11 09:00",
+   "act_del": ""
+  },
+  {
+   "order": "TO5305",
+   "type": "TO",
+   "refs": "TO5305; TL-LT-5179-UNIS-12",
+   "carrier": "Arrive Logistics",
+   "load": "ALLUTP2BPC",
+   "status": "InProgress",
+   "pickup_loc": "UNIS - Chicago",
+   "sched_pu": "2026-12-07 10:00",
+   "act_pu": "2026-12-07 09:57",
+   "delivery_loc": "Assemblers",
+   "sched_del": "2026-12-07 14:00",
+   "act_del": ""
+  },
+  {
+   "order": "TO5306",
+   "type": "TO",
+   "refs": "TO5306; TL-LT-5136-UNIS-05",
+   "carrier": "Geneva Transport LLC",
+   "load": "GNVH-MBID-81",
+   "status": "Open",
+   "pickup_loc": "UNIS - Chicago",
+   "sched_pu": "2026-12-09",
+   "act_pu": "",
+   "delivery_loc": "Assemblers",
+   "sched_del": "2026-12-09",
+   "act_del": ""
+  },
+  {
+   "order": "TO5312",
+   "type": "TO",
+   "refs": "TO5312; TL-LT-5180-SUMMIT-01",
+   "carrier": "Geneva Transport LLC",
+   "load": "GNVH-MBID-83",
+   "status": "Open",
+   "pickup_loc": "Summit Cold Storage",
+   "sched_pu": "2026-12-07",
+   "act_pu": "",
+   "delivery_loc": "Assemblers",
+   "sched_del": "2026-12-07",
+   "act_del": ""
+  },
+  {
+   "order": "TO5313",
+   "type": "TO",
+   "refs": "TO5313; TL-LT-5180-SUMMIT-02",
+   "carrier": "Geneva Transport LLC",
+   "load": "GNVH-MBID-82",
+   "status": "Open",
+   "pickup_loc": "Summit Cold Storage",
+   "sched_pu": "2026-12-07",
+   "act_pu": "",
+   "delivery_loc": "Assemblers",
+   "sched_del": "2026-12-07",
+   "act_del": ""
+  },
+  {
+   "order": "TO3408",
+   "type": "TO",
+   "refs": "TO3408",
+   "carrier": "Total Quality Logistics LLC",
+   "load": "ENWWPW7W3",
+   "status": "InProgress",
+   "pickup_loc": "Barchemy",
+   "sched_pu": "2026-12-07 11:00",
+   "act_pu": "2026-12-07 11:00",
+   "delivery_loc": "Assemblers",
+   "sched_del": "2026-12-08 08:30",
+   "act_del": ""
+  },
+  {
+   "order": "TO3409",
+   "type": "TO",
+   "refs": "TO3409",
+   "carrier": "Total Quality Logistics LLC",
+   "load": "EE3JU55R3",
+   "status": "Open",
+   "pickup_loc": "Barchemy",
+   "sched_pu": "2026-12-09 12:00",
+   "act_pu": "",
+   "delivery_loc": "Assemblers",
+   "sched_del": "2026-12-10 08:00",
+   "act_del": ""
+  },
+  {
+   "order": "TO3410",
+   "type": "TO",
+   "refs": "TO3410",
+   "carrier": "Arrive Logistics",
+   "load": "AL2EEYUES5",
+   "status": "Open",
+   "pickup_loc": "Barchemy",
+   "sched_pu": "2026-12-14 12:00",
+   "act_pu": "",
+   "delivery_loc": "Assemblers",
+   "sched_del": "2026-12-15 09:30",
+   "act_del": ""
+  }
+ ],
+ "csv_gaps": [
+  {
+   "order": "TO5165",
+   "issue": "missing from 6am CSV"
+  },
+  {
+   "order": "TO5159",
+   "issue": "missing from 6am CSV"
+  },
+  {
+   "order": "TO5256",
+   "issue": "missing from 6am CSV"
+  },
+  {
+   "order": "TO5258",
+   "issue": "missing from 6am CSV"
+  },
+  {
+   "order": "TO5257",
+   "issue": "missing from 6am CSV"
+  },
+  {
+   "order": "TH PO #483658",
+   "issue": "missing from 6am CSV"
+  },
+  {
+   "order": "TH PO #483658-UNIS",
+   "issue": "missing from 6am CSV"
+  },
+  {
+   "order": "TH PO #483659",
+   "issue": "missing from 6am CSV"
+  },
+  {
+   "order": "PO # 148473",
+   "issue": "missing from 6am CSV"
+  },
+  {
+   "order": "PO # 148474",
+   "issue": "missing from 6am CSV"
+  },
+  {
+   "order": "TO5301",
+   "issue": "missing from 6am CSV"
+  },
+  {
+   "order": "TO5307",
+   "issue": "missing from 6am CSV"
+  },
+  {
+   "order": "TO5305",
+   "issue": "missing from 6am CSV"
+  },
+  {
+   "order": "TO5306",
+   "issue": "missing from 6am CSV"
+  },
+  {
+   "order": "TO5312",
+   "issue": "missing from 6am CSV"
+  },
+  {
+   "order": "TO5313",
+   "issue": "missing from 6am CSV"
+  },
+  {
+   "order": "TO3408",
+   "issue": "missing from 6am CSV"
+  },
+  {
+   "order": "TO3409",
+   "issue": "missing from 6am CSV"
+  },
+  {
+   "order": "TO3410",
+   "issue": "missing from 6am CSV"
+  }
+ ],
+ "today": [
+  {
+   "order": "LT4173",
+   "status": "Delivered",
+   "pickup_today": true,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": true
+  },
+  {
+   "order": "LT4036",
+   "status": "InProgress",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": false,
+   "delivered": false
+  },
+  {
+   "order": "LT4510-3",
+   "status": "InProgress",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "LT4512-1",
+   "status": "Open",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": false,
+   "delivered": false
+  },
+  {
+   "order": "LT4512-2",
+   "status": "Open",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": false,
+   "delivered": false
+  },
+  {
+   "order": "LT4512-3",
+   "status": "Open",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": false,
+   "delivered": false
+  },
+  {
+   "order": "SO4026",
+   "status": "InProgress",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "SO4035",
+   "status": "InProgress",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "SO4009",
+   "status": "InProgress",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "SO4038",
+   "status": "InProgress",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "SO4032",
+   "status": "InProgress",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "SO4037",
+   "status": "InProgress",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "SO4109",
+   "status": "Ordered",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": false,
+   "delivered": false
+  },
+  {
+   "order": "SO4117",
+   "status": "Ordered",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": false,
+   "delivered": false
+  },
+  {
+   "order": "SO4113",
+   "status": "Ordered",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": false,
+   "delivered": false
+  },
+  {
+   "order": "SO4120",
+   "status": "Ordered",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": false,
+   "delivered": false
+  },
+  {
+   "order": "SO4133",
+   "status": "Ordered",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": false,
+   "delivered": false
+  },
+  {
+   "order": "SO4151",
+   "status": "Ordered",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": false,
+   "delivered": false
+  },
+  {
+   "order": "TO8219",
+   "status": "InProgress",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "SO4144",
+   "status": "InProgress",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "SO4012",
+   "status": "Delivered",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": true
+  },
+  {
+   "order": "SO4162",
+   "status": "Ordered",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": false,
+   "delivered": false
+  },
+  {
+   "order": "SO4178",
+   "status": "InProgress",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "SO4179",
+   "status": "Ordered",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": false,
+   "delivered": false
+  },
+  {
+   "order": "SO4185",
+   "status": "Ordered",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": false,
+   "delivered": false
+  },
+  {
+   "order": "SO4186",
+   "status": "Ordered",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": false,
+   "delivered": false
+  },
+  {
+   "order": "SO4191",
+   "status": "InProgress",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "SO4154",
+   "status": "InProgress",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "SO4183",
+   "status": "Delivered",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": true
+  },
+  {
+   "order": "SO4188",
+   "status": "InProgress",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "SO4284",
+   "status": "InProgress",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": true
+  },
+  {
+   "order": "SO4281",
+   "status": "Ordered",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": false,
+   "delivered": false
+  },
+  {
+   "order": "SO4273",
+   "status": "InProgress",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "SO4285",
+   "status": "Delivered",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": true
+  },
+  {
+   "order": "TO3408",
+   "status": "InProgress",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "TO3389",
+   "status": "InProgress",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "SO4289",
+   "status": "Delivered",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": true
+  },
+  {
+   "order": "SO4291",
+   "status": "Delivered",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": true
+  },
+  {
+   "order": "SO4308",
+   "status": "Ordered",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": false,
+   "delivered": false
+  },
+  {
+   "order": "SO4312",
+   "status": "Ordered",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": false,
+   "delivered": false
+  },
+  {
+   "order": "SO4315",
+   "status": "Delivered",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": true
+  },
+  {
+   "order": "SO4318",
+   "status": "Ordered",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": false,
+   "delivered": false
+  },
+  {
+   "order": "SO4316",
+   "status": "Delivered",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": true
+  },
+  {
+   "order": "SO4322",
+   "status": "InProgress",
+   "pickup_today": true,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "SO4311",
+   "status": "InProgress",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "SO4313",
+   "status": "InProgress",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "SO4320",
+   "status": "Delivered",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": true
+  },
+  {
+   "order": "SO4300",
+   "status": "InProgress",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "SO4334",
+   "status": "InProgress",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "SO4293",
+   "status": "InProgress",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "SO4333",
+   "status": "Delivered",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": true
+  },
+  {
+   "order": "SO4346",
+   "status": "InProgress",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "TO-LT5145",
+   "status": "Delivered",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": true
+  },
+  {
+   "order": "SO2964-RETURN",
+   "status": "Delivered",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": true
+  },
+  {
+   "order": "SO4391",
+   "status": "Delivered",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": true
+  },
+  {
+   "order": "SO4347",
+   "status": "Ordered",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": false,
+   "delivered": false
+  },
+  {
+   "order": "SO4382",
+   "status": "Delivered",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": true
+  },
+  {
+   "order": "SO4335",
+   "status": "Delivered",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": true
+  },
+  {
+   "order": "SO4407",
+   "status": "InProgress",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "SO4406",
+   "status": "InProgress",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "SO4350",
+   "status": "InProgress",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "SO4386",
+   "status": "InProgress",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "SO4390",
+   "status": "InProgress",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "TO5175",
+   "status": "InProgress",
+   "pickup_today": true,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": true
+  },
+  {
+   "order": "SO4430",
+   "status": "InProgress",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "SO4414",
+   "status": "Delivered",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": true
+  },
+  {
+   "order": "SO4392",
+   "status": "Ordered",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": false,
+   "delivered": false
+  },
+  {
+   "order": "SO4418",
+   "status": "InProgress",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "SO4342",
+   "status": "Open",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": false,
+   "delivered": false
+  },
+  {
+   "order": "LT4665",
+   "status": "Open",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": false,
+   "delivered": false
+  },
+  {
+   "order": "SO3886-RETURN",
+   "status": "InProgress",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "LT5110-1",
+   "status": "Delivered",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": true
+  },
+  {
+   "order": "LT5110-2",
+   "status": "Delivered",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": true
+  },
+  {
+   "order": "LT5110-4",
+   "status": "InProgress",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "LT5110-3",
+   "status": "Delivered",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": true
+  },
+  {
+   "order": "TO5190",
+   "status": "Open",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": false,
+   "delivered": false
+  },
+  {
+   "order": "TO5189",
+   "status": "Open",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": false,
+   "delivered": false
+  },
+  {
+   "order": "SO4349",
+   "status": "Ordered",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": false,
+   "delivered": false
+  },
+  {
+   "order": "LT4721",
+   "status": "Delivered",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": true
+  },
+  {
+   "order": "TO5239",
+   "status": "Delivered",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": true
+  },
+  {
+   "order": "SO4385",
+   "status": "InProgress",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "TO5201",
+   "status": "InProgress",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "TO5218",
+   "status": "InProgress",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": true
+  },
+  {
+   "order": "TO5202",
+   "status": "InProgress",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "TO5210",
+   "status": "InProgress",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "TO5219",
+   "status": "InProgress",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": true
+  },
+  {
+   "order": "TO5217",
+   "status": "Delivered",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": true
+  },
+  {
+   "order": "TO5205",
+   "status": "InProgress",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": false,
+   "delivered": false
+  },
+  {
+   "order": "TO5211",
+   "status": "InProgress",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "TO5215",
+   "status": "InProgress",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": true
+  },
+  {
+   "order": "TO5204",
+   "status": "InProgress",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "TO5212",
+   "status": "InProgress",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": true
+  },
+  {
+   "order": "TO5214",
+   "status": "InProgress",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": true
+  },
+  {
+   "order": "TO5208",
+   "status": "InProgress",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "TO5209",
+   "status": "InProgress",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "TO5213",
+   "status": "Delivered",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": true
+  },
+  {
+   "order": "TO5216",
+   "status": "Delivered",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": true
+  },
+  {
+   "order": "TO5207",
+   "status": "InProgress",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": false,
+   "delivered": false
+  },
+  {
+   "order": "TO5206",
+   "status": "InProgress",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "TO5203",
+   "status": "InProgress",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "SO4445",
+   "status": "Ordered",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": false,
+   "delivered": false
+  },
+  {
+   "order": "SO4451",
+   "status": "Ordered",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": false,
+   "delivered": false
+  },
+  {
+   "order": "SO4461",
+   "status": "Ordered",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": false,
+   "delivered": false
+  },
+  {
+   "order": "SO4504",
+   "status": "Ordered",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": false,
+   "delivered": false
+  },
+  {
+   "order": "SO4441",
+   "status": "Ordered",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": false,
+   "delivered": false
+  },
+  {
+   "order": "SO4438",
+   "status": "Ordered",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": false,
+   "delivered": false
+  },
+  {
+   "order": "SO4505",
+   "status": "Ordered",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": false,
+   "delivered": false
+  },
+  {
+   "order": "SO4502",
+   "status": "Ordered",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": false,
+   "delivered": false
+  },
+  {
+   "order": "TO5253",
+   "status": "Delivered",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": true
+  },
+  {
+   "order": "TO5251",
+   "status": "Delivered",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": true
+  },
+  {
+   "order": "TO5252",
+   "status": "InProgress",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "TO5255",
+   "status": "Delivered",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": true
+  },
+  {
+   "order": "TO5254",
+   "status": "Delivered",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": true
+  },
+  {
+   "order": "TO5267",
+   "status": "Delivered",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": true
+  },
+  {
+   "order": "TO5259",
+   "status": "Delivered",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": true
+  },
+  {
+   "order": "TO5264",
+   "status": "InProgress",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "SO4512",
+   "status": "Ordered",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": false,
+   "delivered": false
+  },
+  {
+   "order": "SO4513",
+   "status": "Ordered",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": false,
+   "delivered": false
+  },
+  {
+   "order": "SO4352",
+   "status": "InProgress",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "LT4723",
+   "status": "InProgress",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "TO-LT4778",
+   "status": "InProgress",
+   "pickup_today": true,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "LT4906",
+   "status": "Dispatched",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": false,
+   "delivered": false
+  },
+  {
+   "order": "THPO#483658-UNIS",
+   "status": "InProgress",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "TO5279",
+   "status": "InProgress",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "TO5236",
+   "status": "InProgress",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "TO3488",
+   "status": "Delivered",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": true
+  },
+  {
+   "order": "TO3490",
+   "status": "InProgress",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "TO3489",
+   "status": "InProgress",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "TO5305",
+   "status": "InProgress",
+   "pickup_today": true,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": false
+  },
+  {
+   "order": "TO5301",
+   "status": "InProgress",
+   "pickup_today": true,
+   "delivery_today": true,
+   "picked_up": true,
+   "delivered": true
+  },
+  {
+   "order": "TO3533",
+   "status": "Open",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": false,
+   "delivered": false
+  },
+  {
+   "order": "TO3534",
+   "status": "Open",
+   "pickup_today": true,
+   "delivery_today": false,
+   "picked_up": false,
+   "delivered": false
+  },
+  {
+   "order": "TO3525",
+   "status": "Open",
+   "pickup_today": false,
+   "delivery_today": true,
+   "picked_up": false,
+   "delivered": false
+  },
+  {
+   "order": "TO5312",
+   "status": "Open",
+   "pickup_today": true,
+   "delivery_today": true,
+   "picked_up": false,
+   "delivered": false
+  },
+  {
+   "order": "TO5313",
+   "status": "Open",
+   "pickup_today": true,
+   "delivery_today": true,
+   "picked_up": false,
+   "delivered": false
+  },
+  {
+   "order": "TO1207",
+   "status": "Open",
+   "pickup_today": true,
+   "delivery_today": true,
+   "picked_up": false,
+   "delivered": false
+  }
+ ],
+ "changes_since_prior_check": [
+  "TO5301 actual delivery 2026-12-07 12:57 at Assemblers (status still InProgress in Owlery)"
+ ],
+ "notes": [
+  "TO5162 and TO5166 Owlery loads Cancelled (moved by UNIS trucking)",
+  "TO5183, TO5184, TO5185, TO3487 not found in the David Protein account (Epogee or no load)",
+  "TO5302-5304 and TO5308-5311 have no Owlery load",
+  "TH PO #483659 has two open loads: Arrive ALCTF5E8J9 (used) and RXO 24886349 (possible double booking)",
+  "HS 12/7 truck (PO # 148473/148474) picks up 12/8 and delivers 12/9, after the 12/7 build",
+  "TH PO #483658 scheduled into Turkey Hill 12/7 08:00, no actual delivery in Owlery at 1:30pm",
+  "TO3409 delivers 12/10, after the LT5179 12/8 SLA",
+  "136 non-cancelled loads with a pickup or delivery today across the account: 64 InProgress, 31 Delivered, 27 Ordered, 13 Open, 1 Dispatched"
+ ]
+}

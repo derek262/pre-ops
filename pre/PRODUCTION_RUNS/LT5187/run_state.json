@@ -1,0 +1,86 @@
+{
+ "runs": [
+  "LT5187 W1",
+  "LT5187 W2"
+ ],
+ "co_man": "Tandem",
+ "dest_location_id": 57,
+ "production_dates": {
+  "LT5187": "2026-12-26 start"
+ },
+ "sla": {
+  "W1": "2026-12-23 ASSUMED",
+  "W2": "2026-12-30 ASSUMED"
+ },
+ "board_run_id": "lt5187",
+ "board_file": "x/08737529f945.json",
+ "placements": {
+  "UNIS-06": "2026-12-18",
+  "UNIS-05": "2026-12-18",
+  "UNIS-02": "2026-12-18",
+  "UNIS-04": "2026-12-18",
+  "ASMB-01": "2026-12-21",
+  "MURPHY-01": "2026-12-21",
+  "UNIS-03": "2026-12-21",
+  "SUMMIT-01": "2026-12-21",
+  "UNIS-01": "2026-12-23",
+  "UNIS-11": "2026-12-23",
+  "UNIS-12": "2026-12-28",
+  "UNIS-10": "2026-12-23",
+  "UNIS-08": "2026-12-23",
+  "SUMMIT-02": "2026-12-28",
+  "UNIS-09": "2026-12-28",
+  "ASMB-02": "2026-12-22",
+  "UNIS-07": "2026-12-28"
+ },
+ "rulings": [
+  {
+   "id": "sla",
+   "status": "open"
+  },
+  {
+   "id": "tr",
+   "status": "open"
+  },
+  {
+   "id": "po",
+   "text": "PT5480 LT5207 NetSuite ETA 12/28 vs Paul >=12/20",
+   "status": "open"
+  },
+  {
+   "id": "dock",
+   "status": "open"
+  },
+  {
+   "id": "tomode",
+   "status": "open"
+  },
+  {
+   "id": "r5",
+   "status": "open"
+  },
+  {
+   "id": "tandem_1217",
+   "text": "Evan 12/16: max 2 trucks deliver 12/23 (EPG + ASMB-02 crisp), rest 12/28-12/29; 12/21-12/22 kept (pending Evan confirm). Specs unchanged per Paul 12/16 (no Genu-In-only / CC90-only). v2 truck list drafted 12/17.",
+   "status": "decided"
+  },
+  {
+   "id": "start",
+   "text": "Derek 12/16 00:33: first pickup Fri 12/18; nearest production run first, and within a run the trucks that complete a full set of materials go first; SLA misses are exceptions (plans received close to production)",
+   "status": "decided"
+  }
+ ],
+ "preflight": "17 trucks: 12 UNIS (UNIS-06 multi-stop UNIS+Summit reefer), 2 ASMB crisp, 2 Summit NC1671, 1 Murphy EPG-S (Epogee). Tandem PO per ingredient per truck pending from Evan.",
+ "open_items": [
+  "Gmail draft to Evan/Robert with Truck List (not sent)",
+  "Tandem POs",
+  "12/22 has 4 Tandem arrivals incl. LT5392 mastercases",
+  "EPG-S 1 load (21 totes) Murphy to Tandem: Epogee ITO, Derek creates (pickup Thu 12/17, delivery Mon 12/21)"
+ ],
+ "phase": "2 done, G1 pending (board published 12/16 ~00:10 ET; nothing posted)",
+ "board_url": "https://claude.ai/artifact/BTHXaTha2T4wqWrq4ZaaLB#logistics",
+ "dashboard_runmap_added": false,
+ "last_daily_refresh": null,
+ "DNs_RNs": [],
+ "TOs": []
+}

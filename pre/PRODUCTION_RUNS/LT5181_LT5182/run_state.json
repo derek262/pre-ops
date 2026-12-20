@@ -1,0 +1,114 @@
+{
+ "runs": [
+  "LT5181",
+  "LT5182"
+ ],
+ "co_man": "Assemblers",
+ "dest_location_id": 1,
+ "production_dates": {
+  "LT5181": "2027-01-04",
+  "LT5182": "2027-01-11"
+ },
+ "sla": {
+  "LT5181": "2026-12-21 (Derek)",
+  "LT5182": "2026-12-28 (Derek)"
+ },
+ "board_run_id": "lt5181-82",
+ "board_file": "x/50df1751e1fa.json",
+ "placements": {
+  "UNIS-04": "2026-12-21",
+  "UNIS-05": "2026-12-21",
+  "UNIS-02": "2026-12-21",
+  "UNIS-03": "2026-12-22",
+  "UNIS-01": "2026-12-23",
+  "UNIS-12": "2026-12-23",
+  "UNIS-11": "2026-12-28",
+  "UNIS-07": "2026-12-28",
+  "SUMMIT-02": "2026-12-18",
+  "UNIS-09": "2026-12-28",
+  "MURPHY-01": "2026-12-18",
+  "UNIS-10": "2026-12-29",
+  "MURPHY-02": "2026-12-18",
+  "SUMMIT-01": "2026-12-18",
+  "UNIS-06": "2026-12-29",
+  "UNIS-08": "2026-12-29"
+ },
+ "rulings": [
+  {
+   "id": "sla",
+   "text": "Accepted on board 12/16: UNIS-01, UNIS-03, UNIS-06, UNIS-08, UNIS-10 land after SLA (exceptions)",
+   "status": "decided"
+  },
+  {
+   "id": "tr",
+   "status": "decided"
+  },
+  {
+   "id": "dock",
+   "text": "UNIS needs up to 5 pickups/day across 4 boards",
+   "status": "decided"
+  },
+  {
+   "id": "tomode",
+   "text": "One TO per run per truck",
+   "status": "decided"
+  },
+  {
+   "id": "r5",
+   "text": "TO employee Derek (971)",
+   "status": "decided"
+  },
+  {
+   "id": "hold-UNIS-12",
+   "text": "Derek held UNIS-12 (LT5182, 12 lines incl. FC2051 150 lb on LT4988 not received): no TO posted",
+   "status": "decided"
+  },
+  {
+   "id": "start",
+   "text": "Derek 12/16 00:33: first pickup Fri 12/18; nearest production run first, and within a run the trucks that complete a full set of materials go first; SLA misses are exceptions (plans received close to production)",
+   "status": "decided"
+  }
+ ],
+ "preflight": "16 trucks: 12 UNIS dry, 2 Summit reefer (NC1671 73,450 lb + FS2036 1,200 lb), 2 Murphy EPG-S (Epogee ITO, Derek). 15 TO payloads built (one per run per truck); employee pending ruling r5. PT5474 posts on VIA parent PM5301 (plan says PM4138). PK0448 on hand at UNIS 12/15 (403 cs) though plan said LT5172 not received.",
+ "open_items": [
+  "UNIS integration: Derek said yes 12/16 12:21; Release to UNIS checked on TO3716-TO3728 (~12:25 ET). Integration creates the DNs; do NOT create DNs manually in WISE. Sync status pending at 12:24. Summit TOs TO3714/TO3715 are not UNIS",
+  "UNIS-12 posted anyway on Derek's 12:21 go: TO3728 (id 688562), 11 lines, FC2051 merged to 250 lb (150 lb rides LT4988, not received; UNIS 12/15 Available 10 cs vs 13 cs planned across boards). Board still shows the hold (not edited, to keep the approval hash)",
+  "DONE 12/16 13:05: Epogee ITOs created in the NetSuite UI (built-in browser, Derek's go) by Make Copy of TO3487: TO3730 (id 688761, TL-LT-5182-MURPHY-01) and TO3731 (id 688762, TL-LT-5182-MURPHY-02), 21 totes EPG-S each, Murphy to ASMB, ship 12/18, drop 12/21, Pending Fulfillment; copied Owlery load ID and delivered date cleared. History: Epogee ITOs (Murphy to ASMB, 2 x 21 totes EPG-S, pickup 12/18, delivery 12/21): first attempt NOT created. Intercompany TO (subsidiary 7 Epogee to 4) refused by the REST connector: 'Invalid Field Value 1 for transferlocation' with toSubsidiary 4 set; pattern copied from TO3487. Needs UI creation or role access. 12/16 12:35: confirmed REST ignores toSubsidiary entirely (create and update); test TO3729 (placeholder To Location SpaceKraft) created and then closed/VOID. Path: NetSuite UI Make Copy of TO3487, then Claude patches externalId and reads back (skill epogee-ito proposed)",
+  "FC2051 150 lb on UNIS-12 rides LT4988 (Firmenich, NetSuite ETA 12/1, not received): DN line blocked until UNIS receives",
+  "EPG-S 2 loads (42 totes) Murphy to ASMB: Epogee ITO, Derek creates (pickup Mon 12/21 and Tue 12/22, delivery 12/22 and 12/23)",
+  "ASMB inbound notice after TOs post: call out PBCC 1/11 runs all Omya PT5439 100,834 lb; CB-C12 7,200 repack cartons on 1/4",
+  "Monitor: trays LT5318 (late, due 12/11), LT5371 12/18, LT5394-1 1/4, LT5394-2 1/7; LT5174/LT5175-1 NetSuite ETA 12/11 past; TO3592/TO3593 Nellson ONT missed 12/10 pickup"
+ ],
+ "phase": "3 done: G1 approved 12/16 16:47 UTC (plan fec2a628); 14 TOs posted 12/16 (TO3714-TO3727), UNIS-12 held. Next: G2 WISE DN summary for 12 UNIS TOs",
+ "approval": {"hash": "fec2a628", "at": "2026-12-16T16:47:44Z", "by": "Derek (board)"},
+ "board_url": "https://claude.ai/artifact/BTHXaTha2T4wqWrq4ZaaLB#logistics",
+ "dashboard_runmap_added": true,
+ "dashboard_live": "12/16 13:09 ET: dashboard v1797444571-c1b2 carries NS/NSD for TO3714-TO3728, TO3730, TO3731, BASE.req for both runs (plan = posted, no gaps), RULES.runs entries; runmap.json has 'LT5181 · 1/4' (^LT5181) and 'LT5182 · 1/11' (^LT5182)",
+ "emails": "ASMB inbound notice Gmail draft r-7298796139004269546 (not sent) with Truck List workbook Assemblers_Truck_List_LT5181_LT5182_2026-12-16.xlsx",
+ "dashboard_base_to": "BASE.to + meta.plans written 12/16 (dashboard v1797440421-e1d7, keys 'LT5181 · 1/4', 'LT5182 · 1/11')",
+ "last_daily_refresh": null,
+ "DNs_RNs": [
+  {"to": "TO3717", "dn": "DN-7073598"}, {"to": "TO3718", "dn": "DN-7073608"}, {"to": "TO3719", "dn": "DN-7073605"},
+  {"to": "TO3721", "dn": "DN-7073599"}, {"to": "TO3722", "dn": "DN-7073607"}, {"to": "TO3723", "dn": "DN-7073602"},
+  {"to": "TO3725", "dn": "DN-7073603"}, {"to": "TO3726", "dn": "DN-7073604"}, {"to": "TO3728", "dn": "DN-7073609"},
+  {"to": "TO3716", "dn": null, "sync": "Error"}, {"to": "TO3720", "dn": null, "sync": "Error"}, {"to": "TO3724", "dn": null, "sync": "Error"}, {"to": "TO3727", "dn": null, "sync": "Error"}
+ ],
+ "sync_check_2026-12-16_12:45": "9 Synced (UNIS commitment IMPORTED), 4 Error. Every Error TO carries BS1007 Glycerin (tote, UNIS ID '406 / 365269ESR'); no Synced TO has it. Prior Error TO3624 was EPG-C (tote). Suspected tote item master mismatch [inferred]. Route: Jonathan/Samantha/Derek, then CCC hypercare thread; item data with Paul. Do NOT create manual DNs for these while Release to UNIS is checked (duplicate risk). Dashboard BASE.to TO3728 added (v1797443333-bc18)",
+ "TOs": [
+  {"tranid": "TO3714", "id": 688060, "ext": "TL-LT-5182-SUMMIT-01", "ship": "2026-12-18", "drop": "2026-12-18", "lines": 1, "pal": 20},
+  {"tranid": "TO3715", "id": 688259, "ext": "TL-LT-5182-SUMMIT-02", "ship": "2026-12-18", "drop": "2026-12-18", "lines": 2, "pal": 16},
+  {"tranid": "TO3716", "id": 688061, "ext": "TL-LT-5181-UNIS-02", "ship": "2026-12-21", "drop": "2026-12-21", "lines": 3, "pal": 20},
+  {"tranid": "TO3717", "id": 688062, "ext": "TL-LT-5181-UNIS-04", "ship": "2026-12-21", "drop": "2026-12-21", "lines": 13, "pal": 30},
+  {"tranid": "TO3718", "id": 688359, "ext": "TL-LT-5181-UNIS-05", "ship": "2026-12-21", "drop": "2026-12-21", "lines": 2, "pal": 2},
+  {"tranid": "TO3719", "id": 688261, "ext": "TL-LT-5182-UNIS-05", "ship": "2026-12-21", "drop": "2026-12-21", "lines": 2, "pal": 20},
+  {"tranid": "TO3720", "id": 688262, "ext": "TL-LT-5181-UNIS-03", "ship": "2026-12-22", "drop": "2026-12-22", "lines": 2, "pal": 14},
+  {"tranid": "TO3721", "id": 688063, "ext": "TL-LT-5181-UNIS-01", "ship": "2026-12-23", "drop": "2026-12-23", "lines": 1, "pal": 24},
+  {"tranid": "TO3722", "id": 688263, "ext": "TL-LT-5182-UNIS-07", "ship": "2026-12-28", "drop": "2026-12-28", "lines": 2, "pal": 19},
+  {"tranid": "TO3723", "id": 688064, "ext": "TL-LT-5182-UNIS-09", "ship": "2026-12-28", "drop": "2026-12-28", "lines": 2, "pal": 22},
+  {"tranid": "TO3724", "id": 688065, "ext": "TL-LT-5182-UNIS-11", "ship": "2026-12-28", "drop": "2026-12-28", "lines": 3, "pal": 16},
+  {"tranid": "TO3725", "id": 688066, "ext": "TL-LT-5182-UNIS-06", "ship": "2026-12-29", "drop": "2026-12-29", "lines": 1, "pal": 19},
+  {"tranid": "TO3726", "id": 688067, "ext": "TL-LT-5182-UNIS-08", "ship": "2026-12-29", "drop": "2026-12-29", "lines": 1, "pal": 19},
+  {"tranid": "TO3727", "id": 688264, "ext": "TL-LT-5182-UNIS-10", "ship": "2026-12-29", "drop": "2026-12-29", "lines": 2, "pal": 18},
+  {"tranid": "TO3728", "id": 688562, "ext": "TL-LT-5182-UNIS-12", "ship": "2026-12-23", "drop": "2026-12-23", "lines": 11, "pal": 26}
+ ]
+}

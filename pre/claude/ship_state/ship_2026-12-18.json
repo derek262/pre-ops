@@ -1,0 +1,1122 @@
+{
+ "TO3728": {
+  "unis": {
+   "dn": "DN-7073609",
+   "status": "PACKED",
+   "shipped": null,
+   "cs": 0.0
+  }
+ },
+ "TO3718": {
+  "unis": {
+   "dn": "DN-7073608",
+   "status": "PLANNED",
+   "shipped": null,
+   "cs": 0.0
+  }
+ },
+ "TO3727": {
+  "unis": {
+   "dn": "DN-7073628",
+   "status": "PLANNED",
+   "shipped": null,
+   "cs": 0.0
+  }
+ },
+ "TO3722": {
+  "unis": {
+   "dn": "DN-7073607",
+   "status": "PLANNED",
+   "shipped": null,
+   "cs": 0.0
+  }
+ },
+ "TO3720": {
+  "unis": {
+   "dn": "DN-7073627",
+   "status": "PLANNED",
+   "shipped": null,
+   "cs": 0.0
+  }
+ },
+ "TO3719": {
+  "unis": {
+   "dn": "DN-7073605",
+   "status": "PICKED",
+   "shipped": null,
+   "cs": 0.0
+  }
+ },
+ "TO3726": {
+  "unis": {
+   "dn": "DN-7073604",
+   "status": "PLANNED",
+   "shipped": null,
+   "cs": 0.0
+  }
+ },
+ "TO3725": {
+  "unis": {
+   "dn": "DN-7073603",
+   "status": "PLANNED",
+   "shipped": null,
+   "cs": 0.0
+  }
+ },
+ "TO3724": {
+  "unis": {
+   "dn": "DN-7073626",
+   "status": "PICKED",
+   "shipped": null,
+   "cs": 0.0
+  }
+ },
+ "TO3723": {
+  "unis": {
+   "dn": "DN-7073602",
+   "status": "PLANNED",
+   "shipped": null,
+   "cs": 0.0
+  }
+ },
+ "TO3721": {
+  "unis": {
+   "dn": "DN-7073599",
+   "status": "PLANNED",
+   "shipped": null,
+   "cs": 0.0
+  }
+ },
+ "TO3717": {
+  "unis": {
+   "dn": "DN-7073598",
+   "status": "PLANNED",
+   "shipped": null,
+   "cs": 0.0
+  }
+ },
+ "TO3716": {
+  "unis": {
+   "dn": "DN-7073624",
+   "status": "PACKED",
+   "shipped": null,
+   "cs": 0.0
+  }
+ },
+ "TO3487": {
+  "nulogy": {
+   "in": "2026-12-15",
+   "rec": "2026-12-15"
+  }
+ },
+ "TO5313": {
+  "summit": {
+   "shipped": "2026-12-08",
+   "qty": 33375.0
+  },
+  "nulogy": {
+   "in": "2026-12-08",
+   "rec": "2026-12-08"
+  }
+ },
+ "TO5312": {
+  "summit": {
+   "shipped": "2026-12-08",
+   "qty": 34450.0
+  },
+  "nulogy": {
+   "in": "2026-12-08",
+   "rec": "2026-12-08"
+  }
+ },
+ "TO5311": {
+  "unis": {
+   "dn": "DN-4562644",
+   "status": "PICKED",
+   "shipped": null,
+   "cs": 0.0
+  }
+ },
+ "TO5310": {
+  "unis": {
+   "dn": "DN-4516103",
+   "status": "SHIPPED",
+   "shipped": "2026-12-14",
+   "cs": 0,
+   "at": "07:29",
+   "carrier": "COFREIGHT INC.",
+   "ship_cs": 13.0,
+   "plt": "0",
+   "lb": "14330.05"
+  },
+  "nulogy": {
+   "in": "2026-12-10",
+   "rec": "2026-12-10"
+  }
+ },
+ "TO5306": {
+  "unis": {
+   "dn": "DN-4516101",
+   "status": "SHIPPED",
+   "shipped": "2026-12-09",
+   "cs": 0,
+   "at": "12:47",
+   "carrier": "GENERAL TRANSPORTATION",
+   "ship_cs": 980.0,
+   "plt": "0",
+   "lb": "529.12"
+  },
+  "nulogy": {
+   "in": "2026-12-10",
+   "rec": "2026-12-10"
+  }
+ },
+ "TO5305": {
+  "unis": {
+   "dn": "DN-4516100",
+   "status": "SHIPPED",
+   "shipped": "2026-12-07",
+   "cs": 0,
+   "at": "11:59",
+   "carrier": "ARRIVE LOGISTICS",
+   "ship_cs": 1038.0,
+   "plt": "0",
+   "lb": "50"
+  },
+  "nulogy": {
+   "in": "2026-12-08",
+   "rec": "2026-12-08"
+  }
+ },
+ "TO5309": {
+  "unis": {
+   "dn": "DN-4516102",
+   "status": "SHIPPED",
+   "shipped": "2026-12-13",
+   "cs": 0,
+   "at": "19:46",
+   "carrier": "COFREIGHT INC.",
+   "ship_cs": 1098.0,
+   "plt": "0",
+   "lb": "55.12"
+  },
+  "nulogy": {
+   "in": "2026-12-11",
+   "rec": "2026-12-11"
+  }
+ },
+ "TO5307": {
+  "unis": {
+   "dn": "DN-4529689",
+   "status": "PICKED",
+   "shipped": null,
+   "cs": 0.0
+  },
+  "nulogy": {
+   "in": "2026-12-14",
+   "rec": "2026-12-14"
+  }
+ },
+ "TO5304": {
+  "unis": {
+   "dn": "DN-4516099",
+   "status": "SHIPPED",
+   "shipped": "2026-12-09",
+   "cs": 0,
+   "at": "13:00",
+   "carrier": "COFREIGHT INC.",
+   "ship_cs": 7.0,
+   "plt": "0",
+   "lb": "8400"
+  }
+ },
+ "TO5308": {
+  "unis": {
+   "dn": "DN-4529579",
+   "status": "SHIPPED",
+   "shipped": "2026-12-14",
+   "cs": 0,
+   "at": "07:28",
+   "carrier": "COFREIGHT INC.",
+   "ship_cs": 1069.0,
+   "plt": "0",
+   "lb": "100"
+  },
+  "nulogy": {
+   "in": "2026-12-10",
+   "rec": "2026-12-10"
+  }
+ },
+ "TO5303": {
+  "unis": {
+   "dn": "DN-4516098",
+   "status": "SHORT_SHIPPED",
+   "shipped": "2026-12-08",
+   "cs": 0,
+   "at": "12:05",
+   "carrier": "COFREIGHT INC.",
+   "ship_cs": 881.0,
+   "plt": "0",
+   "lb": "6216.69"
+  },
+  "nulogy": {
+   "in": "2026-12-10",
+   "rec": "2026-12-10"
+  }
+ },
+ "TO5302": {
+  "unis": {
+   "dn": "DN-4516097",
+   "status": "SHIPPED",
+   "shipped": "2026-12-07",
+   "cs": 0,
+   "at": "12:52",
+   "carrier": "COFREIGHT INC.",
+   "ship_cs": 818.0,
+   "plt": "0",
+   "lb": "100"
+  },
+  "nulogy": {
+   "in": "2026-12-09",
+   "rec": "2026-12-09"
+  }
+ },
+ "TO5301": {
+  "unis": {
+   "dn": "DN-4516096",
+   "status": "SHIPPED",
+   "shipped": "2026-12-07",
+   "cs": 0,
+   "at": "11:17",
+   "carrier": "ARRIVE LOGISTICS",
+   "ship_cs": 1193.0,
+   "plt": "0",
+   "lb": "50"
+  },
+  "nulogy": {
+   "in": "2026-12-07",
+   "rec": "2026-12-07"
+  }
+ },
+ "TO5257": {
+  "unis": {
+   "dn": "DN-4506800",
+   "status": "SHIPPED",
+   "shipped": "2026-12-04",
+   "cs": 0,
+   "at": "10:57",
+   "carrier": "ARRIVE LOGISTICS",
+   "ship_cs": 20,
+   "plt": 0,
+   "lb": 380
+  }
+ },
+ "TO5258": {
+  "summit": {
+   "shipped": "2026-12-04",
+   "qty": 8250.0
+  }
+ },
+ "TO5256": {
+  "unis": {
+   "dn": "DN-4506792",
+   "status": "SHIPPED",
+   "shipped": "2026-12-04",
+   "cs": 0,
+   "at": "15:00",
+   "carrier": "ARRIVE LOGISTICS",
+   "ship_cs": 5,
+   "plt": 0,
+   "lb": 14330.05
+  }
+ },
+ "TO5184": {
+  "nulogy": {
+   "in": "2026-12-01",
+   "rec": "2026-12-01"
+  }
+ },
+ "TO5183": {
+  "unis": {
+   "dn": "DN-4451339",
+   "status": "SHIPPED",
+   "shipped": "2026-12-01",
+   "cs": 0,
+   "at": "08:21",
+   "carrier": "COFREIGHT INC.",
+   "plt": 5.0,
+   "lb": 8843.9,
+   "ship_cs": 84.0
+  },
+  "nulogy": {
+   "in": "2026-12-01",
+   "rec": "2026-12-01"
+  }
+ },
+ "TO5163": {
+  "nulogy": {
+   "in": "2026-12-02",
+   "rec": "2026-12-02"
+  },
+  "unis": {
+   "dn": "DN-4450371",
+   "status": "SHIPPED",
+   "shipped": "2026-11-30",
+   "cs": 0,
+   "at": "07:39",
+   "carrier": "ARRIVE LOGISTICS",
+   "plt": 22.0,
+   "lb": 43290.58,
+   "ship_cs": 919.0
+  }
+ },
+ "TO5161": {
+  "unis": {
+   "dn": "DN-4450369",
+   "status": "SHIPPED",
+   "shipped": "2026-12-01",
+   "cs": 0,
+   "at": "11:42",
+   "carrier": "ARRIVE LOGISTICS",
+   "plt": 28.0,
+   "lb": 43282.93,
+   "ship_cs": 1312.0
+  },
+  "nulogy": {
+   "in": "2026-12-01",
+   "rec": "2026-12-01"
+  }
+ },
+ "TO5160": {
+  "unis": {
+   "dn": "DN-4450368",
+   "status": "SHIPPED",
+   "shipped": "2026-12-01",
+   "cs": 0,
+   "at": "13:00",
+   "carrier": "ARRIVE LOGISTICS",
+   "plt": 25.0,
+   "lb": 40713.5,
+   "ship_cs": 649.0
+  },
+  "nulogy": {
+   "in": "2026-12-02",
+   "rec": "2026-12-02"
+  }
+ },
+ "TO5159": {
+  "unis": {
+   "dn": "DN-4450364",
+   "status": "SHIPPED",
+   "shipped": "2026-11-30",
+   "cs": 0,
+   "at": "10:47",
+   "carrier": "ARRIVE LOGISTICS",
+   "plt": 22.0,
+   "lb": 43286.83,
+   "ship_cs": 815.0
+  },
+  "nulogy": {
+   "in": "2026-12-02",
+   "rec": "2026-12-02"
+  }
+ },
+ "TO5167": {
+  "unis": {
+   "dn": "DN-4450377",
+   "status": "SHIPPED",
+   "shipped": "2026-12-01",
+   "cs": 0,
+   "at": "09:05",
+   "carrier": "ARRIVE LOGISTICS",
+   "plt": 17.0,
+   "lb": 43300.0,
+   "ship_cs": 178.0
+  },
+  "nulogy": {
+   "in": "2026-12-01",
+   "rec": "2026-12-01"
+  }
+ },
+ "TO5164": {
+  "unis": {
+   "dn": "DN-4450374",
+   "status": "SHIPPED",
+   "shipped": "2026-11-30",
+   "cs": 0,
+   "at": "14:17",
+   "carrier": "ARRIVE LOGISTICS",
+   "plt": 23.0,
+   "lb": 44158.72,
+   "ship_cs": 817.0
+  },
+  "nulogy": {
+   "in": "2026-12-02",
+   "rec": "2026-12-02"
+  }
+ },
+ "TO5162": {
+  "nulogy": {
+   "in": "2026-11-30",
+   "rec": "2026-11-30"
+  }
+ },
+ "TO5158": {
+  "nulogy": {
+   "in": "2026-12-01",
+   "rec": "2026-12-01"
+  },
+  "unis": {
+   "dn": "DN-4450353",
+   "status": "SHIPPED",
+   "shipped": "2026-11-30",
+   "cs": 0,
+   "at": "09:08",
+   "carrier": "ARRIVE LOGISTICS",
+   "plt": 26.0,
+   "lb": 43277.72,
+   "ship_cs": 1286.0
+  }
+ },
+ "TO5165": {
+  "unis": {
+   "dn": "DN-4450375",
+   "status": "SHIPPED",
+   "shipped": "2026-12-01",
+   "cs": 0,
+   "at": "12:44",
+   "carrier": "ARRIVE LOGISTICS",
+   "plt": 24.0,
+   "lb": 43278.63,
+   "ship_cs": 1037.0
+  },
+  "nulogy": {
+   "in": "2026-12-03",
+   "rec": "2026-12-03"
+  }
+ },
+ "TO5166": {
+  "unis": {
+   "dn": "DN-4450376",
+   "status": "SHIPPED",
+   "shipped": "2026-11-30",
+   "cs": 0,
+   "at": "13:31",
+   "carrier": "COFREIGHT INC.",
+   "plt": 26.0,
+   "lb": 43288.33,
+   "ship_cs": 996.0
+  }
+ },
+ "TO3624": {
+  "unis": {
+   "dn": "DN-4542777",
+   "status": "PLANNED",
+   "shipped": null,
+   "cs": 0.0
+  }
+ },
+ "TO3591": {
+  "unis": {
+   "dn": "DN-4529711",
+   "status": "PLANNED",
+   "shipped": null,
+   "cs": 0.0
+  }
+ },
+ "TO5182": {
+  "unis": {
+   "dn": "DN-4451286",
+   "status": "PLANNED",
+   "shipped": null,
+   "cs": 0.0
+  }
+ },
+ "TO5181": {
+  "unis": {
+   "dn": "DN-4451285",
+   "status": "PLANNED",
+   "shipped": null,
+   "cs": 0.0
+  }
+ },
+ "TO5180": {
+  "unis": {
+   "dn": "DN-4451284",
+   "status": "PLANNED",
+   "shipped": null,
+   "cs": 0.0
+  }
+ },
+ "TO5179": {
+  "unis": {
+   "dn": "DN-4451283",
+   "status": "PICKED",
+   "shipped": null,
+   "cs": 0.0
+  }
+ },
+ "TO5178": {
+  "unis": {
+   "dn": "DN-4451282",
+   "status": "SHIPPED",
+   "shipped": "2026-12-16",
+   "cs": 0,
+   "at": "09:05",
+   "carrier": "COFREIGHT INC.",
+   "ship_cs": 60.0,
+   "plt": "60",
+   "lb": "24000"
+  }
+ },
+ "TO1675": {
+  "summit": {
+   "shipped": "2025-12-18",
+   "qty": 14357.0
+  }
+ },
+ "TO8149": {
+  "summit": {
+   "shipped": "2026-11-10",
+   "qty": 5556.0
+  }
+ },
+ "TO3074": {
+  "summit": {
+   "shipped": "2026-10-19",
+   "qty": 918.0
+  }
+ },
+ "TO2984": {
+  "summit": {
+   "shipped": "2026-10-14",
+   "qty": 2580.0
+  }
+ },
+ "TO2977": {
+  "summit": {
+   "shipped": "2026-10-07",
+   "qty": 4062.08
+  }
+ },
+ "TO2893": {
+  "summit": {
+   "shipped": "2026-10-02",
+   "qty": 11500.0
+  }
+ },
+ "TO2836": {
+  "summit": {
+   "shipped": "2026-09-30",
+   "qty": 2280.0
+  }
+ },
+ "TO1609": {
+  "summit": {
+   "shipped": "2025-12-23",
+   "qty": 8400.0
+  }
+ },
+ "TO1558": {
+  "summit": {
+   "shipped": "2025-11-26",
+   "qty": 5600.0
+  }
+ },
+ "TO2693": {
+  "summit": {
+   "shipped": "2026-09-15",
+   "qty": 11900.0
+  }
+ },
+ "TO2428": {
+  "summit": {
+   "shipped": "2026-08-17",
+   "qty": 1615.0
+  }
+ },
+ "TO2353": {
+  "summit": {
+   "shipped": "2026-08-05",
+   "qty": 350.0
+  }
+ },
+ "TO2735": {
+  "summit": {
+   "shipped": "2026-09-17",
+   "qty": 7854.0
+  }
+ },
+ "TO2518": {
+  "summit": {
+   "shipped": "2026-08-27",
+   "qty": 2975.0
+  }
+ },
+ "TO2448": {
+  "summit": {
+   "shipped": "2026-08-14",
+   "qty": 37025.0
+  }
+ },
+ "TO2339": {
+  "summit": {
+   "shipped": "2026-08-05",
+   "qty": 2100.0
+  }
+ },
+ "TO8211": {
+  "summit": {
+   "shipped": "2026-11-13",
+   "qty": 42000.0
+  }
+ },
+ "TO8210": {
+  "summit": {
+   "shipped": "2026-11-13",
+   "qty": 42000.0
+  }
+ },
+ "TO3090": {
+  "summit": {
+   "shipped": "2026-10-20",
+   "qty": 23907.5
+  }
+ },
+ "TO3038": {
+  "summit": {
+   "shipped": "2026-10-12",
+   "qty": 22419.35
+  }
+ },
+ "TO2953": {
+  "summit": {
+   "shipped": "2026-10-09",
+   "qty": 18952.05
+  }
+ },
+ "TO2804": {
+  "summit": {
+   "shipped": "2026-09-25",
+   "qty": 28000.0
+  }
+ },
+ "TO2713": {
+  "summit": {
+   "shipped": "2026-09-15",
+   "qty": 11200.0
+  }
+ },
+ "TO2700": {
+  "summit": {
+   "shipped": "2026-09-15",
+   "qty": 22900.0
+  }
+ },
+ "TO2573": {
+  "summit": {
+   "shipped": "2026-09-01",
+   "qty": 5600.0
+  }
+ },
+ "TO4486": {
+  "summit": {
+   "shipped": "2026-08-27",
+   "qty": 11200.0
+  }
+ },
+ "TO2460": {
+  "summit": {
+   "shipped": "2026-08-17",
+   "qty": 24380.9
+  }
+ },
+ "TO862": {
+  "summit": {
+   "shipped": "2026-07-20",
+   "qty": 11200.0
+  }
+ },
+ "TO729": {
+  "summit": {
+   "shipped": "2026-07-07",
+   "qty": 14000.0
+  }
+ },
+ "TO635": {
+  "summit": {
+   "shipped": "2026-07-06",
+   "qty": 22400.0
+  }
+ },
+ "TO688": {
+  "summit": {
+   "shipped": "2026-07-02",
+   "qty": 11200.0
+  }
+ },
+ "TO375": {
+  "summit": {
+   "shipped": "2026-05-29",
+   "qty": 33600.0
+  }
+ },
+ "TO223": {
+  "summit": {
+   "shipped": "2026-04-27",
+   "qty": 16800.0
+  }
+ },
+ "TO196": {
+  "summit": {
+   "shipped": "2026-04-14",
+   "qty": 14000.0
+  }
+ },
+ "TO125": {
+  "summit": {
+   "shipped": "2026-03-26",
+   "qty": 16800.0
+  }
+ },
+ "TO3424": {
+  "summit": {
+   "shipped": "2026-11-30",
+   "qty": 22344.0
+  }
+ },
+ "TO3423": {
+  "summit": {
+   "shipped": "2026-11-30",
+   "qty": 22344.0
+  }
+ },
+ "TO5149": {
+  "summit": {
+   "shipped": "2026-11-24",
+   "qty": 12175.0
+  }
+ },
+ "TO3398": {
+  "summit": {
+   "shipped": "2026-11-20",
+   "qty": 6640.4
+  }
+ },
+ "TO3176": {
+  "summit": {
+   "shipped": "2026-10-22",
+   "qty": 11731.4
+  }
+ },
+ "TO2850": {
+  "summit": {
+   "shipped": "2026-10-04",
+   "qty": 37025.0
+  }
+ },
+ "TO8151": {
+  "summit": {
+   "shipped": "2026-11-12",
+   "qty": 16266.55
+  }
+ },
+ "TO3457": {
+  "summit": {
+   "shipped": "2026-11-24",
+   "qty": 13233.297999999999
+  },
+  "nulogy": {
+   "in": "2026-11-30",
+   "rec": "2026-11-30"
+  }
+ },
+ "TO666": {
+  "summit": {
+   "shipped": "2026-06-25",
+   "qty": 17539.2
+  }
+ },
+ "TO2856": {
+  "summit": {
+   "shipped": "2026-10-08",
+   "qty": 13986.9
+  }
+ },
+ "TO2882": {
+  "summit": {
+   "shipped": "2026-10-01",
+   "qty": 4750.8
+  }
+ },
+ "TO3155": {
+  "summit": {
+   "shipped": "2026-10-23",
+   "qty": 13127.25
+  }
+ },
+ "TO3085": {
+  "summit": {
+   "shipped": "2026-10-19",
+   "qty": 7162.5
+  }
+ },
+ "TO3184": {
+  "summit": {
+   "shipped": "2026-10-23",
+   "qty": 1690.35
+  }
+ },
+ "TO2855": {
+  "summit": {
+   "shipped": "2026-10-04",
+   "qty": 22340.95
+  }
+ },
+ "TO3397": {
+  "summit": {
+   "shipped": "2026-11-20",
+   "qty": 36650.0
+  }
+ },
+ "TO8197": {
+  "summit": {
+   "shipped": "2026-11-19",
+   "qty": 24225.0
+  }
+ },
+ "TO8196": {
+  "summit": {
+   "shipped": "2026-11-17",
+   "qty": 33425.0
+  }
+ },
+ "TO8166": {
+  "summit": {
+   "shipped": "2026-11-10",
+   "qty": 17250.0
+  }
+ },
+ "TO8165": {
+  "summit": {
+   "shipped": "2026-11-10",
+   "qty": 17250.0
+  }
+ },
+ "TO3244": {
+  "summit": {
+   "shipped": "2026-10-28",
+   "qty": 38200.0
+  }
+ },
+ "TO3243": {
+  "summit": {
+   "shipped": "2026-10-28",
+   "qty": 42000.0
+  }
+ },
+ "TO3097": {
+  "summit": {
+   "shipped": "2026-10-20",
+   "qty": 42000.0
+  }
+ },
+ "TO2849": {
+  "summit": {
+   "shipped": "2026-10-05",
+   "qty": 44100.0
+  }
+ },
+ "TO2848": {
+  "summit": {
+   "shipped": "2026-10-04",
+   "qty": 43975.0
+  }
+ },
+ "TO2799": {
+  "summit": {
+   "shipped": "2026-09-25",
+   "qty": 42000.0
+  }
+ },
+ "TO2803": {
+  "summit": {
+   "shipped": "2026-09-25",
+   "qty": 38962.4
+  }
+ },
+ "TO2696": {
+  "summit": {
+   "shipped": "2026-09-15",
+   "qty": 44450.0
+  }
+ },
+ "TO2711": {
+  "summit": {
+   "shipped": "2026-09-15",
+   "qty": 44100.0
+  }
+ },
+ "TO2712": {
+  "summit": {
+   "shipped": "2026-09-15",
+   "qty": 39900.0
+  }
+ },
+ "TO2575": {
+  "summit": {
+   "shipped": "2026-09-01",
+   "qty": 42000.0
+  }
+ },
+ "TO2574": {
+  "summit": {
+   "shipped": "2026-09-01",
+   "qty": 44100.0
+  }
+ },
+ "TO2494": {
+  "summit": {
+   "shipped": "2026-08-28",
+   "qty": 39900.0
+  }
+ },
+ "TO2487": {
+  "summit": {
+   "shipped": "2026-08-21",
+   "qty": 42000.0
+  }
+ },
+ "TO2431": {
+  "summit": {
+   "shipped": "2026-08-14",
+   "qty": 2400.0
+  }
+ },
+ "TO2603": {
+  "summit": {
+   "shipped": "2026-09-09",
+   "qty": 1230.0
+  }
+ },
+ "TO2764": {
+  "summit": {
+   "shipped": "2026-09-18",
+   "qty": 41578.756
+  }
+ },
+ "TO3318": {
+  "summit": {
+   "shipped": "2026-11-18",
+   "qty": 6250.0
+  }
+ },
+ "TO3396": {
+  "summit": {
+   "shipped": "2026-11-20",
+   "qty": 19126.8
+  }
+ },
+ "TO2308": {
+  "summit": {
+   "shipped": "2026-07-31",
+   "qty": 4250.4
+  }
+ },
+ "TO3601": {
+  "summit": {
+   "shipped": "2026-12-15",
+   "qty": 15000.0
+  }
+ },
+ "TO3586": {
+  "nulogy": {
+   "in": "2026-12-17",
+   "rec": "2026-12-17"
+  }
+ },
+ "TO3587": {
+  "nulogy": {
+   "in": "2026-12-16",
+   "rec": "2026-12-16"
+  }
+ },
+ "TO8171": {
+  "nulogy": {
+   "in": "2026-12-16",
+   "rec": "2026-12-16"
+  }
+ },
+ "TO8172": {
+  "nulogy": {
+   "in": "2026-12-16",
+   "rec": "2026-12-16"
+  }
+ },
+ "TO5242": {
+  "nulogy": {
+   "in": "2026-12-03",
+   "rec": "2026-12-03"
+  }
+ },
+ "TO5241": {
+  "nulogy": {
+   "in": "2026-12-02",
+   "rec": "2026-12-02"
+  }
+ },
+ "TO3458": {
+  "nulogy": {
+   "in": "2026-11-30",
+   "rec": "2026-11-30"
+  }
+ },
+ "TO5193": {
+  "nulogy": {
+   "in": "2026-12-08",
+   "rec": "2026-12-08"
+  }
+ },
+ "TO5187": {
+  "nulogy": {
+   "in": "2026-12-09",
+   "rec": "2026-12-09"
+  }
+ },
+ "TO1208": {
+  "nulogy": {
+   "in": "2026-12-09",
+   "rec": "2026-12-09"
+  }
+ },
+ "TO3408": {
+  "nulogy": {
+   "in": "2026-12-08",
+   "rec": "2026-12-08"
+  }
+ },
+ "TO817": {
+  "nulogy": {
+   "in": "2026-12-15",
+   "rec": "2026-12-15"
+  }
+ },
+ "TO3604": {
+  "nulogy": {
+   "in": "2026-12-15",
+   "rec": "2026-12-15"
+  }
+ },
+ "TO3409": {
+  "nulogy": {
+   "in": "2026-12-14",
+   "rec": "2026-12-14"
+  }
+ },
+ "TO3594": {
+  "nulogy": {
+   "in": "2026-12-17",
+   "rec": "2026-12-17"
+  }
+ }
+}
